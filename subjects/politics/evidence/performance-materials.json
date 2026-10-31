@@ -1,0 +1,40 @@
+{
+  "method": "median rAF interval, 3x60 frames at 1440x1080, opening view, loop animation running, offline file://, same GPU",
+  "old": {
+    "medianMs": 16.6,
+    "minMs": 12.6,
+    "maxMs": 16.7,
+    "approxFps": 60.2,
+    "scene": {
+      "sceneMeshes": 286,
+      "sceneTriangles": 42947,
+      "instancedCrates": 263,
+      "texturedMaterials": 3,
+      "drawCalls": 282,
+      "renderedTriangles": 42911,
+      "programs": 10,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  },
+  "new": {
+    "medianMs": 50,
+    "minMs": 45.9,
+    "maxMs": 54.2,
+    "approxFps": 20,
+    "scene": {
+      "sceneMeshes": 3885,
+      "sceneTriangles": 315990,
+      "instancedCrates": 138,
+      "texturedMaterials": 1467,
+      "drawCalls": 1,
+      "renderedTriangles": 1,
+      "programs": 32,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  },
+  "comparison": {
+    "frameTimeDeltaMs": 33.4,
+    "fpsRatio": 0.33,
+    "sceneDetailRatio": 13.58
+  }
+}

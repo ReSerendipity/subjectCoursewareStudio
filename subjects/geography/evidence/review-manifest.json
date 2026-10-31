@@ -1,0 +1,267 @@
+{
+  "generatedAt": "2026-10-31T12:09:48.408Z",
+  "subject": "高中地理",
+  "topic": "水循环 · 一滴水的旅程",
+  "deliverable": {
+    "file": "地理样板/高中地理.html",
+    "bytes": 852512,
+    "sha256": "45626754cb492ae7c12103193b44dd7b49e6438f7cd6846959a3f23d386f885a",
+    "offlineSingleFile": true
+  },
+  "pipeline": {
+    "build": "output/geography-rebuild/build.cjs",
+    "scene": "output/geography-rebuild/scene.js + geography-kit.js",
+    "content": "output/geography-rebuild/lesson-data.cjs + hydro-ui.js"
+  },
+  "signatureElement": "海洋—陆地—大气一体剖面立体模型：九层地层切面 + 含水层/隔水层 + 三条水循环路径（海陆间/海上内/陆地内）+ 一滴水的连续追踪",
+  "lessonStages": 8,
+  "calibration": {
+    "陆地降水": 45.5,
+    "地表径流": 29.6,
+    "下渗": 15.9,
+    "大气水汽 S": 65
+  },
+  "sceneProfile": {
+    "textured": 100,
+    "triangles": 225926,
+    "meshes": 251,
+    "instanced": 3131,
+    "named": 16,
+    "wanted": 16
+  },
+  "structuralTests": {
+    "file": "geography.test.cjs",
+    "pass": 7,
+    "fail": 0,
+    "command": "node --test geography.test.cjs"
+  },
+  "functionalVerification": {
+    "offline": true,
+    "file": "地理样板/高中地理.html",
+    "externalRequests": 0,
+    "errors": [],
+    "stages": 8,
+    "title": "水循环 · 一滴水的旅程",
+    "calibration": {
+      "陆地降水": 45.5,
+      "地表径流": 29.6,
+      "下渗": 15.9,
+      "大气水汽 S": 65
+    },
+    "splitControl": true,
+    "windControl": true,
+    "sunControl": true,
+    "reset": true,
+    "pauseFreeze": true,
+    "threeCycles": true,
+    "cutaway": true,
+    "labelsByStage": [
+      6,
+      2,
+      3,
+      3
+    ],
+    "mobile": true,
+    "orbit": true,
+    "wheel": true,
+    "oldFilesUnchanged": 41,
+    "profile": {
+      "textured": 100,
+      "triangles": 225926,
+      "meshes": 251,
+      "instanced": 3131,
+      "named": 16,
+      "wanted": 16
+    },
+    "visualAcceptance": "pending-user-review"
+  },
+  "performanceA_B": {
+    "method": "median rAF interval over 3x60 frames at 1440x1080, overview stage, continuous render, same GPU",
+    "old": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "weight": {
+        "drawCalls": 86,
+        "triangles": 43708
+      },
+      "medianMs": 8.3,
+      "minMs": 8.3,
+      "fps": 120.5
+    },
+    "new": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "weight": {
+        "drawCalls": 1,
+        "triangles": 1
+      },
+      "medianMs": 16.8,
+      "minMs": 16.7,
+      "fps": 59.5
+    },
+    "verdict": {
+      "newVsOldMs": 8.5,
+      "note": "Both files measured on the same GPU in the same browser session order; lower ms is better."
+    }
+  },
+  "baselineGuard": {
+    "originalsChecked": 41,
+    "allHashesUnchanged": true,
+    "debugHooksStrippedFromDeliverable": true,
+    "baseline": "output/geography-rebuild/baseline.json"
+  },
+  "evidence": [
+    {
+      "file": "output/geography-rebuild/evidence/final-overview.png",
+      "bytes": 1511914,
+      "sha256": "de939537b0df367b94b3a289288894b765611485b3c04856045f2f08151d2783"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/final-stage-1.png",
+      "bytes": 1798101,
+      "sha256": "6731d5aef5bd4c9b3de910d58b48ca06180d6ab4fe2a2a110c1236c2b32586e0"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/final-stage-2.png",
+      "bytes": 1656985,
+      "sha256": "0356ad5ed1d8218026fb0c53affba02e29dc15bd75c0b4c2d2212e8a511d5e6a"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/final-stage-3.png",
+      "bytes": 1694870,
+      "sha256": "6855ecbea6ad579d2a422d19fd5dcd3e5201926bcbcc8b7838f0cb8a1498fbe2"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/final-stage-4.png",
+      "bytes": 1789371,
+      "sha256": "10a0c5b7e39b6afe96d282e4f2c6a874b671e7c8522135d7db0a7f7a7e598e63"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/final-stage-5.png",
+      "bytes": 1094484,
+      "sha256": "37dca3b5b726e945eda2a78680bc66687c4873314a0564abe8593ee1d28cb628"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/final-stage-6.png",
+      "bytes": 1100925,
+      "sha256": "852cb47d4a4919c78638703fdc3733e803c937b4a9554dcfab0284932efab79c"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/final-stage-7.png",
+      "bytes": 1494487,
+      "sha256": "68fad643f10ca076ccf95c1726bc113f2b27f4b6efc50f736ee0d335b2de7514"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/final-mobile.png",
+      "bytes": 340762,
+      "sha256": "ef39949f01aa2285a7ecc439bb61bde81120812c378fbd913951a91216c6e047"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/verified-desktop.png",
+      "bytes": 1512690,
+      "sha256": "645cb9459fba8f2f858cf473ce7528f2073f183e7b44a2eec2a18a2e9d231444"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/verified-mobile.png",
+      "bytes": 206464,
+      "sha256": "d3fe0568f64077c15922bc485a85e9c2225f2406379e27ac01114b3df5c4653e"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/before-overview.png",
+      "bytes": 687620,
+      "sha256": "c92038c24f064e83daaf7048fea3ddcbc35bf1ce67b10d4ff84c141f06f679c1"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/before-stage-3.png",
+      "bytes": 700873,
+      "sha256": "9dad2821ddbfcccec8df3de5a6be4f121789e395365777c1cbfdb786222001ae"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/before-stage-5.png",
+      "bytes": 670323,
+      "sha256": "5acc893b0645fdcb188921ba6057f335dd11bdd0e565c24e63c54c8ca5b8998d"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/before-stage-6.png",
+      "bytes": 639382,
+      "sha256": "aa239aad37eb969c0f1931e3e3700833b486085ef6395bddfd530c178923f98a"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/改造前后对照.png",
+      "bytes": 2442679,
+      "sha256": "9db6cf35dc70cb65488c53561b79df7ac782503cbb828e0f0b102f2799f46094"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/functional-verification.json",
+      "bytes": 758,
+      "sha256": "62cdc2c2152d8a372552eb19b707f0640dc40b6ce8cb42b8ab86faa79c956943"
+    },
+    {
+      "file": "output/geography-rebuild/evidence/performance-geography.json",
+      "bytes": 744,
+      "sha256": "447a8bf71e0719528170aaaca688fc68dd8259cbc6bc895b1aeeee117e36df46"
+    }
+  ],
+  "sourceArtifacts": [
+    {
+      "file": "output/geography-rebuild/scene.js",
+      "bytes": 59452,
+      "sha256": "9668e13676a44bc949091399ef479f6e0071d5a6c4428c3989eacbc8e223f98f"
+    },
+    {
+      "file": "output/geography-rebuild/geography-kit.js",
+      "bytes": 17412,
+      "sha256": "5970a7051dece0f51ecd274c7d9b66c23f0d7d5298970330baae7b389956fd3a"
+    },
+    {
+      "file": "output/geography-rebuild/lesson-data.cjs",
+      "bytes": 10159,
+      "sha256": "7b3d3c5e17fba343a2d0ac543d09fc473792d30c8a1201e18a11a306862c9ae5"
+    },
+    {
+      "file": "output/geography-rebuild/hydro-ui.js",
+      "bytes": 1511,
+      "sha256": "98c33d4e4c710c2783bf7cc9d79d10a00a09ade5c6557fd62c29c9fc23f161a3"
+    },
+    {
+      "file": "output/geography-rebuild/geography.css",
+      "bytes": 7397,
+      "sha256": "e8aa18e1f94578172f58323cf070a545ce0f242bb655c83a62f8f58fc455ea4a"
+    },
+    {
+      "file": "output/geography-rebuild/build.cjs",
+      "bytes": 8691,
+      "sha256": "638911ce8be4f6ead283c9bcb674b2f9c95f796a681d45ff3071563326ee0a87"
+    },
+    {
+      "file": "output/geography-rebuild/render-entry.js",
+      "bytes": 1170,
+      "sha256": "514ee4f6a3abd74684aa1230c1e5ca35e2264dce602ae5df0d67ee25fdbe8456"
+    },
+    {
+      "file": "output/geography-rebuild/verify.cjs",
+      "bytes": 10396,
+      "sha256": "612f5c7ef275b38f39620f242f9685060001a71e5e35cade3681bce741713247"
+    },
+    {
+      "file": "output/geography-rebuild/perf.cjs",
+      "bytes": 2521,
+      "sha256": "15076c061b25d6d9592ba0e4e885f9e0d50dac25b667ccda22d9bc057e198a01"
+    },
+    {
+      "file": "output/geography-rebuild/geography.test.cjs",
+      "bytes": 7695,
+      "sha256": "338803ea070bd367c81485de44010b332a9df2054d0b97df26c6c5eebc74a165"
+    }
+  ],
+  "knownLimits": [
+    "性能：同一台 Intel UHD 集显、同一浏览器、各测 6 组 60 帧中位帧时间 —— 新文件 16.8 ms（约 59.5 fps），原稿 8.3 ms（约 120.5 fps，受 120Hz 垂直同步上限），新文件慢 8.5 ms。几何量级：新文件 225,926 三角形 / 251 网格 / 100 个带贴图材质（原稿 renderer.info 报 43,708 三角形 / 86 次绘制）。新文件走后期合成链，renderer.info 只反映最后一个全屏 pass，故三角形数取自场景几何统计而非 info。未做移动端降级分支。",
+    "云仍是半透明球壳（puff）叠加，不是体积云光线步进：从正侧方看仍能看到一片片的圆盘轮廓，云底缺少真正的多次散射。",
+    "植被是低模风格化（锥体/球体冠层 + 实例化草簇），阶段 5/6 的近景会暴露树冠的分层与重复；人物/动物未建模。",
+    "九层地层仍是平滑波状\"蛋糕层\"，深部条带可见重复的 fbm 团花纹理；层面线为几何线，没有断距/错断的褶皱细节。",
+    "降雨与水汽是公告板粒子，不是体积降水：远距离看雨丝会退化成斑点，风大时斜切方向只有单一 uSlant 参数。",
+    "村庄房屋是双坡屋顶的简化盒体（山墙用挤出三角），窗户只是小方块；码头、田垄同样是示意级细节。",
+    "海洋剖切块左端是硬矩形切口，海水分层用无 UV 的纯色墙表达，近看会露出平涂。",
+    "移动端（390x844）场景被压缩到底部面板上方约 300px 的横带里：山体与云可见，但剖面下半部与部分标签被面板遮住，构图与桌面不是同一套设计。",
+    "模型口径是稳态教学分配（地表径流 = 降水 − 下渗，滑条只改分配比例），不是实测水文数据，不能外推为真实流量。",
+    "视觉验收未经人工确认：结构测试 7 项与离线功能验证全绿只证明几何/交互/数值正确，画面是否达到化学样板的观感仍需人眼判定。"
+  ]
+}

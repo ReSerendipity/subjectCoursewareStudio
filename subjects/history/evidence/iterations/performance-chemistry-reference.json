@@ -1,0 +1,15 @@
+{
+  "note": "accepted chemistry sample, same method and GPU",
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "medianMs": 33.4,
+  "batches": [
+    33.399999999999636,
+    33.399999999999636,
+    33.400000000000546
+  ],
+  "cost": {
+    "meshes": 733,
+    "triangles": 676858,
+    "textured": 367
+  }
+}

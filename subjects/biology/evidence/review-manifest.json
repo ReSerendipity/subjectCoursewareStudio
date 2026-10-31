@@ -1,0 +1,225 @@
+{
+  "generatedAt": "2026-10-31T11:13:00.117Z",
+  "subject": "高中生物",
+  "topic": "光合作用 · 叶绿体里的工厂",
+  "deliverable": {
+    "file": "生物样板/高中生物.html",
+    "bytes": 844400,
+    "sha256": "929a98aff8eaf7a4b9f70ff31f2ce8c8e102a9452ff8eaf0cec8dec75deb76ad",
+    "offlineSingleFile": true
+  },
+  "pipeline": {
+    "build": "output/biology-rebuild/build.cjs",
+    "scene": "output/biology-rebuild/scene.js + bio-kit.js",
+    "content": "output/biology-rebuild/lesson-data.cjs"
+  },
+  "signatureElement": "限制因素节流阀（光照 / CO₂ / 水分 / 温度 四阀 + 卡位提示）",
+  "lessonStages": 8,
+  "sceneProfile": {
+    "textured": 262,
+    "triangles": 430216,
+    "meshes": 653,
+    "hero": true,
+    "calvin": true,
+    "valves": true,
+    "rubisco": true
+  },
+  "structuralTests": {
+    "file": "biology.test.cjs",
+    "pass": 4,
+    "fail": 0,
+    "command": "node --test biology.test.cjs"
+  },
+  "functionalVerification": {
+    "subject": "高中生物",
+    "deliverable": "生物样板/高中生物.html",
+    "offline": true,
+    "externalRequests": 0,
+    "errors": [],
+    "stages": 8,
+    "profile": {
+      "textured": 262,
+      "triangles": 430216,
+      "meshes": 653,
+      "hero": true,
+      "calvin": true,
+      "valves": true,
+      "rubisco": true
+    },
+    "signatureElement": "限制因素节流阀（光照 / CO₂ / 水分 / 温度 四阀 + 卡位提示）",
+    "throttleUi": {
+      "rows": 4,
+      "limitLight": true,
+      "limitWater": true,
+      "limitCo2": true,
+      "limitTemp": true
+    },
+    "sceneResponses": {
+      "photonsStopWithLight": true,
+      "waterAndO2StopWithoutWater": true,
+      "co2FlowStopsAtZero": true,
+      "thermometerTracksTemp": true,
+      "carbonDropsAt50C": true,
+      "sugarStopsWithoutCo2": true,
+      "lightKeepsRunningWithoutCo2": true
+    },
+    "pauseFreezesClock": true,
+    "labelsStageScoped": true,
+    "mobile": true,
+    "mobileOverflow": false,
+    "orbit": true,
+    "wheel": true,
+    "reset": true,
+    "oldFilesUnchanged": 41,
+    "visualAcceptance": "pending-user-review"
+  },
+  "performanceA_B": {
+    "method": "median rAF interval, 3 x 60 frames, 1440x1080, overview stage, same GPU and browser build",
+    "old": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cost": {
+        "meshes": 244,
+        "tris": 75282
+      },
+      "medianMs": 20.7,
+      "minMs": 8.3,
+      "maxMs": 20.9
+    },
+    "new": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cost": {
+        "meshes": 653,
+        "tris": 430216
+      },
+      "medianMs": 25.1,
+      "minMs": 25,
+      "maxMs": 50
+    },
+    "verdict": "new file median frame time 25.1 ms vs original 20.7 ms (653 meshes / 430216 triangles vs 244 meshes / 75282 triangles)"
+  },
+  "baselineGuard": {
+    "originalsChecked": 41,
+    "allHashesUnchanged": true,
+    "baseline": "output/biology-rebuild/baseline.json"
+  },
+  "evidence": [
+    {
+      "file": "output/biology-rebuild/evidence/final-overview.png",
+      "bytes": 1093221,
+      "sha256": "85a424b306dd4351a7f0c814d6a514634d5f89f7723a671eebee847a2f59b2fd"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/final-stage-0.png",
+      "bytes": 1077021,
+      "sha256": "835c1bbaf290b838c4baad3c9af05b4a4291c61efd97ca3f10a7611481f28754"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/final-stage-1.png",
+      "bytes": 1181972,
+      "sha256": "ca399fbae90eed3784b8498941b578959921be9f2877c7e8423915b5d2fcb504"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/final-stage-2.png",
+      "bytes": 1237071,
+      "sha256": "3c8e7f29066acad33f06596da98d772b3627261aa509458db5e373ad075b4bd7"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/final-stage-3.png",
+      "bytes": 1256357,
+      "sha256": "ac7e41507e055a7dc3921856776d6b4188cf8c836974375e3a944866b80dbeae"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/final-stage-4.png",
+      "bytes": 1114180,
+      "sha256": "e1c9686180b904f54af27562745cfaeec6fbffb2709ab241cdc084073ea9d78b"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/final-stage-5.png",
+      "bytes": 1033833,
+      "sha256": "3db3d449d2a9f1e3e2669dc5c0c33f61d58ac31aa603af286c68766efd4c1c19"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/final-stage-6.png",
+      "bytes": 1121936,
+      "sha256": "a786e1cfb0cc06b68dd8c1891f94beebf67095dd6256129cc27857a3089b3db8"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/final-stage-7.png",
+      "bytes": 1095099,
+      "sha256": "2d9c7b918573cd4b577517e142167164a3d6a63ebd87fdb28b5f8d82eb938005"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/final-mobile.png",
+      "bytes": 293437,
+      "sha256": "14284c5812d2eb606785d3a75825f7fb32d2a72a900e116a1a1051c7fcaf219e"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/final-contrast-light-0.png",
+      "bytes": 1015918,
+      "sha256": "142badc8ec95fd412bff572df86c6a02acccfce4a8c9b4e3f8e2fc8b1f9a1159"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/final-contrast-co2-0.png",
+      "bytes": 1032327,
+      "sha256": "55cf72f3cad61c76add64b0d7e4da798b3feaedcec824f03067b2cf1728f12c4"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/final-contrast-temp-50c.png",
+      "bytes": 1036919,
+      "sha256": "bf140c6e3f30b6de8549c9498664ebf9b18480b6b546846120dbf371d2dfdbde"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/verified-mobile.png",
+      "bytes": 296746,
+      "sha256": "1b766d93bb298b0b11cb77394a7dda39d784ef30ea2f3f1d825e82a87ee71e71"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/before-overview.png",
+      "bytes": 610367,
+      "sha256": "fbef621376ea88f992c79dcc359ad61d2d6ad8fc2e4bd504f3cc901b37473085"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/before-stage-2.png",
+      "bytes": 659513,
+      "sha256": "415d2692f047ddb61f9a33924b9fe5e41a431e5da694931c8ade7b9e6412e024"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/before-stage-3.png",
+      "bytes": 685465,
+      "sha256": "bfc6be53d1a2e817306edb3b7ef09943812e61e944283a95d66c1b61d0e8f11a"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/before-stage-5.png",
+      "bytes": 587163,
+      "sha256": "1c0a9699c59ca2962c020ef512d6360cd790d2a676241390441e5eccb4731f87"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/before-mobile.png",
+      "bytes": 193604,
+      "sha256": "90d2fb4a06e15344c8e324dfc9da720ce10f9ee210e878f8ec0871e5302eac9c"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/改造前后对照.png",
+      "bytes": 2980798,
+      "sha256": "ac09f30169a5daee9f60414748acf49a8f410db8f5edd0b4b979f7f1d25109e2"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/functional-verification.json",
+      "bytes": 1055,
+      "sha256": "3a8fcc0bae733b04f4129da49cc8889c9266ecfb0582c2602cd50bc4a94e0492"
+    },
+    {
+      "file": "output/biology-rebuild/evidence/performance-comparison.json",
+      "bytes": 714,
+      "sha256": "49df361eacaea415cee84ffdfa6c835bf3b4911b88b64644d079d02ff7e1fb8d"
+    }
+  ],
+  "knownLimits": [
+    "性能：新文件在 Intel UHD 集显上中位帧时间 25.1 ms，原稿 20.7 ms；三角形数 43.0 万 vs 7.5 万，代价换来的是设备细节与材质密度，未做移动端降级分支。",
+    "移动端视口下场景横向铺满但纵向偏扁（类囊体堆叠本身是扁椭圆），部分全景标签在 390px 宽度下相互避让后被隐藏。",
+    "阶段 2/3 的类囊体腔切面是\"宽而浅\"的水池式表达（腔深约为半径的 1/4），并非真实膜囊的窄缝几何；OEC 复合体用四瓣+活性中心示意，未做晶体结构级建模。",
+    "碳反应环（Calvin 环）用同一圆周上的 C3/C5 分子流表达固定—还原—再生三步，实际是一系列酶促反应，这里按教材口径简化为三个节点。",
+    "水分/温度对光合速率的模型是教学化的单调因子曲线（含高温酶活性下降），不是文献参数化的响应曲线；课件不模拟呼吸作用，相对速率不能当净光合速率。",
+    "视觉验收未经人工确认：功能与结构测试全绿只证明交互与几何正确，画面风格是否达到化学样板的观感仍需人眼判定。"
+  ]
+}

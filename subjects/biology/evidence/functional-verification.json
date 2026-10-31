@@ -1,0 +1,43 @@
+{
+  "subject": "高中生物",
+  "deliverable": "生物样板/高中生物.html",
+  "offline": true,
+  "externalRequests": 0,
+  "errors": [],
+  "stages": 8,
+  "profile": {
+    "textured": 262,
+    "triangles": 430216,
+    "meshes": 653,
+    "hero": true,
+    "calvin": true,
+    "valves": true,
+    "rubisco": true
+  },
+  "signatureElement": "限制因素节流阀（光照 / CO₂ / 水分 / 温度 四阀 + 卡位提示）",
+  "throttleUi": {
+    "rows": 4,
+    "limitLight": true,
+    "limitWater": true,
+    "limitCo2": true,
+    "limitTemp": true
+  },
+  "sceneResponses": {
+    "photonsStopWithLight": true,
+    "waterAndO2StopWithoutWater": true,
+    "co2FlowStopsAtZero": true,
+    "thermometerTracksTemp": true,
+    "carbonDropsAt50C": true,
+    "sugarStopsWithoutCo2": true,
+    "lightKeepsRunningWithoutCo2": true
+  },
+  "pauseFreezesClock": true,
+  "labelsStageScoped": true,
+  "mobile": true,
+  "mobileOverflow": false,
+  "orbit": true,
+  "wheel": true,
+  "reset": true,
+  "oldFilesUnchanged": 41,
+  "visualAcceptance": "pending-user-review"
+}

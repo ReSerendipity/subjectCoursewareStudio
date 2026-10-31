@@ -1,0 +1,202 @@
+{
+  "subject": "高中政治 · 必修2 经济与社会",
+  "topic": "社会再生产 · 经济如何循环",
+  "status": "awaiting-user-visual-acceptance",
+  "deliverable": "<源工作区>",
+  "bytes": 875674,
+  "sha256": "a75d26fafd6483fc59d8a0c799327da913523d9ff95bf0a7df8d6fc85eb3d533",
+  "signatureElement": "一座城的物资流：城西生产厂 → 物资分配中心 → 城东集市 → 梧桐里社区，常亮环轨 + 消费指回生产的反馈箭头（未复用化学科的故障/微步骤/剖切装置）",
+  "stages": [
+    "全景",
+    "生产",
+    "分配",
+    "交换",
+    "消费",
+    "反馈",
+    "循环"
+  ],
+  "controls": [
+    "供给数量",
+    "意愿需求数量",
+    "居民收入指数",
+    "储蓄比例"
+  ],
+  "structuralTests": {
+    "counts": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0
+    },
+    "asserts": [
+      "7 段 = 7 机位，机位数值全部有限且相机在地面以上",
+      "全部矩阵与顶点有限（实测 3885 网格 / 315990 三角形）",
+      "供给→库存、需求→未满足、收入与储蓄→消费能力，四个控件各自驱动自己的读数",
+      "库存与未满足需求互斥（含供=需双零）",
+      "消费能力 = 收入 × (1 − 储蓄/100)，四组数值逐一断言",
+      "改储蓄不改变生产读数；四站点与环轨在七段全程可见；反馈箭头只在 0/5/6 出现",
+      "货箱实例、分拣线随仿真时间运动，时钟停则停",
+      "每条场景标签都挂在真实坐标与真实段上，且为中文教学文本"
+    ]
+  },
+  "functionalVerification": {
+    "offline": true,
+    "externalRequests": 0,
+    "consoleErrors": [],
+    "stages": 7,
+    "labelsPerStage": [
+      5,
+      1,
+      1,
+      2,
+      2,
+      3,
+      5
+    ],
+    "surplus": {
+      "inventory": 60,
+      "unmet": 0,
+      "crates": 12,
+      "queue": 0
+    },
+    "shortage": {
+      "inventory": 0,
+      "unmet": 60,
+      "crates": 0,
+      "queue": 12
+    },
+    "balanced": {
+      "inventory": 0,
+      "unmet": 0,
+      "crates": 0,
+      "queue": 0
+    },
+    "capacityFormula": "income x (1 - saving) verified at 40/40 -> 24 and 40/10 -> 36",
+    "savingLeavesProductionUnchanged": true,
+    "loopStage": {
+      "feedback": true,
+      "stations": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ring": true,
+      "boards": {
+        "production-board": true,
+        "distribution-board": true,
+        "exchange-board": true,
+        "inventory-board": true,
+        "unmet-board": true
+      }
+    },
+    "orbit": true,
+    "wheel": true,
+    "reset": true,
+    "mobile": {
+      "noSideScroll": true,
+      "readingsUncovered": true,
+      "controlsReachable": true,
+      "sceneHeightPx": 844
+    },
+    "oldFilesUnchanged": 41,
+    "profile": {
+      "textured": 1467,
+      "triangles": 315990,
+      "meshes": 3885,
+      "instances": 138,
+      "labels": 19
+    }
+  },
+  "performance": {
+    "method": "median rAF interval, 3x60 frames at 1440x1080, opening view, loop animation running, offline file://, same GPU",
+    "old": {
+      "medianMs": 16.6,
+      "minMs": 12.6,
+      "maxMs": 16.7,
+      "approxFps": 60.2,
+      "scene": {
+        "sceneMeshes": 286,
+        "sceneTriangles": 42947,
+        "instancedCrates": 263,
+        "texturedMaterials": 3,
+        "drawCalls": 282,
+        "renderedTriangles": 42911,
+        "programs": 10,
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    "new": {
+      "medianMs": 50,
+      "minMs": 45.9,
+      "maxMs": 54.2,
+      "approxFps": 20,
+      "scene": {
+        "sceneMeshes": 3885,
+        "sceneTriangles": 315990,
+        "instancedCrates": 138,
+        "texturedMaterials": 1467,
+        "drawCalls": 1,
+        "renderedTriangles": 1,
+        "programs": 32,
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    "comparison": {
+      "frameTimeDeltaMs": 33.4,
+      "fpsRatio": 0.33,
+      "sceneDetailRatio": 13.58
+    },
+    "referenceAcceptedChemistrySample": {
+      "medianMs": 54.2,
+      "fps": 18.5,
+      "meshes": 733,
+      "triangles": 676858,
+      "texturedMaterials": 367
+    },
+    "noiseNote": "同一文件在本机重复测量的中位数在 45.8–129.2ms 之间抖动（Intel UHD 集显功耗限制），因此只把中位数的量级当结论，不当精确值。"
+  },
+  "factRedlines": {
+    "bidirectionalRelation": "生产决定消费、消费反作用于生产：场景同时保留常亮环轨与消费→生产的反馈箭头，面板与文案均按双向表述，未画成单向箭头。",
+    "distributionExchangeNotMerged": "分配与交换各有独立站点、独立招牌与独立数据牌（分配调度 / 交换供需），未被省略或合并。",
+    "noPriceSimulation": "全篇不出现价格数值与价格预测；交换牌、反馈牌与 notes 均标注“课堂情境 / 不模拟实际价格”。",
+    "willingDemandNotPurchasingPower": "意愿需求与消费能力指数分列两个指标，面板 callout 明示“意愿需求不等于购买力”。",
+    "mutualExclusion": "库存与未满足需求按 max(0, 差) 计算，功能验证覆盖供>需、需>供、供=需三种状态。"
+  },
+  "knownLimits": [
+    "集显帧率：新文件在本机 Intel UHD 上两轮中位为 50.0ms（≈20fps）与 62.5ms（≈16fps），已通过的化学样板同法测得 54.2ms（≈18.5fps），旧版空壳场景 16.6–20.8ms（≈48–60fps）。同文件重复测量抖动可达 ±30%，所以只报量级。要再快需要合并静态网格或降低 SSAO/像素比，会牵动画质，未擅自执行。",
+    "远景楼群重复：28 圈远景楼 + 19 座塔楼共用 3 套立面贴图，近看窗户图案有循环感。",
+    "数据牌小字：牌面大数字（80 / 60 / 56.0）在默认机位可读，标题与脚注行在 1440×1080 下约 8–10px，需要滚轮放大才完全清晰。",
+    "集市内部货架被摊位雨棚遮挡，商品主要在“当季果蔬”前沿摊位与货筐上可读。",
+    "人物为风格化低模（无五官、袖筒简化），只按中景取景，特写会暴露模型。",
+    "反馈箭头在近景 1–4 段隐藏以免压住主体，因此“生产/分配/交换”单段画面里看不到反馈关系，只有全景/反馈/循环三段可见。",
+    "移动端 3D 视口只有约 390×400px，七段各自重调了轨道半径与方位（近景段缩短、部分段改从广场一侧取景），但远景楼群仍偏密、环节标签较挤。"
+  ],
+  "evidence": [
+    "final-mobile.png",
+    "final-overview.png",
+    "final-stage-1.png",
+    "final-stage-2.png",
+    "final-stage-3.png",
+    "final-stage-4.png",
+    "final-stage-5.png",
+    "final-stage-6.png",
+    "mobile-stage-0.png",
+    "mobile-stage-1.png",
+    "mobile-stage-2.png",
+    "mobile-stage-3.png",
+    "mobile-stage-4.png",
+    "mobile-stage-5.png",
+    "mobile-stage-6.png",
+    "对照-供给110需求50-库存60-未满足0.png",
+    "对照-供给50需求110-库存0-未满足60.png",
+    "对照-供给80需求80-库存0-未满足0.png",
+    "before-overview.png",
+    "before-stage-1.png",
+    "before-stage-3.png",
+    "verified-mobile.png",
+    "改造前后对照.png",
+    "functional-verification.json",
+    "performance-materials.json",
+    "structural-tests.txt"
+  ]
+}

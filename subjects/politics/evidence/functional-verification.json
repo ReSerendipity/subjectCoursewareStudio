@@ -1,0 +1,142 @@
+{
+  "offline": true,
+  "file": "政治样板\\高中政治.html",
+  "bytes": 875674,
+  "sha256": "a75d26fafd6483fc59d8a0c799327da913523d9ff95bf0a7df8d6fc85eb3d533",
+  "externalRequests": 0,
+  "errors": [],
+  "labelCountsPerStage": [
+    5,
+    1,
+    1,
+    2,
+    2,
+    3,
+    5
+  ],
+  "labelsPerStage": [
+    [
+      "城西生产厂",
+      "物资分配中心",
+      "城东集市",
+      "梧桐里社区",
+      "环轨常亮 · 四环节相连"
+    ],
+    [
+      "生产车间 · 出厂货箱"
+    ],
+    [
+      "分配调度 · 收入与储蓄"
+    ],
+    [
+      "集市与货架 · 交换",
+      "未满足需求队列"
+    ],
+    [
+      "消费能力仪表",
+      "消费是生产的目的"
+    ],
+    [
+      "库存区：供给 − 需求",
+      "未满足需求：需求 − 供给",
+      "反馈箭头 · 消费 → 生产"
+    ],
+    [
+      "生产",
+      "分配",
+      "交换",
+      "消费",
+      "反馈：消费反作用于生产"
+    ]
+  ],
+  "stages": 7,
+  "pauseFreezesClock": true,
+  "surplus": {
+    "inventory": 60,
+    "unmet": 0,
+    "crates": 12,
+    "queue": 0
+  },
+  "shortage": {
+    "inventory": 0,
+    "unmet": 60,
+    "crates": 0,
+    "queue": 12
+  },
+  "balanced": {
+    "inventory": 0,
+    "unmet": 0,
+    "crates": 0,
+    "queue": 0
+  },
+  "savingLeavesProductionUnchanged": true,
+  "capacityFormula": "income x (1 - saving) verified at 40/40 -> 24 and 40/10 -> 36",
+  "loopStage": {
+    "feedback": true,
+    "stations": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "ring": true,
+    "boards": {
+      "production-board": true,
+      "distribution-board": true,
+      "exchange-board": true,
+      "inventory-board": true,
+      "unmet-board": true
+    }
+  },
+  "orbit": true,
+  "wheel": true,
+  "reset": true,
+  "mobile": {
+    "metrics": [
+      {
+        "text": "生产数量 80 件",
+        "insideViewport": true,
+        "covered": false
+      },
+      {
+        "text": "库存 0 件",
+        "insideViewport": true,
+        "covered": false
+      },
+      {
+        "text": "未满足需求 0 件",
+        "insideViewport": true,
+        "covered": false
+      },
+      {
+        "text": "消费能力指数 56.0",
+        "insideViewport": true,
+        "covered": false
+      }
+    ],
+    "controls": [
+      {
+        "id": "control-production",
+        "readout": "供给数量 80 件 20 120",
+        "reachable": true
+      },
+      {
+        "id": "control-demand",
+        "readout": "意愿需求数量 80 件 20 120",
+        "reachable": true
+      }
+    ],
+    "sceneHeight": 844,
+    "noSideScroll": true,
+    "panelWidth": 370
+  },
+  "oldFilesUnchanged": 41,
+  "profile": {
+    "textured": 1467,
+    "triangles": 315990,
+    "meshes": 3885,
+    "instances": 138,
+    "labels": 19
+  },
+  "visualAcceptance": "pending-user-review"
+}

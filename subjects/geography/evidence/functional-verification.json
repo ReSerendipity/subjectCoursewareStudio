@@ -1,0 +1,40 @@
+{
+  "offline": true,
+  "file": "地理样板/高中地理.html",
+  "externalRequests": 0,
+  "errors": [],
+  "stages": 8,
+  "title": "水循环 · 一滴水的旅程",
+  "calibration": {
+    "陆地降水": 45.5,
+    "地表径流": 29.6,
+    "下渗": 15.9,
+    "大气水汽 S": 65
+  },
+  "splitControl": true,
+  "windControl": true,
+  "sunControl": true,
+  "reset": true,
+  "pauseFreeze": true,
+  "threeCycles": true,
+  "cutaway": true,
+  "labelsByStage": [
+    6,
+    2,
+    3,
+    3
+  ],
+  "mobile": true,
+  "orbit": true,
+  "wheel": true,
+  "oldFilesUnchanged": 41,
+  "profile": {
+    "textured": 100,
+    "triangles": 225926,
+    "meshes": 251,
+    "instanced": 3131,
+    "named": 16,
+    "wanted": 16
+  },
+  "visualAcceptance": "pending-user-review"
+}

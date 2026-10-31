@@ -1,0 +1,143 @@
+{
+  "status": "awaiting-visual-acceptance",
+  "builtAt": "2026-10-31T11:42:48.541Z",
+  "deliverable": {
+    "path": "<源工作区>",
+    "relative": "历史样板/高中历史.html",
+    "bytes": 856535,
+    "sha256": "20705a77d04cdbbe580a999024ba55883ce3059e3a35f46737f9f4b79e6ac775",
+    "singleFile": true,
+    "offlineVerified": true
+  },
+  "subject": "高中历史 · 中外历史纲要（下）· 工业革命",
+  "teachingViews": 8,
+  "signature": "年份时间轴 + 来源卡片 + 因果轨（技术 → 生产组织 → 社会）+ 成就/代价标签",
+  "structuralTests": {
+    "command": "node --test history.test.cjs",
+    "exitCode": 0,
+    "summary": [
+      "ℹ tests 6",
+      "ℹ pass 6",
+      "ℹ fail 0"
+    ]
+  },
+  "functional": {
+    "offline": true,
+    "file": "历史样板/高中历史.html",
+    "bytes": 856535,
+    "sha256": "20705a77d04cdbbe580a999024ba55883ce3059e3a35f46737f9f4b79e6ac775",
+    "externalRequests": 0,
+    "errors": [],
+    "stages": 8,
+    "pauseFreezesClock": true,
+    "speedChangesMachinery": true,
+    "yearGating": true,
+    "sourceCardsUnlock": true,
+    "impactTags": true,
+    "signatureMobile": {
+      "top": 1062.25,
+      "height": 365.859375,
+      "scrollable": true,
+      "yearVisible": true
+    },
+    "labels": {
+      "overview": 4,
+      "rail": 2,
+      "railTexts": [
+        "1825 斯托克顿—达灵顿铁路",
+        "机车与煤车"
+      ]
+    },
+    "orbit": true,
+    "wheel": true,
+    "reset": true,
+    "mobile": true,
+    "oldFilesUnchanged": 41,
+    "profile": {
+      "textured": 1031,
+      "triangles": 317237,
+      "meshes": 2102
+    },
+    "visualAcceptance": "pending-user-review"
+  },
+  "performance": {
+    "method": "median rAF interval over 3x60 frames at 1440x1080, overview view, continuous render; three builds interleaved twice on one GPU",
+    "caveat": "headless rAF on this integrated GPU snaps to vsync steps (about 8 / 16.7 / 33.4 ms), so read these as coarse tiers rather than exact frame times",
+    "old": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "scene": {
+        "meshes": 296,
+        "triangles": 55052,
+        "textured": 0
+      },
+      "medianMs": 20.8,
+      "minMs": 12.5,
+      "samples": 6
+    },
+    "new": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "scene": {
+        "meshes": 2102,
+        "triangles": 317237,
+        "textured": 1031
+      },
+      "medianMs": 29.1,
+      "minMs": 20.7,
+      "samples": 6
+    },
+    "chem": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "scene": {
+        "meshes": 733,
+        "triangles": 676858,
+        "textured": 367
+      },
+      "medianMs": 45.7,
+      "minMs": 37.4,
+      "samples": 6
+    },
+    "verdict": {
+      "newMedianMs": 29.1,
+      "oldMedianMs": 20.8,
+      "chemistryMedianMs": 45.7,
+      "vsOld": false,
+      "vsChemistry": true
+    }
+  },
+  "performanceNote": "同一块显卡、1440×1080、总览视角、三轮交错取样：本文件 29.1ms/帧，被否决的平面原版 20.8ms/帧，已验收的化学样板 45.7ms/帧。本文件不慢于化学样板。相对被否决的原版，画质提升确实换掉了帧时间。注意：headless rAF 在这块中核显卡上会贴到 vsync 档位（约 8 / 16.7 / 33.4ms），数字按档位读，不当精确帧时间用。",
+  "originalsUnchanged": 41,
+  "evidence": [
+    "before-mobile.png",
+    "before-overview.png",
+    "before-stage-2.png",
+    "before-stage-3.png",
+    "before-stage-4.png",
+    "before-stage-5.png",
+    "before-stage-6.png",
+    "before-stage-7.png",
+    "before-stage-8.png",
+    "final-overview.png",
+    "final-stage-1.png",
+    "final-stage-2.png",
+    "final-stage-3.png",
+    "final-stage-4.png",
+    "final-stage-5.png",
+    "final-stage-6.png",
+    "final-stage-7.png",
+    "final-stage-8.png",
+    "functional-verification.json",
+    "manifest.json",
+    "performance-AB.json",
+    "review-manifest.json",
+    "verified-mobile.png",
+    "改造前后对照.png"
+  ],
+  "knownLimits": [
+    "整体仍是低多边形程序化建模：砖石/木纹靠画布贴图，近景（纺织车间、汽船）能看出平面化与重复纹理。",
+    "天空为着色器渐变加程序云，阴天质感偏灰，云量与远山的层次仍不如化学样板的环境光照丰富。",
+    "人物仍是无面部细节的示意小人，只在中小景别成立；近景（纺织车间）会暴露简化的四肢。",
+    "田野与树篱用实例化色块表现，俯视近看呈团块状；田块边界在地形上有轻微穿插。",
+    "总览标签在镜头未稳定时可能少于 6 个（面板避让规则会临时隐藏压到面板/标题卡的标签）。",
+    "视觉验收未通过用户确认：本轮只证明功能、离线与结构指标，画质仍需人工判定。"
+  ]
+}

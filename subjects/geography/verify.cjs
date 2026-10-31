@@ -1,0 +1,110 @@
+const {chromium}=require('../build/node_modules/playwright');const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');const {pathToFileURL}=require('node:url');
+const output=path.join(__dirname,'evidence'),file=path.resolve(__dirname,'../../地理样板/高中地理.html');
+const num=s=>parseFloat(String(s).replace(/[^\d.\-]/g,''));
+(async()=>{assert.ok(fs.existsSync(file),'Geography sample has not been built');
+ const browser=await chromium.launch({channel:'chrome',headless:true});const errors=[],external=[];
+ try{
+  const context=await browser.newContext({viewport:{width:1440,height:1080},offline:true});
+  const page=await context.newPage();
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  page.on('request',r=>{if(/^https?:/.test(r.url()))external.push(r.url());});
+  await page.goto(pathToFileURL(file).href);
+  await page.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:120000});
+  assert.equal(await page.$eval('h1',e=>e.textContent.trim()),'水循环 · 一滴水的旅程');
+  assert.equal(await page.locator('#steps button').count(),8);
+  const readMetrics=async()=>{
+   const rows=await page.$$eval('#metrics .metric',els=>els.map(e=>[e.querySelector('span').textContent,(e.querySelector('strong').getAttribute('title')||e.querySelector('strong').textContent).trim()]));
+   const out={};for(const [k,v] of rows)out[k.trim()]=num(v);
+   return out;};
+  const profile=await page.evaluate(()=>{
+   const root=lessonApp.scene;let textured=0,triangles=0,meshes=0,instanced=0,named=0;
+   const want=['terrain','strata','river','ocean','rain-main','rain-ocean','rain-inland','infiltration','groundwater',
+    'transport-vapor','evap-ocean-near','hero-trail','cycle-ocean-land','cycle-ocean-ocean','cycle-land-land','underground'];
+   const seen={};
+   root.traverse(o=>{if(o.name&&want.includes(o.name))seen[o.name]=true;
+    if(o.isInstancedMesh)instanced+=o.count;
+    if(o.isMesh){meshes++;const mats=Array.isArray(o.material)?o.material:[o.material];if(mats.some(m=>m&&m.map))textured++;
+     triangles+=((o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3)*(o.isInstancedMesh?o.count:1);}});
+   return {textured,triangles,meshes,instanced,named:want.filter(n=>seen[n]).length,wanted:want.length};});
+  assert.equal(profile.named,profile.wanted,'every named water-path object must be live in the browser');
+  assert.ok(profile.meshes>150,'mesh density too low: '+profile.meshes);
+  assert.ok(profile.textured>60,'textured materials too low: '+profile.textured);
+  assert.ok(profile.triangles>100000,'triangle budget too low: '+profile.triangles);
+  assert.ok(profile.instanced>2500,'vegetation must be instanced in bulk: '+profile.instanced);
+  for(let i=0;i<8;i++){await page.locator('#steps [data-stage="'+i+'"]').click();
+   assert.equal(await page.evaluate(()=>lessonApp.state.stage),i);
+   assert.ok((await page.$eval('#stage-title',e=>e.textContent)).trim().length>3,'stage '+i+' has no title');}
+  const labelSets=[];
+  for(const s of [0,3,5,7]){await page.locator('#steps [data-stage="'+s+'"]').click();await page.waitForTimeout(400);
+   labelSets.push(await page.evaluate(()=>[...document.querySelectorAll('.scene-label')].filter(e=>e.offsetParent!==null&&getComputedStyle(e).display!=='none').map(e=>e.textContent)));}
+  assert.ok(labelSets[0].length>0&&labelSets[2].length>0,'per-stage labels must render');
+  assert.notDeepEqual(labelSets[0],labelSets[2],'labels must follow the stage');
+  assert.ok(labelSets[2].some(t=>!labelSets[1].includes(t))&&labelSets[1].some(t=>!labelSets[2].includes(t)),'each stage must own labels the other stages do not show');
+  const base=await readMetrics();
+  assert.equal(base['陆地降水'],45.5);assert.equal(base['地表径流'],29.6);assert.equal(base['下渗'],15.9);assert.equal(base['大气水汽 S'],65.0);
+  await page.locator('#steps [data-stage="0"]').click();
+  await page.locator('#run').click();await page.waitForFunction(()=>lessonApp.state.elapsed>.3,null,{timeout:20000});
+  await page.locator('#run').click();const frozen=await page.evaluate(()=>lessonApp.state.elapsed);
+  await page.waitForTimeout(400);assert.equal(await page.evaluate(()=>lessonApp.state.elapsed),frozen,'pausing must freeze simulation time');
+  await page.locator('#steps [data-stage="4"]').click();
+  await page.locator('[data-control="permeability"]').fill('80');await page.locator('[data-control="permeability"]').dispatchEvent('input');
+  await page.waitForTimeout(250);
+  assert.equal(await page.$eval('#split-infil-pct',e=>e.textContent.trim()),'80%');
+  assert.equal(await page.$eval('#split-runoff-pct',e=>e.textContent.trim()),'20%');
+  const wet=await readMetrics();assert.ok(wet['下渗']>wet['地表径流'],'raising infiltration share must flip the split: '+JSON.stringify(wet));
+  await page.locator('#steps [data-stage="7"]').click();await page.waitForTimeout(300);
+  await page.locator('[data-control="wind"]').fill('10');await page.locator('[data-control="wind"]').dispatchEvent('input');
+  await page.waitForTimeout(250);
+  const windy=await readMetrics();assert.ok(windy['陆地降水']>45.5,'wind must load land precipitation: '+windy['陆地降水']);
+  assert.equal(await page.evaluate(()=>{let i=0;lessonApp.scene.traverse(o=>{if(o.isDirectionalLight)i++;});return i>0;}),true);
+  const sunBefore=await page.evaluate(()=>{let v=0;lessonApp.scene.traverse(o=>{if(o.isDirectionalLight&&o.castShadow)v=o.intensity;});return v;});
+  await page.locator('[data-control="sun"]').fill('100');await page.locator('[data-control="sun"]').dispatchEvent('input');
+  await page.waitForTimeout(250);
+  const sunAfter=await page.evaluate(()=>{let v=0;lessonApp.scene.traverse(o=>{if(o.isDirectionalLight&&o.castShadow)v=o.intensity;});return v;});
+  assert.ok(sunAfter>sunBefore,'the radiation slider must brighten the key light: '+sunBefore+' -> '+sunAfter);
+  await page.locator('#reset').click();await page.waitForTimeout(300);
+  assert.deepEqual(await readMetrics(),base,'reset must restore the calibrated defaults');
+  await page.locator('#steps [data-stage="7"]').click();await page.waitForTimeout(300);
+  assert.equal(await page.locator('#cycle-chips').isHidden(),false,'the three-cycle selector must appear on the synthesis stage');
+  const marineOpacity=()=>page.evaluate(()=>{const o=lessonApp.scene.getObjectByName('rain-ocean');return o.material.uniforms.uOpacity.value;});
+  const allMode=await marineOpacity();
+  await page.locator('#cycle-chips [data-cycle="ocean-land"]').click();await page.waitForTimeout(300);
+  assert.equal(await page.locator('#cycle-chips [data-cycle="ocean-land"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#cycle-chips [data-cycle="ocean-ocean"]').getAttribute('aria-pressed'),'false');
+  const dimmed=await marineOpacity();assert.ok(dimmed<allMode*.3,'isolating one cycle must dim the marine cycle: '+allMode+' -> '+dimmed);
+  await page.locator('#cycle-chips [data-cycle="ocean-land"]').click();await page.waitForTimeout(300);
+  assert.ok(Math.abs(await marineOpacity()-allMode)<1e-6,'toggling back must restore all three cycles');
+  await page.locator('#steps [data-stage="5"]').click();await page.waitForTimeout(300);
+  const cutBefore=await page.evaluate(()=>lessonApp.scene.getObjectByName('underground').visible);
+  await page.locator('#cutaway').click();await page.waitForTimeout(300);
+  assert.notEqual(await page.evaluate(()=>lessonApp.scene.getObjectByName('underground').visible),cutBefore,'the underground toggle must change the section');
+  await page.locator('#cutaway').click();await page.waitForTimeout(200);
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'mobile must not overflow horizontally');
+  await page.locator('#next').click();assert.equal(await page.evaluate(()=>lessonApp.state.stage),6);
+  await page.waitForTimeout(1200);await page.screenshot({path:path.join(output,'verified-mobile.png')});
+  await page.setViewportSize({width:1440,height:1080});await page.locator('#reset').click();await page.waitForTimeout(1400);
+  const p0=await page.evaluate(()=>lessonApp.camera.position.toArray());
+  await page.mouse.move(500,570);await page.mouse.down();await page.mouse.move(640,570,{steps:12});await page.mouse.up();
+  await page.waitForTimeout(600);const p1=await page.evaluate(()=>lessonApp.camera.position.toArray());
+  assert.ok(p0.some((x,i)=>Math.abs(x-p1[i])>.3),'drag must orbit the section');
+  await page.mouse.wheel(0,-200);await page.waitForTimeout(600);const p2=await page.evaluate(()=>lessonApp.camera.position.toArray());
+  assert.ok(p1.some((x,i)=>Math.abs(x-p2[i])>.3),'wheel must zoom the section');
+  await page.locator('#reset').click();await page.waitForTimeout(1600);
+  const p3=await page.evaluate(()=>lessonApp.camera.position.toArray());
+  assert.ok(p3.every((x,i)=>Math.abs(x-p0[i])<1.5),'reset must restore the framing: '+JSON.stringify([p0,p3]));
+  await page.screenshot({path:path.join(output,'verified-desktop.png')});
+  assert.deepEqual(errors,[],'page errors: '+JSON.stringify(errors));
+  assert.deepEqual(external,[],'external requests: '+JSON.stringify(external));
+  const baseline=JSON.parse(fs.readFileSync(path.join(__dirname,'baseline.json'),'utf8'));
+  const root=path.resolve(__dirname,'../..');
+  for(const [f,hash]of Object.entries(baseline))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex'),hash,'Original changed: '+f);
+  const result={offline:true,file:path.relative(root,file).replace(/\\/g,'/'),externalRequests:external.length,errors,
+   stages:8,title:'水循环 · 一滴水的旅程',calibration:base,splitControl:true,windControl:true,sunControl:true,reset:true,
+   pauseFreeze:true,threeCycles:true,cutaway:true,labelsByStage:labelSets.map(l=>l.length),mobile:true,orbit:true,wheel:true,
+   oldFilesUnchanged:Object.keys(baseline).length,profile,visualAcceptance:'pending-user-review'};
+  fs.writeFileSync(path.join(output,'functional-verification.json'),JSON.stringify(result,null,2));
+  console.log(JSON.stringify(result));await context.close();
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

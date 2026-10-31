@@ -1,0 +1,44 @@
+{
+  "method": "median rAF interval over 3x60 frames at 1440x1080, overview view, continuous render; three builds interleaved twice on one GPU",
+  "caveat": "headless rAF on this integrated GPU snaps to vsync steps (about 8 / 16.7 / 33.4 ms), so read these as coarse tiers rather than exact frame times",
+  "old": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "scene": {
+      "meshes": 296,
+      "triangles": 55052,
+      "textured": 0
+    },
+    "medianMs": 20.8,
+    "minMs": 12.5,
+    "samples": 6
+  },
+  "new": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "scene": {
+      "meshes": 2102,
+      "triangles": 317237,
+      "textured": 1031
+    },
+    "medianMs": 29.1,
+    "minMs": 20.7,
+    "samples": 6
+  },
+  "chem": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "scene": {
+      "meshes": 733,
+      "triangles": 676858,
+      "textured": 367
+    },
+    "medianMs": 45.7,
+    "minMs": 37.4,
+    "samples": 6
+  },
+  "verdict": {
+    "newMedianMs": 29.1,
+    "oldMedianMs": 20.8,
+    "chemistryMedianMs": 45.7,
+    "vsOld": false,
+    "vsChemistry": true
+  }
+}

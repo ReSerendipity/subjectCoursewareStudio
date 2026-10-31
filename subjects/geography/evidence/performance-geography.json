@@ -1,0 +1,27 @@
+{
+  "method": "median rAF interval over 3x60 frames at 1440x1080, overview stage, continuous render, same GPU",
+  "old": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "weight": {
+      "drawCalls": 86,
+      "triangles": 43708
+    },
+    "medianMs": 8.3,
+    "minMs": 8.3,
+    "fps": 120.5
+  },
+  "new": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "weight": {
+      "drawCalls": 1,
+      "triangles": 1
+    },
+    "medianMs": 16.8,
+    "minMs": 16.7,
+    "fps": 59.5
+  },
+  "verdict": {
+    "newVsOldMs": 8.5,
+    "note": "Both files measured on the same GPU in the same browser session order; lower ms is better."
+  }
+}

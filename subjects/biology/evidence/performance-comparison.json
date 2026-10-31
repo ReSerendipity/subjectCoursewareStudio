@@ -1,0 +1,24 @@
+{
+  "method": "median rAF interval, 3 x 60 frames, 1440x1080, overview stage, same GPU and browser build",
+  "old": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "cost": {
+      "meshes": 244,
+      "tris": 75282
+    },
+    "medianMs": 20.7,
+    "minMs": 8.3,
+    "maxMs": 20.9
+  },
+  "new": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "cost": {
+      "meshes": 653,
+      "tris": 430216
+    },
+    "medianMs": 25.1,
+    "minMs": 25,
+    "maxMs": 50
+  },
+  "verdict": "new file median frame time 25.1 ms vs original 20.7 ms (653 meshes / 430216 triangles vs 244 meshes / 75282 triangles)"
+}

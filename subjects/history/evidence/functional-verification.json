@@ -1,0 +1,39 @@
+{
+  "offline": true,
+  "file": "历史样板/高中历史.html",
+  "bytes": 856535,
+  "sha256": "20705a77d04cdbbe580a999024ba55883ce3059e3a35f46737f9f4b79e6ac775",
+  "externalRequests": 0,
+  "errors": [],
+  "stages": 8,
+  "pauseFreezesClock": true,
+  "speedChangesMachinery": true,
+  "yearGating": true,
+  "sourceCardsUnlock": true,
+  "impactTags": true,
+  "signatureMobile": {
+    "top": 1062.25,
+    "height": 365.859375,
+    "scrollable": true,
+    "yearVisible": true
+  },
+  "labels": {
+    "overview": 4,
+    "rail": 2,
+    "railTexts": [
+      "1825 斯托克顿—达灵顿铁路",
+      "机车与煤车"
+    ]
+  },
+  "orbit": true,
+  "wheel": true,
+  "reset": true,
+  "mobile": true,
+  "oldFilesUnchanged": 41,
+  "profile": {
+    "textured": 1031,
+    "triangles": 317237,
+    "meshes": 2102
+  },
+  "visualAcceptance": "pending-user-review"
+}

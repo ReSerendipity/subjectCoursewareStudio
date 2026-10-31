@@ -1,0 +1,61 @@
+/* Signature UI: the valley's ninety years, year/source cards, causal rail. */
+#hist-signature{margin:12px 0 4px;padding:13px 13px 11px;border:1px solid #c8b78f88;border-radius:16px;background:linear-gradient(155deg,#fbf6ea,#efe5d0);box-shadow:inset 0 1px 0 #fffdf6,0 6px 18px #382c1712}
+.hist-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:5px}
+.hist-head .hist-title{display:flex;flex-direction:column;gap:2px}
+.hist-head h4{margin:0;font:700 15px/1.2 Georgia,"Microsoft YaHei",serif;letter-spacing:.09em;color:#5b4a32;text-transform:uppercase}
+.hist-head .hist-sub{font-size:11px;color:#8a7a5e;letter-spacing:.04em}
+.hist-head .hist-year{font:700 27px/1 Georgia,serif;color:#8f3f21;letter-spacing:.01em;white-space:nowrap}
+.hist-head .hist-year small{font:600 11px/1 "Microsoft YaHei",sans-serif;color:#8a7a5e;margin-left:2px}
+#hist-axis{display:block;width:100%;height:92px;margin:2px 0 4px}
+#hist-feature{display:grid;grid-template-columns:58px 1fr;gap:9px;align-items:center;padding:8px 9px;border-radius:11px;background:#243733;color:#f3ecda;border:1px solid #0e1a1666;box-shadow:0 2px 8px #1a241c26;position:relative;overflow:hidden}
+#hist-feature:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0 0,#d7a85c2e,transparent 60%);pointer-events:none}
+#hist-feature .f-year{font:700 25px/1 Georgia,serif;color:#f0c376;text-align:center;border-right:1px solid #f0c37644;padding-right:7px}
+#hist-feature .f-main{min-width:0}
+#hist-feature .f-main b{display:block;font-size:14px;line-height:1.35;font-weight:700;color:#fff8e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hist-feature .f-main small{display:block;font-size:10.5px;color:#c9bea4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hist-feature .f-state{position:absolute;top:7px;right:8px;font-size:9.5px;padding:2px 6px;border-radius:99px;background:#d9a94a;color:#2d2314;font-weight:700;letter-spacing:.03em}
+#hist-feature.pending{opacity:.86;filter:saturate(.7)}
+#hist-feature.pending .f-state{background:#cbbda0;color:#433a2a}
+#hist-cards{display:flex;gap:7px;overflow-x:auto;padding:8px 1px 4px;scrollbar-width:thin;scrollbar-color:#b9a887 transparent}
+#hist-cards::-webkit-scrollbar{height:5px}
+#hist-cards::-webkit-scrollbar-thumb{background:#b9a88799;border-radius:9px}
+.hist-card{flex:0 0 132px;padding:6px 8px 7px;border-radius:9px;background:#fffaf0;border:1px solid #cdbb966b;box-shadow:0 1px 3px #3b2d1410;position:relative;min-height:64px}
+.hist-card[hidden]{display:none}
+.hist-card .c-year{font:700 16px/1 Georgia,serif;color:#8f3f21}
+.hist-card .c-title{display:block;font-size:11px;line-height:1.32;color:#3d3427;margin-top:3px;font-weight:600;max-height:2.7em;overflow:hidden}
+.hist-card .c-source{display:block;font-size:9px;line-height:1.3;color:#8b7b5f;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-card.active{border-color:#b1782f;box-shadow:0 0 0 2px #d8a7564d,0 2px 7px #3b2d141c;background:#fff5dd}
+.hist-card.active:after{content:"本段节点";position:absolute;top:-6px;right:6px;font-size:8px;padding:1px 5px;border-radius:99px;background:#a6622c;color:#fff5e2;letter-spacing:.04em}
+.hist-section{margin-top:9px;border-top:1px dashed #b7a5815c;padding-top:8px}
+.hist-section-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+.hist-section-head b{font-size:11px;letter-spacing:.12em;color:#6b5a3f;text-transform:uppercase}
+.hist-section-head span{font-size:9.5px;color:#96866a}
+.hist-lanes{display:grid;grid-template-columns:1fr 16px 1fr 16px 1fr;align-items:stretch;gap:0}
+.hist-lane{background:#fdf8ec;border:1px solid #d2c3a1a6;border-radius:8px;padding:5px 5px 6px;min-width:0}
+.hist-lane header{font-size:9.5px;letter-spacing:.08em;color:#8a6a3c;font-weight:700;margin-bottom:3px;text-align:center}
+.hist-node{font-size:10px;line-height:1.3;color:#403729;padding:2px 3px;border-radius:4px;background:#f2e8d3;margin-top:3px;text-align:center;overflow-wrap:anywhere}
+.hist-lane.tech .hist-node{background:#eee4cf}
+.hist-lane.org .hist-node{background:#e8e1d2}
+.hist-lane.soc .hist-node{background:#e3e5d6}
+.hist-coupling{display:flex;align-items:center;justify-content:center;font-size:13px;color:#a3763a;font-weight:700}
+.hist-note{margin-top:6px;font-size:10px;line-height:1.45;color:#7b6a4e;background:#f3ead8;border-left:3px solid #b8863f;padding:4px 7px;border-radius:0 5px 5px 0}
+#hist-impact{margin-top:9px;border-top:1px dashed #b7a5815c;padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#hist-impact[hidden]{display:none}
+.hist-impact-col{border-radius:9px;padding:6px 7px 7px;border:1px solid}
+.hist-impact-col header{font-size:10.5px;letter-spacing:.1em;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.hist-impact-col header i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.hist-impact-col.good{background:#eef4e8;border-color:#9fb78b}
+.hist-impact-col.good header{color:#38603f}.hist-impact-col.good header i{background:#4e8256}
+.hist-impact-col.cost{background:#f7ece4;border-color:#d0a58d}
+.hist-impact-col.cost header{color:#83392a}.hist-impact-col.cost header i{background:#a44a34}
+.hist-tag{display:inline-block;font-size:10px;line-height:1.3;padding:2px 6px;margin:2px 3px 0 0;border-radius:99px;background:#ffffffaa;border:1px solid #00000012;color:#3b3327}
+.hist-impact-col.good .hist-tag{border-color:#8baa7866}
+.hist-impact-col.cost .hist-tag{border-color:#bd8a7266}
+.hist-active-label{font-size:10px;color:#8a7a5e}
+.scene-label.impact-good{background:#173a2ce8;border-color:#77ba95;color:#eaf8ef}
+.scene-label.impact-cost{background:#4b201ae8;border-color:#e09b7d;color:#fff0e7}
+@media(min-width:1700px){.hist-head h4{font-size:17px}.hist-head .hist-year{font-size:32px}#hist-axis{height:104px}#hist-feature .f-main b{font-size:16px}#hist-feature .f-main small{font-size:12px}.hist-card{flex-basis:150px}.hist-card .c-title{font-size:12.5px}.hist-node{font-size:11px}.hist-note{font-size:11px}}
+@media(max-width:1100px) and (min-width:701px){.hist-head h4{font-size:12px}.hist-head .hist-year{font-size:22px}#hist-axis{height:78px}#hist-feature .f-main b{font-size:12px}.hist-card{flex-basis:118px}.hist-card .c-title{font-size:10px}.hist-node{font-size:9px}.hist-lanes{grid-template-columns:1fr 13px 1fr 13px 1fr}}
+@media(max-width:700px){#hist-signature{padding:10px;border-radius:13px}#hist-axis{height:74px}.hist-head h4{font-size:11px;letter-spacing:.05em}.hist-head .hist-sub{display:none}.hist-head .hist-year{font-size:22px}#hist-feature{grid-template-columns:46px 1fr;padding:6px 7px}#hist-feature .f-year{font-size:20px}#hist-feature .f-main b{font-size:12px}#hist-feature .f-main small{font-size:9px}#hist-feature .f-state{font-size:8px;top:5px;right:6px}.hist-card{flex-basis:116px;min-height:58px;padding:5px 6px}.hist-card .c-year{font-size:14px}.hist-card .c-title{font-size:10px}.hist-card .c-source{font-size:8px}.hist-lane{padding:4px}.hist-lane header{font-size:8.5px}.hist-node{font-size:8.5px;line-height:1.25}.hist-note{font-size:9px}.hist-tag{font-size:9px}.hist-section-head b{font-size:10px}.hist-section-head span{font-size:8.5px}}
+#feedback{display:none}
+@media(max-width:700px){#panel-scroll{display:flex;flex-direction:column}#panel-scroll>*{order:5}#panel-scroll>#adjust{order:1}#panel-scroll>#intro{order:2}#hist-signature{order:3}#hist-cards .c-source{display:none}.hist-card{min-height:48px}}
