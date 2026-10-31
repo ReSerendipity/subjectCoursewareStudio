@@ -1,0 +1,12 @@
+# 新仓最小基线（脚手架 §15.7）；其余规则按 §3 / §9 追加
+/local/
+AGENTS.md
+node_modules/
+package-lock.json
+*.log
+serve.log
+__pycache__/
+.DS_Store
+toolkit/base/browsers/
+subjects/*/chrome-profile-open/
+subjects/*/app.built.js
