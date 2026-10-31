@@ -1,0 +1,7 @@
+const {chromium}=require('../build/node_modules/playwright');const path=require('node:path'),fs=require('node:fs');
+const out=path.join(__dirname,'evidence');const file='file:///'+path.resolve(__dirname,'variant-cams.html').split(path.sep).join('/');
+async function open(browser){const p=await browser.newPage({viewport:{width:1440,height:1080},deviceScaleFactor:1,offline:true});await p.goto(file);await p.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:120000});await p.waitForTimeout(1600);return p;}
+async function shot(page,name){await page.mouse.move(700,520);await page.mouse.move(730,540);await page.waitForTimeout(450);await page.screenshot({path:path.join(out,name)});}
+(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-background-timer-throttling']});const cams={A:{target:[.4,2.7,0],distance:11.5,azimuth:-.45,polar:1.0},B:{target:[.4,2.8,0],distance:15.5,azimuth:-.5,polar:1.02},C:{target:[.2,2.9,0],distance:11.0,azimuth:-.3,polar:.88}};
+ try{for(const k of Object.keys(cams)){const p=await open(browser);await p.evaluate(c=>{lessonApp.model.targets[2]=c;},cams[k]);await p.locator('#steps [data-stage="2"]').click();await p.waitForTimeout(2300);await shot(p,'ab-cam-'+k+'.png');await p.close();}
+ fs.writeFileSync(path.join(out,'ab-cams.json'),JSON.stringify(cams,null,2));console.log('ok');}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

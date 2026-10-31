@@ -1,0 +1,15 @@
+{
+  "method": "median rAF interval over 3x60 frames at 1440x1080, overview, continuous render",
+  "old": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "medianMs": 4.2,
+    "minMs": 4.2,
+    "maxMs": 4.2
+  },
+  "new": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "medianMs": 12.6,
+    "minMs": 12.6,
+    "maxMs": 12.6
+  }
+}

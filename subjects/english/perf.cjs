@@ -1,0 +1,9 @@
+const {chromium}=require('../build/node_modules/playwright');const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
+async function measure(page){const rounds=[];for(let r=0;r<3;r++){rounds.push(await page.evaluate(()=>new Promise(resolve=>{const ds=[];let n=0,last=performance.now();const step=t=>{if(n>0)ds.push(t-last);last=t;n++;if(n<61)requestAnimationFrame(step);else{ds.sort((a,b)=>a-b);resolve(ds[30]-16.667>0?ds[30]:ds[30]);}};requestAnimationFrame(step);})));}rounds.sort((a,b)=>a-b);return {medianMs:+rounds[1].toFixed(2),minMs:+rounds[0].toFixed(2),maxMs:+rounds[2].toFixed(2)};}
+async function open(browser,url){const p=await browser.newPage({viewport:{width:1440,height:1080},deviceScaleFactor:1});await p.goto(url);await p.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:120000});await p.waitForTimeout(2200);const info=await p.evaluate(()=>{const gl=lessonApp.renderer.getContext();const ext=gl.getExtension('WEBGL_debug_renderer_info');return {renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'',stage:lessonApp.state.stage};});return {p,info};}
+(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-background-timer-throttling']});try{
+ const old=await open(browser,pathToFileURL(path.resolve(__dirname,'../../交付/高中英文.html')).href);const oldM=await measure(old.p);await old.p.close();
+ const neu=await open(browser,'http://127.0.0.1:8773/');const newM=await measure(neu.p);await neu.p.close();
+ const out={method:'median rAF interval over 3x60 frames at 1440x1080, overview, continuous render',old:{renderer:old.info.renderer,...oldM},new:{renderer:neu.info.renderer,...newM}};
+ fs.writeFileSync(path.join(__dirname,'evidence/performance-english.json'),JSON.stringify(out,null,2));console.log(JSON.stringify(out,null,2));
+ }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

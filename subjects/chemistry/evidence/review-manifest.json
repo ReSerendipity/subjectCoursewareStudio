@@ -1,0 +1,30 @@
+{
+  "status": "sample-awaiting-user-review",
+  "file": "<源工作区>",
+  "sha256": "f4d43e265b8e94b00a63db99a8e99e4a43cd47f953b5a2d32e30ccc1d6021433",
+  "size": 840924,
+  "comparison": "<源工作区>",
+  "materialPass": {
+    "request": "优化金属与玻璃的材质质感（结构、布局、交互不变）",
+    "metalComparison": "<源工作区>",
+    "glassDetail": "<源工作区>",
+    "detail1to1": "<源工作区>",
+    "beforeReconstructionCheck": "<源工作区>",
+    "beforeNote": "改前画面由旧材质常量与旧 64px 环境贴图在同镜头下重建；已在三个机位与 13:31 实拍对照校验。",
+    "performance": "<源工作区>",
+    "changedFiles": [
+      "output/chemistry-rebuild/industrial.js",
+      "output/chemistry-rebuild/plant.js（修复红色漆被曲轴动画改色）",
+      "output/chemistry-rebuild/build.cjs（仅新增取证构建分支）"
+    ],
+    "untouched": [
+      "设备结构、站位布局、镜头、交互、UI 样式"
+    ]
+  },
+  "scope": "合成氨工厂化学样板；不修改原九科交付",
+  "functionalEvidence": "functional-verification.json",
+  "remainingVisualDifferences": [
+    "设备比例、厂区布局及材质光照仍非原视频资产的逐像素复现。",
+    "样板等待用户视觉认可，功能验证不代表视觉验收通过。"
+  ]
+}

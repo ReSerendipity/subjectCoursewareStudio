@@ -1,0 +1,479 @@
+{
+  "subject": "高中物理",
+  "topic": "电磁感应 · 交流发电机（磁场 · 转动线圈 · 两个完整集流环）",
+  "deliverable": {
+    "path": "<源工作区>",
+    "bytes": 869776,
+    "sha256": "a23059e7515bd1fb44e2b59ae84adae3eddb4867cd394f44363903bb9e90eed6",
+    "standalone": true,
+    "externalRequests": 0,
+    "builtFrom": [
+      "lesson-data.cjs",
+      "physics-kit.js",
+      "scene.js",
+      "physics-hud.js",
+      "physics.css",
+      "refine.css",
+      "build.cjs"
+    ]
+  },
+  "stages": [
+    "全景",
+    "磁场",
+    "线圈",
+    "磁通量",
+    "电流",
+    "集流环",
+    "能量"
+  ],
+  "controls": [
+    "rpm（含负值反转）",
+    "field B",
+    "turns N",
+    "resistance R"
+  ],
+  "keyInstrument": "异步示波镜：e(t) 实时波形 + Φ/Φₘ 叠画 + θ=0 触发标记 + Φ 与 e 双指针表 + 定格 θ=0",
+  "structural": {
+    "file": "physics.test.cjs",
+    "pass": 6,
+    "fail": 0,
+    "command": "node --test physics.test.cjs"
+  },
+  "functional": {
+    "offline": true,
+    "externalRequests": 0,
+    "errors": [],
+    "title": "电磁感应 · 发电机如何工作",
+    "stages": 7,
+    "instrumentHud": {
+      "waveform": true,
+      "gauge": true,
+      "readouts": true,
+      "frozenBadge": true,
+      "measuredFrequency": 0.75
+    },
+    "pause": true,
+    "turnsScale": 30,
+    "fieldZero": {
+      "peak": "0.000",
+      "flux": "0.0000",
+      "emf": "0.000"
+    },
+    "rpmZero": {
+      "peak": "0.000",
+      "emf": "0.000",
+      "freezeDisabled": true
+    },
+    "resistance": {
+      "peakConstant": true,
+      "peakCurrentRatio": 10.01
+    },
+    "freeze": {
+      "theta": "0.00",
+      "flux": "0.0960",
+      "emf": "0.000",
+      "phiNorm": "1.0000",
+      "emfNorm": "0.0000"
+    },
+    "reverse": {
+      "rpm": "-45",
+      "freq": "0.750",
+      "sign": "-1",
+      "eMatchesSin": true
+    },
+    "slipRings": {
+      "completeRings": 2,
+      "noCommutator": true
+    },
+    "reset": true,
+    "orbit": true,
+    "wheel": true,
+    "mobile": {
+      "overflow": 0,
+      "panelDockedBelow": true,
+      "hudVisible": true
+    },
+    "stageLabels": {
+      "0": [
+        "交流发电机 · 磁极间转动线圈",
+        "铜绕组 · 多匝示意",
+        "外电阻 R"
+      ],
+      "1": [
+        "N 极",
+        "S 极",
+        "磁感线 N → S（匀强磁场）"
+      ],
+      "2": [
+        "铜绕组 · 有限匝数仅作示意",
+        "叠片铁芯"
+      ],
+      "3": [
+        "法线 n",
+        "θ：n 与 B 的夹角",
+        "Φ = BS cosθ"
+      ],
+      "4": [
+        "i = e / R · 每半周反向"
+      ],
+      "5": [
+        "电刷不随线圈转动",
+        "完整集流环 ①",
+        "完整集流环 ②",
+        "绝缘隔环（不是换向器）"
+      ],
+      "6": [
+        "外力矩 · 机械能输入",
+        "电能输出 · P平均 = Eₘ²/(2R)"
+      ]
+    },
+    "oldFilesUnchanged": 41,
+    "profile": {
+      "textured": 310,
+      "triangles": 131118,
+      "meshes": 527,
+      "materials": 48
+    },
+    "visualAcceptance": "pending-user-review"
+  },
+  "performance": {
+    "method": "median rAF interval over 3x60 frames at 1440x1080, overview, continuous render",
+    "new": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "bytes": 869776,
+      "medianMs": 20.8,
+      "medianFps": 48.1,
+      "minMs": 20.8
+    },
+    "old": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "bytes": 740777,
+      "medianMs": 8.3,
+      "medianFps": 120.5,
+      "minMs": 8.2
+    },
+    "deltaMedianMs": 12.5
+  },
+  "baseline": {
+    "entries": 41,
+    "unchanged": true
+  },
+  "evidence": [
+    {
+      "file": "before-overview.png",
+      "bytes": 521229
+    },
+    {
+      "file": "before-stage-3.png",
+      "bytes": 605249
+    },
+    {
+      "file": "before-stage-5.png",
+      "bytes": 589639
+    },
+    {
+      "file": "before-stage-6.png",
+      "bytes": 520866
+    },
+    {
+      "file": "diag-nosouth.png",
+      "bytes": 1584557
+    },
+    {
+      "file": "final-forward-rpm45.png",
+      "bytes": 1643491
+    },
+    {
+      "file": "final-freeze-theta0-rpm45.png",
+      "bytes": 1548428
+    },
+    {
+      "file": "final-mobile.png",
+      "bytes": 327192
+    },
+    {
+      "file": "final-overview.png",
+      "bytes": 1500711
+    },
+    {
+      "file": "final-reverse-rpm-minus45.png",
+      "bytes": 1628336
+    },
+    {
+      "file": "final-stage-1.png",
+      "bytes": 1467827
+    },
+    {
+      "file": "final-stage-2.png",
+      "bytes": 1525174
+    },
+    {
+      "file": "final-stage-3.png",
+      "bytes": 1543631
+    },
+    {
+      "file": "final-stage-4.png",
+      "bytes": 1645744
+    },
+    {
+      "file": "final-stage-5.png",
+      "bytes": 1591936
+    },
+    {
+      "file": "final-stage-6.png",
+      "bytes": 1499628
+    },
+    {
+      "file": "functional-verification.json",
+      "bytes": 1906
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 242
+    },
+    {
+      "file": "performance-generator.json",
+      "bytes": 522
+    },
+    {
+      "file": "probe-mobile-stage5.png",
+      "bytes": 331678
+    },
+    {
+      "file": "v1-forward-rpm45.png",
+      "bytes": 931974
+    },
+    {
+      "file": "v1-freeze-theta0-rpm45.png",
+      "bytes": 970255
+    },
+    {
+      "file": "v1-mobile.png",
+      "bytes": 274057
+    },
+    {
+      "file": "v1-overview.png",
+      "bytes": 1109882
+    },
+    {
+      "file": "v1-reverse-rpm-minus45.png",
+      "bytes": 932558
+    },
+    {
+      "file": "v1-stage-1.png",
+      "bytes": 1016538
+    },
+    {
+      "file": "v1-stage-2.png",
+      "bytes": 868657
+    },
+    {
+      "file": "v1-stage-3.png",
+      "bytes": 966727
+    },
+    {
+      "file": "v1-stage-4.png",
+      "bytes": 932463
+    },
+    {
+      "file": "v1-stage-5.png",
+      "bytes": 884348
+    },
+    {
+      "file": "v1-stage-6.png",
+      "bytes": 1084142
+    },
+    {
+      "file": "v2-forward-rpm45.png",
+      "bytes": 1627456
+    },
+    {
+      "file": "v2-freeze-theta0-rpm45.png",
+      "bytes": 1568283
+    },
+    {
+      "file": "v2-mobile.png",
+      "bytes": 338308
+    },
+    {
+      "file": "v2-overview.png",
+      "bytes": 1500505
+    },
+    {
+      "file": "v2-reverse-rpm-minus45.png",
+      "bytes": 1635120
+    },
+    {
+      "file": "v2-stage-1.png",
+      "bytes": 1469538
+    },
+    {
+      "file": "v2-stage-2.png",
+      "bytes": 1543112
+    },
+    {
+      "file": "v2-stage-3.png",
+      "bytes": 1563600
+    },
+    {
+      "file": "v2-stage-4.png",
+      "bytes": 1634608
+    },
+    {
+      "file": "v2-stage-5.png",
+      "bytes": 1596567
+    },
+    {
+      "file": "v2-stage-6.png",
+      "bytes": 1497479
+    },
+    {
+      "file": "v3-forward-rpm45.png",
+      "bytes": 1638747
+    },
+    {
+      "file": "v3-freeze-theta0-rpm45.png",
+      "bytes": 1584210
+    },
+    {
+      "file": "v3-mobile.png",
+      "bytes": 338194
+    },
+    {
+      "file": "v3-overview.png",
+      "bytes": 1498492
+    },
+    {
+      "file": "v3-reverse-rpm-minus45.png",
+      "bytes": 1631889
+    },
+    {
+      "file": "v3-stage-1.png",
+      "bytes": 1479713
+    },
+    {
+      "file": "v3-stage-2.png",
+      "bytes": 1532726
+    },
+    {
+      "file": "v3-stage-3.png",
+      "bytes": 1580285
+    },
+    {
+      "file": "v3-stage-4.png",
+      "bytes": 1633224
+    },
+    {
+      "file": "v3-stage-5.png",
+      "bytes": 1470779
+    },
+    {
+      "file": "v3-stage-6.png",
+      "bytes": 1491235
+    },
+    {
+      "file": "v4-forward-rpm45.png",
+      "bytes": 1648951
+    },
+    {
+      "file": "v4-freeze-theta0-rpm45.png",
+      "bytes": 1585099
+    },
+    {
+      "file": "v4-mobile.png",
+      "bytes": 327672
+    },
+    {
+      "file": "v4-overview.png",
+      "bytes": 1501809
+    },
+    {
+      "file": "v4-reverse-rpm-minus45.png",
+      "bytes": 1644235
+    },
+    {
+      "file": "v4-stage-1.png",
+      "bytes": 1485598
+    },
+    {
+      "file": "v4-stage-2.png",
+      "bytes": 1537217
+    },
+    {
+      "file": "v4-stage-3.png",
+      "bytes": 1580018
+    },
+    {
+      "file": "v4-stage-4.png",
+      "bytes": 1647212
+    },
+    {
+      "file": "v4-stage-5.png",
+      "bytes": 1594991
+    },
+    {
+      "file": "v4-stage-6.png",
+      "bytes": 1500254
+    },
+    {
+      "file": "v5-forward-rpm45.png",
+      "bytes": 1640238
+    },
+    {
+      "file": "v5-freeze-theta0-rpm45.png",
+      "bytes": 1548497
+    },
+    {
+      "file": "v5-mobile.png",
+      "bytes": 326809
+    },
+    {
+      "file": "v5-overview.png",
+      "bytes": 1499140
+    },
+    {
+      "file": "v5-reverse-rpm-minus45.png",
+      "bytes": 1637909
+    },
+    {
+      "file": "v5-stage-1.png",
+      "bytes": 1465566
+    },
+    {
+      "file": "v5-stage-2.png",
+      "bytes": 1521907
+    },
+    {
+      "file": "v5-stage-3.png",
+      "bytes": 1541875
+    },
+    {
+      "file": "v5-stage-4.png",
+      "bytes": 1639501
+    },
+    {
+      "file": "v5-stage-5.png",
+      "bytes": 1589805
+    },
+    {
+      "file": "v5-stage-6.png",
+      "bytes": 1497845
+    },
+    {
+      "file": "verified-mobile.png",
+      "bytes": 326871
+    },
+    {
+      "file": "改造前后对照.png",
+      "bytes": 1095171
+    }
+  ],
+  "knownLimits": [
+    "视觉风格尚未获得用户验收，本清单只证明功能与结构闸门通过。",
+    "移动端 390×844：底部面板占 47dvh，集流环/能量等阶段的三维标签大多被面板遮挡（每阶段 0–1 个可见），HUD 读数第二行需下滑才完整可见；横向溢出为 0。",
+    "S 极正面在高光下偏银白，磁极颜色主要靠 N/S 铭牌；叠片铁芯正面仍偏亮板，层理对比弱于参考照片。",
+    "实测频率需累计 2 个 e 的上穿越（45 r/min 约 2.4 s 连续运行）；暂停、切阶段或改参数后读数回到\"—\"，属设计行为。",
+    "三维绕组只画 11 匝示意，Eₘ 使用滑条 N 计算；课件正文与教学说明已声明该理想化。",
+    "性能：本机 Intel UHD 上重建版 20.8–25.0 ms/帧（40–48 fps，终版两次复测 25.0 / 20.8，共享显卡有波动），原交付 8.3 ms/帧（120.5 fps）；重建版增加 SSAO+bloom、527 网格 / 131k 三角 / 310 处带贴图的网格材质引用，仍快于已验收化学样板的 29.2 ms/帧（34.2 fps）。"
+  ]
+}

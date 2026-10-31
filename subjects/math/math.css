@@ -1,0 +1,30 @@
+#cutaway{display:none!important}
+#posture{margin:4px 0 2px;padding:12px 12px 10px;border:1px solid #d6e1e9;border-radius:15px;background:linear-gradient(158deg,#f9fcfe,#edf3f7);box-shadow:0 8px 22px rgba(20,38,54,.07);overflow:hidden}
+.posture-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.posture-head>span{font-size:14px;font-weight:700;letter-spacing:.06em;color:#203444}
+#posture-type{background:#102a3c;color:#ffd27a;border-radius:8px;padding:3px 10px;font-size:15px;font-weight:800;letter-spacing:.04em;box-shadow:0 3px 10px rgba(16,42,60,.22)}
+#posture-canvas{display:block;width:100%;height:auto;border-radius:10px;background:#071018}
+.posture-foot{display:flex;gap:14px;align-items:center;margin-top:7px;color:#617584;font-size:13px}
+.posture-foot b{color:#152c3d;font-variant-numeric:tabular-nums;font-size:14px}
+.posture-foot i{width:1px;height:12px;background:#c9d6df;display:inline-block}
+.formula{white-space:pre-line;font-family:"Cambria","Times New Roman","Microsoft YaHei",serif;letter-spacing:.015em}
+#formulas .formula{line-height:1.62;text-align:left;padding-left:14px;border-left:3px solid #e7b15c}
+#formulas .formula:first-child{border-left-color:#7ce7ff}
+#feedback.callout strong{letter-spacing:.01em}
+.metric strong{font-variant-numeric:tabular-nums}
+.scene-label{background:#0c1a24e8;border-color:#8fb9cc55;color:#eaf4f8;box-shadow:0 5px 16px rgba(3,10,16,.32);letter-spacing:.01em}
+.scene-label.active{background:#123445ee;border-color:#7ce7ff;box-shadow:0 0 0 2px #7ce7ff2e,0 8px 22px #03101855;color:#fff}
+.scene-label.detail{color:#d9edf4;border-color:#6d9bb055}
+.scene-label .math-small{font-size:.88em;opacity:.86}
+#run.run{background:linear-gradient(135deg,#c8963f,#9a6724);box-shadow:0 6px 18px #7a4d1238}
+#run.run:hover{background:linear-gradient(135deg,#d8a74f,#a8752c)}
+#steps button[aria-current=step]{background:linear-gradient(145deg,#c8963f,#9a6724);color:#fff8ea;box-shadow:0 3px 10px #7a4d1230}
+#steps button[aria-current=step] small{color:#ffe9c0}
+#steps button small{color:#607686}
+.panel-head h2,.stage-heading h3{letter-spacing:.01em}
+.notes li::marker{color:#b8863e}
+.check-row input{accent-color:#b8863e}
+.control input[type=range]{accent-color:#b8863e}
+@media(max-width:700px){#posture{padding:9px;border-radius:11px}.posture-head>span{font-size:12px}#posture-type{font-size:12px;padding:2px 7px}#posture-canvas{border-radius:8px}.posture-foot{font-size:11px;gap:9px}.posture-foot b{font-size:12px}}
+#glass-toggle span{font-weight:700;letter-spacing:.02em}
+#glass-toggle[aria-pressed=true]{background:#fff3d8;color:#8a5a12;box-shadow:inset 0 0 0 1px #d9b26a}

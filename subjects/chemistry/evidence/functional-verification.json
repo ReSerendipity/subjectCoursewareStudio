@@ -1,0 +1,24 @@
+{
+  "offline": true,
+  "externalRequests": 0,
+  "errors": [],
+  "stages": 10,
+  "pause": true,
+  "pressureWarning": true,
+  "pressureFailure": true,
+  "reset": true,
+  "temperatureTrend": true,
+  "microPhases": 5,
+  "cutaway": true,
+  "mobile": true,
+  "orbit": true,
+  "wheel": true,
+  "oldFilesUnchanged": 41,
+  "profile": {
+    "textured": 367,
+    "triangles": 676858,
+    "meshes": 733,
+    "environment": true
+  },
+  "visualAcceptance": "pending-user-review"
+}

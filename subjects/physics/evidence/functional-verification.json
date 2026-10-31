@@ -1,0 +1,97 @@
+{
+  "offline": true,
+  "externalRequests": 0,
+  "errors": [],
+  "title": "电磁感应 · 发电机如何工作",
+  "stages": 7,
+  "instrumentHud": {
+    "waveform": true,
+    "gauge": true,
+    "readouts": true,
+    "frozenBadge": true,
+    "measuredFrequency": 0.75
+  },
+  "pause": true,
+  "turnsScale": 30,
+  "fieldZero": {
+    "peak": "0.000",
+    "flux": "0.0000",
+    "emf": "0.000"
+  },
+  "rpmZero": {
+    "peak": "0.000",
+    "emf": "0.000",
+    "freezeDisabled": true
+  },
+  "resistance": {
+    "peakConstant": true,
+    "peakCurrentRatio": 10.01
+  },
+  "freeze": {
+    "theta": "0.00",
+    "flux": "0.0960",
+    "emf": "0.000",
+    "phiNorm": "1.0000",
+    "emfNorm": "0.0000"
+  },
+  "reverse": {
+    "rpm": "-45",
+    "freq": "0.750",
+    "sign": "-1",
+    "eMatchesSin": true
+  },
+  "slipRings": {
+    "completeRings": 2,
+    "noCommutator": true
+  },
+  "reset": true,
+  "orbit": true,
+  "wheel": true,
+  "mobile": {
+    "overflow": 0,
+    "panelDockedBelow": true,
+    "hudVisible": true
+  },
+  "stageLabels": {
+    "0": [
+      "交流发电机 · 磁极间转动线圈",
+      "铜绕组 · 多匝示意",
+      "外电阻 R"
+    ],
+    "1": [
+      "N 极",
+      "S 极",
+      "磁感线 N → S（匀强磁场）"
+    ],
+    "2": [
+      "铜绕组 · 有限匝数仅作示意",
+      "叠片铁芯"
+    ],
+    "3": [
+      "法线 n",
+      "θ：n 与 B 的夹角",
+      "Φ = BS cosθ"
+    ],
+    "4": [
+      "i = e / R · 每半周反向"
+    ],
+    "5": [
+      "电刷不随线圈转动",
+      "完整集流环 ①",
+      "完整集流环 ②",
+      "绝缘隔环（不是换向器）"
+    ],
+    "6": [
+      "外力矩 · 机械能输入",
+      "电能输出 · P平均 = Eₘ²/(2R)"
+    ]
+  },
+  "oldFilesUnchanged": 41,
+  "profile": {
+    "textured": 310,
+    "triangles": 131118,
+    "meshes": 527,
+    "materials": 48
+  },
+  "visualAcceptance": "pending-user-review"
+}

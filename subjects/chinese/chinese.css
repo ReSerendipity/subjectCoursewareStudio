@@ -1,0 +1,20 @@
+:root{--ink:#102638;--glass:linear-gradient(130deg,rgba(246,248,244,.93),rgba(222,229,226,.84))}
+#loading{background:#08131c;color:#cfe0e8}
+#loading .spinner{border-color:#27414f;border-top-color:#7cc6ef}
+#vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 48% 46%,rgba(0,0,0,0) 46%,rgba(2,8,12,.28) 78%,rgba(1,5,9,.52) 100%)}
+.masthead{background:linear-gradient(130deg,rgba(247,250,248,.93),rgba(223,230,227,.85))}
+.masthead h1{letter-spacing:.02em}
+.subtitle{color:#2c566c}
+.formula{font-family:"STKaiti","KaiTi","Songti SC","Noto Serif SC",serif;font-size:23px;line-height:1.95;letter-spacing:.02em;color:#1b3346;text-align:center;background:linear-gradient(135deg,rgba(252,250,242,.82),rgba(240,234,220,.72));padding:16px 14px;white-space:pre-line}
+.stage-heading h3{font-weight:780}
+.metric strong{font-size:clamp(19px,1.5vw,25px)}
+.metric strong.long{font-size:clamp(15px,1.1vw,19px)}
+.emotion-arc{margin:4px 0 15px;padding:13px 15px;border-radius:13px;background:rgba(251,250,244,.78);border:1px solid rgba(214,206,188,.7)}
+.arc-title{display:block;font-size:15px;font-weight:750;color:#3a5366}
+.arc-track{display:flex;align-items:center;gap:6px;margin:9px 0 6px}
+.arc-track b{font-family:"STKaiti","KaiTi","Songti SC",serif;font-size:21px;color:#8b9aa1;font-weight:600;min-width:24px;text-align:center;transition:color .25s,transform .25s,text-shadow .25s}
+.arc-track b.on{color:#0d5c9a;text-shadow:0 0 12px rgba(86,170,238,.55);transform:scale(1.12)}
+.arc-track i{flex:1;height:1px;background:linear-gradient(90deg,rgba(150,170,178,.55),rgba(206,216,219,.7))}
+.emotion-arc p{margin:0;font-size:13px;line-height:1.65;color:#61798a}
+@media(max-width:1100px) and (min-width:701px){.formula{font-size:17px;padding:12px 8px}.emotion-arc{padding:10px 12px}.arc-title{font-size:13px}.arc-track b{font-size:18px}.emotion-arc p{font-size:12px}}
+@media(max-width:700px){.formula{font-size:16px;line-height:1.85;padding:10px 8px}.emotion-arc{margin:2px 0 10px;padding:9px 11px}.arc-title{font-size:13px}.arc-track{margin:6px 0 4px}.arc-track b{font-size:17px;min-width:20px}.emotion-arc p{font-size:11px;line-height:1.55}#vignette{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 50%,rgba(1,6,10,.4) 100%)}}

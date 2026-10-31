@@ -1,0 +1,11 @@
+const {chromium}=require('../build/node_modules/playwright');
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true});
+const p=await b.newPage({viewport:{width:1440,height:1080}});
+await p.goto('http://127.0.0.1:8772/');await p.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:120000});
+await p.locator('#steps [data-stage="1"]').click();await p.waitForTimeout(1500);
+await p.locator('#steps [data-stage="2"]').click();await p.waitForTimeout(1600);
+console.log(await p.evaluate(()=>{const s=lessonApp.scene;const o={};for(const n of ['height-rig','angle-dial','cutting-plane','cutting-plane-chrome','glass-cone','lab-environment']){const x=s.getObjectByName(n);o[n]=x?x.visible:null;}return o;}));
+await p.screenshot({path:'diag4-seq.png'});
+await p.evaluate(()=>{const o=lessonApp.scene.getObjectByName('height-rig');if(o)o.visible=false;const a=lessonApp.scene.getObjectByName('angle-dial');if(a)a.visible=false;});
+await p.waitForTimeout(300);await p.screenshot({path:'diag4-seq-hide-rig.png'});
+await b.close();})();

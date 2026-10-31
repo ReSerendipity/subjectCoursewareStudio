@@ -1,0 +1,4 @@
+const {chromium}=require('../build/node_modules/playwright');
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true});const p=await b.newPage({viewport:{width:1440,height:1080}});await p.goto('http://127.0.0.1:8772/');await p.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:120000});await p.waitForTimeout(1200);
+console.log(await p.evaluate(()=>{const r=s=>{const e=document.querySelector(s);if(!e)return null;const b=e.getBoundingClientRect();return {y:+b.y.toFixed(1),h:+b.height.toFixed(1),bottom:+b.bottom.toFixed(1)}};return {panel:r('.panel'),scroll:r('.panel-scroll'),scrollH:document.querySelector('.panel-scroll').scrollHeight,scrollC:document.querySelector('.panel-scroll').clientHeight,bottom:r('.panel-bottom'),runrow:r('.run-row'),run:r('.run'),runtime:r('.runtime'),toolbar:r('.toolbar'),posture:r('#posture'),adjust:r('#adjust'),feedback:r('#feedback')};}));
+await b.close();})();

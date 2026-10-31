@@ -1,0 +1,39 @@
+{
+  "offline": true,
+  "externalRequests": 0,
+  "errors": [],
+  "stages": 8,
+  "emotionArc": [
+    "乐",
+    "乐",
+    "乐",
+    "怅",
+    "悲",
+    "悲",
+    "释",
+    "喜"
+  ],
+  "pause": true,
+  "controls": {
+    "time": "23:30",
+    "wind": true
+  },
+  "fluteStaging": true,
+  "labels": true,
+  "mobile": true,
+  "orbit": true,
+  "wheel": true,
+  "reset": true,
+  "oldFilesUnchanged": 41,
+  "profile": {
+    "meshes": 486,
+    "textured": 116,
+    "instanced": 1,
+    "triangles": 135293,
+    "environment": true,
+    "water": true,
+    "moon": true,
+    "boat": true
+  },
+  "visualAcceptance": "pending-user-review"
+}

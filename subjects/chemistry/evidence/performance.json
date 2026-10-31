@@ -1,0 +1,6 @@
+{
+  "frames": 60,
+  "medianMs": 45.900000000000546,
+  "p95Ms": 54.29999999999927,
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

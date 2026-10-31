@@ -1,0 +1,157 @@
+{
+  "offline": true,
+  "externalRequests": 0,
+  "errors": [],
+  "title": "高中数学 · 一刀，切出圆锥曲线",
+  "file": "数学样板/高中数学.html",
+  "bytes": 820981,
+  "sha256": "48c0737b31faa7ab6901a13021f1f4628a014b14823b1047aff65dc981ac62a3",
+  "stages": 7,
+  "stageFacts": [
+    {
+      "stage": 0,
+      "title": "同一个圆锥，四种截线",
+      "props": {
+        "eScale": false,
+        "screen": false,
+        "focus": false,
+        "directrix": false
+      },
+      "labels": 2
+    },
+    {
+      "stage": 1,
+      "title": "30° 半顶角，60° 临界角",
+      "props": {
+        "eScale": false,
+        "screen": false,
+        "focus": false,
+        "directrix": false
+      },
+      "labels": 3
+    },
+    {
+      "stage": 2,
+      "title": "闭合的截线：圆与椭圆",
+      "props": {
+        "eScale": false,
+        "screen": false,
+        "focus": true,
+        "directrix": false
+      },
+      "labels": 4
+    },
+    {
+      "stage": 3,
+      "title": "与母线平行：抛物线",
+      "props": {
+        "eScale": false,
+        "screen": false,
+        "focus": true,
+        "directrix": true
+      },
+      "labels": 4
+    },
+    {
+      "stage": 4,
+      "title": "截到两叶：双曲线",
+      "props": {
+        "eScale": false,
+        "screen": false,
+        "focus": true,
+        "directrix": false
+      },
+      "labels": 4
+    },
+    {
+      "stage": 5,
+      "title": "一个 e，把四类曲线排成光谱",
+      "props": {
+        "eScale": true,
+        "screen": false,
+        "focus": false,
+        "directrix": false
+      },
+      "labels": 2
+    },
+    {
+      "stage": 6,
+      "title": "消去 y，让几何与代数相遇",
+      "props": {
+        "eScale": false,
+        "screen": true,
+        "focus": false,
+        "directrix": false
+      },
+      "labels": 3
+    }
+  ],
+  "pause": true,
+  "signatureUI": true,
+  "glassSwitch": {
+    "default": {
+      "mode": "B",
+      "material": "MeshPhysicalMaterial",
+      "fresnel": true,
+      "text": "玻璃 B",
+      "pressed": "false"
+    },
+    "A": {
+      "mode": "A",
+      "material": "MeshStandardMaterial",
+      "fresnel": false,
+      "text": "玻璃 A",
+      "pressed": "true"
+    },
+    "B": {
+      "mode": "B",
+      "material": "MeshPhysicalMaterial",
+      "fresnel": true,
+      "text": "玻璃 B",
+      "pressed": "false"
+    },
+    "resetRestoresB": true
+  },
+  "controls": {
+    "angle": {
+      "value": 60,
+      "kind": "抛物线",
+      "planeRot": 1.0471975511965976,
+      "cursor": 2.066666666666666
+    },
+    "height": {
+      "value": 3.2,
+      "planeY": 3.2,
+      "carriage": 3.2
+    }
+  },
+  "labelsStageScoped": true,
+  "stageProps": true,
+  "reset": {
+    "stage": 0,
+    "values": {
+      "angle": 30,
+      "height": 2
+    },
+    "elapsed": 0,
+    "posture": [
+      "30",
+      "2",
+      "椭圆"
+    ]
+  },
+  "mobile": true,
+  "orbit": true,
+  "wheel": true,
+  "profile": {
+    "meshes": 762,
+    "materials": 49,
+    "textured": 692,
+    "triangles": 105590,
+    "environment": true,
+    "backdoors": []
+  },
+  "oldFilesUnchanged": 41,
+  "protectedUnchanged": 2,
+  "visualAcceptance": "pending-user-review"
+}

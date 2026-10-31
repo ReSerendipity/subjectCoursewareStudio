@@ -1,0 +1,276 @@
+{
+  "deliverable": "英文样板/高中英文.html",
+  "bytes": 831119,
+  "sha256": "cd67de6103b0114313f13ca8e676a1bf69d25d6d7148724133e9fea02aef8254",
+  "built": "2026-10-30T16:02:15.506Z",
+  "topic": "高中英文 · 定语从句 · 句子如何连接（七段句法铸造车间）",
+  "stages": 7,
+  "tests": {
+    "command": "node --test english.test.cjs",
+    "passed": 7,
+    "total": 7
+  },
+  "design": {
+    "direction": "letterpress syntax foundry: glass/brass/paper, warm pendants, dark workshop, bloom-only post",
+    "signature": "5×4 antecedent × role matrix, 8-tile pronoun wheel, comma gate, role turret, clause carriage, sentence-output screen",
+    "stageCameras": {
+      "overview": {
+        "target": [
+          0,
+          0.6,
+          0
+        ],
+        "distance": 30
+      },
+      "antecedent": {
+        "target": [
+          -1.9,
+          -0.35,
+          2
+        ],
+        "distance": 15
+      },
+      "person": {
+        "target": [
+          4.45,
+          1.15,
+          2.6
+        ],
+        "distance": 15
+      },
+      "possessive": {
+        "target": [
+          -1.7,
+          -0.4,
+          2.3
+        ],
+        "distance": 14
+      },
+      "adverbial": {
+        "target": [
+          -3.8,
+          -0.4,
+          2.7
+        ],
+        "distance": 15.5
+      },
+      "restrictive": {
+        "target": [
+          1.6,
+          -0.25,
+          3.6
+        ],
+        "distance": 14.5
+      },
+      "writing": {
+        "target": [
+          0.4,
+          1.6,
+          -3.3
+        ],
+        "distance": 19.5
+      }
+    },
+    "stageProps": "wheel stages 0/2/5; turret 0/4; comma gate 0/5; screen 0/6; error + output only stage 6",
+    "layout": "single offline HTML; cream knowledge panel, 3D viewport, fixed footer toolbar; mobile 390×844 stacks panel below the 3D strip",
+    "notes": "The old delivery was a bright, low-poly conveyor with a blue UI; the rebuild keeps the same title and seven-step grammar but moves it into a dark letterpress workshop. The screen was cleared of a softbox, hoist box, pendant cord and crane cable so the live sentence is readable in the overview and stage 6."
+  },
+  "functional": {
+    "offline": true,
+    "externalRequests": 0,
+    "errors": [],
+    "stages": 7,
+    "controls": {
+      "antecedent": 5,
+      "pronoun": 8,
+      "clause": 2
+    },
+    "signature": {
+      "cells": 20,
+      "on": 1,
+      "status": "不成立",
+      "sentence": "The scientist, that discovered radium, won a prize."
+    },
+    "runPause": {
+      "playing": true,
+      "pausedFreezes": true,
+      "readingHead": true
+    },
+    "reset": {
+      "stage": 0,
+      "values": {
+        "antecedent": "person",
+        "pronoun": "who",
+        "clause": "restrictive"
+      },
+      "status": "成立",
+      "run": "false"
+    },
+    "mobile": {
+      "overflow": false,
+      "matrix": 20,
+      "signatureHeight": 359,
+      "stage": "who / which / that：先看人还是物，再看缺什么"
+    },
+    "orbit": true,
+    "wheel": true,
+    "stageProps": {
+      "stage1": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage2": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage4": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "stage5": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "stage6": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "labelsStageScoped": true,
+    "profile": {
+      "meshes": 989,
+      "triangles": 117536,
+      "materials": 103,
+      "textured": 941,
+      "environment": true,
+      "backdoors": []
+    },
+    "oldFilesUnchanged": 41,
+    "protectedUnchanged": 3,
+    "visualAcceptance": "pending-user-review"
+  },
+  "performance": {
+    "method": "median rAF interval over 3x60 frames at 1440x1080, overview, continuous render",
+    "old": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "medianMs": 4.2,
+      "minMs": 4.2,
+      "maxMs": 4.2
+    },
+    "new": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "medianMs": 12.6,
+      "minMs": 12.6,
+      "maxMs": 12.6
+    }
+  },
+  "hashGuard": {
+    "originals": 41,
+    "originalsUnchanged": true,
+    "protectedSamples": 3,
+    "protectedUnchanged": true
+  },
+  "evidence": [
+    {
+      "file": "final-overview.png",
+      "bytes": 925975
+    },
+    {
+      "file": "final-stage-1.png",
+      "bytes": 844635
+    },
+    {
+      "file": "final-stage-2.png",
+      "bytes": 773495
+    },
+    {
+      "file": "final-stage-3.png",
+      "bytes": 836374
+    },
+    {
+      "file": "final-stage-4.png",
+      "bytes": 916464
+    },
+    {
+      "file": "final-stage-5.png",
+      "bytes": 910350
+    },
+    {
+      "file": "final-stage-6.png",
+      "bytes": 783898
+    },
+    {
+      "file": "final-mobile.png",
+      "bytes": 238280
+    },
+    {
+      "file": "verified-mobile.png",
+      "bytes": 210124
+    },
+    {
+      "file": "verified-signature.png",
+      "bytes": 775384
+    },
+    {
+      "file": "opened-window.png",
+      "bytes": 748183
+    },
+    {
+      "file": "before-overview.png",
+      "bytes": 490415
+    },
+    {
+      "file": "before-stage-5.png",
+      "bytes": 530277
+    },
+    {
+      "file": "改造前后对照.png",
+      "bytes": 1750185
+    },
+    {
+      "file": "ui-atlas.png",
+      "bytes": 1289160
+    },
+    {
+      "file": "functional-verification.json",
+      "bytes": 7558
+    },
+    {
+      "file": "performance-english.json",
+      "bytes": 445
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 203
+    },
+    {
+      "file": "ledger.md",
+      "bytes": 6295
+    }
+  ],
+  "knownLimits": [
+    "句法铸造车间是程序化三渲二风格，材质（纸、黄铜、铜罩、玻璃）与光照是近似，不是物理级 PBR 摄影。",
+    "1440×1080 下知识面板的第三个下拉「从句类型」通常在首屏折叠线以下，需要滚动面板；运行/重置/全屏固定在页脚。",
+    "移动端 390×844 把 3D 压成顶部条带、面板放在下方，正文与 20 格矩阵需要滚动；未逐段做移动端单独构图。",
+    "第 3 段「who / which / that」的轮盘和第二、五段的逗号闸门在近景里可读，但闸门本身较小；粉色逗号更像字形徽章。",
+    "第 5/6 段场景左侧仍有悬挂纸页和深色前景；屏幕已不再被软箱/吊钩/吊线遮挡，但暗场留白偏大。",
+    "关系词轮与角色转塔的标签在 1440 下可读，移动端会缩小；标签有屏内夹边保护，仍可能出现与道具重叠。",
+    "性能：旧交付 4.2ms/帧，新交付 12.6ms/帧（同 Intel UHD、1440×1080、3×60 rAF 中位数）；新场景约 60fps，但旧文件更轻。",
+    "结构测试 7/7、离线 verify 0 error / 0 external 只证明功能与离线；视觉验收仍待用户确认，本清单不声称外观已获接受。"
+  ]
+}

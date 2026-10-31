@@ -1,0 +1,1850 @@
+{
+  "430,500": [
+    {
+      "name": "",
+      "type": "Points",
+      "mat": "PointsMaterial",
+      "color": "ffe9c4",
+      "geo": "BufferGeometry",
+      "chain": "Points<lab-environment<Group<Scene",
+      "dist": 5.53,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "geo": "LatheGeometry",
+      "chain": "Mesh<glass-cone<Group<Scene",
+      "dist": 7.79,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 7.8,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 7.8,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 7.89,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 7.95,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 7.97,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.21,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.34,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.67,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Line",
+      "mat": "LineBasicMaterial",
+      "color": "7ce7ff",
+      "geo": "BufferGeometry",
+      "chain": "Line<glass-cone<Group<Scene",
+      "dist": 11.1,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cutting-plane-sheet",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "ffe2b0",
+      "geo": "PlaneGeometry",
+      "chain": "cutting-plane-sheet<cutting-plane<Group<Scene",
+      "dist": 12.02,
+      "pos": [
+        0,
+        2.5,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.36,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.39,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.45,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.48,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.53,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.55,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.6,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.62,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 12.62,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.65,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.66,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.68,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.69,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.69,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 12.69,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "geo": "LatheGeometry",
+      "chain": "Mesh<glass-cone<Group<Scene",
+      "dist": 12.7,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "color": "2b343c",
+      "geo": "PlaneGeometry",
+      "chain": "Mesh<room<lab-environment<Group<Scene",
+      "dist": 30.45,
+      "pos": [
+        0,
+        3,
+        -15.2
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "color": "5b6a74",
+      "geo": "PlaneGeometry",
+      "chain": "Mesh<room<lab-environment<Group<Scene",
+      "dist": 33.91,
+      "pos": [
+        0,
+        -8.56,
+        0
+      ]
+    }
+  ],
+  "400,530": [
+    {
+      "name": "",
+      "type": "Points",
+      "mat": "PointsMaterial",
+      "color": "ffe9c4",
+      "geo": "BufferGeometry",
+      "chain": "Points<lab-environment<Group<Scene",
+      "dist": 5.53,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.1,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "geo": "LatheGeometry",
+      "chain": "Mesh<glass-cone<Group<Scene",
+      "dist": 8.12,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 8.13,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.18,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.28,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 8.29,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.49,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.67,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.92,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Points",
+      "mat": "PointsMaterial",
+      "color": "ffe9c4",
+      "geo": "BufferGeometry",
+      "chain": "Points<lab-environment<Group<Scene",
+      "dist": 9.39,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 9.39,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Line",
+      "mat": "LineBasicMaterial",
+      "color": "7ce7ff",
+      "geo": "BufferGeometry",
+      "chain": "Line<glass-cone<Group<Scene",
+      "dist": 11.24,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cutting-plane-sheet",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "ffe2b0",
+      "geo": "PlaneGeometry",
+      "chain": "cutting-plane-sheet<cutting-plane<Group<Scene",
+      "dist": 12.01,
+      "pos": [
+        0,
+        2.5,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.08,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.2,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.31,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.41,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.49,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.56,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.57,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 12.6,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.62,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.62,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.66,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.66,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 12.68,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "geo": "LatheGeometry",
+      "chain": "Mesh<glass-cone<Group<Scene",
+      "dist": 12.68,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.69,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.69,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.7,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Points",
+      "mat": "PointsMaterial",
+      "color": "ffe9c4",
+      "geo": "BufferGeometry",
+      "chain": "Points<lab-environment<Group<Scene",
+      "dist": 22,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "color": "2b343c",
+      "geo": "PlaneGeometry",
+      "chain": "Mesh<room<lab-environment<Group<Scene",
+      "dist": 30.51,
+      "pos": [
+        0,
+        3,
+        -15.2
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "color": "5b6a74",
+      "geo": "PlaneGeometry",
+      "chain": "Mesh<room<lab-environment<Group<Scene",
+      "dist": 32.76,
+      "pos": [
+        0,
+        -8.56,
+        0
+      ]
+    }
+  ],
+  "460,470": [
+    {
+      "name": "",
+      "type": "Points",
+      "mat": "PointsMaterial",
+      "color": "ffe9c4",
+      "geo": "BufferGeometry",
+      "chain": "Points<lab-environment<Group<Scene",
+      "dist": 5.52,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 7.5,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "geo": "LatheGeometry",
+      "chain": "Mesh<glass-cone<Group<Scene",
+      "dist": 7.51,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 7.52,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 7.59,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 7.66,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 7.67,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 7.92,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.02,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.49,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Line",
+      "mat": "LineBasicMaterial",
+      "color": "7ce7ff",
+      "geo": "BufferGeometry",
+      "chain": "Line<glass-cone<Group<Scene",
+      "dist": 10.95,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cutting-plane-sheet",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "ffe2b0",
+      "geo": "PlaneGeometry",
+      "chain": "cutting-plane-sheet<cutting-plane<Group<Scene",
+      "dist": 12.04,
+      "pos": [
+        0,
+        2.5,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.24,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.36,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.46,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.54,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.57,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 12.6,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.61,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.63,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.66,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.67,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 12.67,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "geo": "LatheGeometry",
+      "chain": "Mesh<glass-cone<Group<Scene",
+      "dist": 12.67,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.69,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.69,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "color": "2b343c",
+      "geo": "PlaneGeometry",
+      "chain": "Mesh<room<lab-environment<Group<Scene",
+      "dist": 30.42,
+      "pos": [
+        0,
+        3,
+        -15.2
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "color": "5b6a74",
+      "geo": "PlaneGeometry",
+      "chain": "Mesh<room<lab-environment<Group<Scene",
+      "dist": 35.18,
+      "pos": [
+        0,
+        -8.56,
+        0
+      ]
+    }
+  ],
+  "380,560": [
+    {
+      "name": "",
+      "type": "Points",
+      "mat": "PointsMaterial",
+      "color": "ffe9c4",
+      "geo": "BufferGeometry",
+      "chain": "Points<lab-environment<Group<Scene",
+      "dist": 5.52,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.42,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.48,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "geo": "LatheGeometry",
+      "chain": "Mesh<glass-cone<Group<Scene",
+      "dist": 8.5,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 8.51,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.62,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 8.68,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 8.76,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 9.03,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 9.17,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Points",
+      "mat": "PointsMaterial",
+      "color": "ffe9c4",
+      "geo": "BufferGeometry",
+      "chain": "Points<lab-environment<Group<Scene",
+      "dist": 9.4,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 9.61,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 10.03,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 10.4,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 10.71,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 10.98,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 11.22,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Line",
+      "mat": "LineBasicMaterial",
+      "color": "7ce7ff",
+      "geo": "BufferGeometry",
+      "chain": "Line<glass-cone<Group<Scene",
+      "dist": 11.39,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 11.42,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 11.6,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 11.76,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 11.9,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cutting-plane-sheet",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "ffe2b0",
+      "geo": "PlaneGeometry",
+      "chain": "cutting-plane-sheet<cutting-plane<Group<Scene",
+      "dist": 11.93,
+      "pos": [
+        0,
+        2.5,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.03,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.15,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.26,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.36,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.45,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.52,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 12.56,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.59,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.59,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cone-upper",
+      "type": "Mesh",
+      "mat": "MeshPhysicalMaterial",
+      "color": "d7f2f7",
+      "geo": "LatheGeometry",
+      "chain": "cone-upper<glass-cone<Group<Scene",
+      "dist": 12.64,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "geo": "LatheGeometry",
+      "chain": "Mesh<glass-cone<Group<Scene",
+      "dist": 12.64,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.64,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.64,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.68,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.68,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.7,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "",
+      "type": "LineSegments",
+      "mat": "LineBasicMaterial",
+      "color": "aeeaf4",
+      "geo": "BufferGeometry",
+      "chain": "LineSegments<glass-cone<Group<Scene",
+      "dist": 12.7,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

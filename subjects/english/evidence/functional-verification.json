@@ -1,0 +1,323 @@
+{
+  "offline": true,
+  "externalRequests": 0,
+  "errors": [],
+  "title": "高中英文 · 定语从句 · 句子如何连接",
+  "file": "英文样板/高中英文.html",
+  "bytes": 831119,
+  "sha256": "cd67de6103b0114313f13ca8e676a1bf69d25d6d7148724133e9fea02aef8254",
+  "stages": 7,
+  "stageFacts": [
+    {
+      "stage": 0,
+      "title": "把两个句子，接成一句",
+      "heading": "把两个句子，接成一句",
+      "metrics": [
+        "人",
+        "who",
+        "成立"
+      ],
+      "feedback": "连接成立，句意完整\n\n先行词是人，从句缺主语，用 who 连接；限定性从句不用逗号。",
+      "sentence": "The scientist who discovered radium won a prize.",
+      "status": "成立",
+      "kind": "限制性",
+      "on": [
+        "person/subject"
+      ],
+      "labels": [
+        {
+          "t": "先行词 antecedent",
+          "s": "0"
+        },
+        {
+          "t": "关系词轮",
+          "s": "0"
+        },
+        {
+          "t": "从句滑轨",
+          "s": "0"
+        },
+        {
+          "t": "句法输出",
+          "s": "0"
+        }
+      ],
+      "feedbackClass": "callout success",
+      "scroll": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "stage": 1,
+      "title": "先行词与关系词：谁被修饰，谁在从句里补位",
+      "heading": "先行词与关系词：谁被修饰，谁在从句里补位",
+      "metrics": [
+        "物",
+        "which",
+        "成立"
+      ],
+      "feedback": "连接成立，句意完整\n\n先行词是物，从句缺宾语，用 which 连接；限定性从句不用逗号。",
+      "sentence": "The book which I borrowed is useful.",
+      "status": "成立",
+      "kind": "限制性",
+      "on": [
+        "thing/object"
+      ],
+      "labels": [
+        {
+          "t": "先行词：物 · the book",
+          "s": "1"
+        },
+        {
+          "t": "关系词在从句中补位",
+          "s": "1"
+        }
+      ],
+      "feedbackClass": "callout success",
+      "scroll": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "stage": 2,
+      "title": "who / which / that：先看人还是物，再看缺什么",
+      "heading": "who / which / that：先看人还是物，再看缺什么",
+      "metrics": [
+        "人",
+        "that",
+        "成立"
+      ],
+      "feedback": "连接成立，句意完整\n\nthat 在限制性从句中代替 who 或 which；非限制性从句不能用 that。",
+      "sentence": "The scientist that discovered radium won a prize.",
+      "status": "成立",
+      "kind": "限制性",
+      "on": [
+        "person/subject"
+      ],
+      "labels": [
+        {
+          "t": "关系词轮 · that",
+          "s": "2"
+        },
+        {
+          "t": "限制性从句",
+          "s": "2"
+        }
+      ],
+      "feedbackClass": "callout success",
+      "scroll": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "stage": 3,
+      "title": "whose：所属关系放进从句",
+      "heading": "whose：所属关系放进从句",
+      "metrics": [
+        "人",
+        "whose",
+        "成立"
+      ],
+      "feedback": "连接成立，句意完整\n\nwhose 后接名词，整体在从句中作定语；先行词可以是人，也可以是物。",
+      "sentence": "The scientist whose research changed medicine won a prize.",
+      "status": "成立",
+      "kind": "限制性",
+      "on": [
+        "person/possessive"
+      ],
+      "labels": [
+        {
+          "t": "whose + 名词 · 人",
+          "s": "3"
+        },
+        {
+          "t": "所属关系",
+          "s": "3"
+        }
+      ],
+      "feedbackClass": "callout success",
+      "scroll": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "stage": 4,
+      "title": "where / when / why：从句不缺主宾，缺状语",
+      "heading": "where / when / why：从句不缺主宾，缺状语",
+      "metrics": [
+        "地点",
+        "where",
+        "成立"
+      ],
+      "feedback": "连接成立，句意完整\n\n先行词是地点，从句缺状语，用 where 连接；限定性从句不用逗号。",
+      "sentence": "This is the school where we first met.",
+      "status": "成立",
+      "kind": "限制性",
+      "on": [
+        "place/adverbial"
+      ],
+      "labels": [
+        {
+          "t": "where / when / why · 状语",
+          "s": "4"
+        },
+        {
+          "t": "从句缺状语",
+          "s": "4"
+        }
+      ],
+      "feedbackClass": "callout success",
+      "scroll": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "stage": 5,
+      "title": "限制性与非限制性：一个逗号，改变信息层级",
+      "heading": "限制性与非限制性：一个逗号，改变信息层级",
+      "metrics": [
+        "物",
+        "which",
+        "成立"
+      ],
+      "feedback": "连接成立，句意完整\n\n先行词是物，从句缺宾语，用 which 连接；逗号表示补充信息，关系词不能省。",
+      "sentence": "The book, which I borrowed, is useful.",
+      "status": "成立",
+      "kind": "非限制性",
+      "on": [
+        "thing/object"
+      ],
+      "labels": [
+        {
+          "t": "逗号闸门",
+          "s": "5"
+        },
+        {
+          "t": "补充信息 · 不用 that",
+          "s": "5"
+        }
+      ],
+      "feedbackClass": "callout success",
+      "scroll": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "stage": 6,
+      "title": "写作与易错：把关系词放回句子检查",
+      "heading": "写作与易错：把关系词放回句子检查",
+      "metrics": [
+        "人",
+        "whom",
+        "成立"
+      ],
+      "feedback": "连接成立，句意完整\n\n先行词是人，从句缺宾语，用 whom 连接；逗号表示补充信息，关系词不能省。",
+      "sentence": "The scientist, whom we invited, won a prize.",
+      "status": "成立",
+      "kind": "非限制性",
+      "on": [
+        "person/object"
+      ],
+      "labels": [
+        {
+          "t": "易错章 · 当前句成立",
+          "s": "6"
+        }
+      ],
+      "feedbackClass": "callout success",
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  ],
+  "signature": {
+    "cells": 20,
+    "on": 1,
+    "status": "不成立",
+    "sentence": "The scientist, that discovered radium, won a prize."
+  },
+  "controls": {
+    "antecedent": 5,
+    "pronoun": 8,
+    "clause": 2
+  },
+  "runPause": {
+    "playing": true,
+    "pausedFreezes": true,
+    "readingHead": true
+  },
+  "reset": {
+    "stage": 0,
+    "values": {
+      "antecedent": "person",
+      "pronoun": "who",
+      "clause": "restrictive"
+    },
+    "status": "成立",
+    "run": "false"
+  },
+  "mobile": {
+    "overflow": false,
+    "matrix": 20,
+    "signatureHeight": 359,
+    "stage": "who / which / that：先看人还是物，再看缺什么"
+  },
+  "orbit": true,
+  "wheel": true,
+  "stageProps": {
+    "stage1": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "stage2": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "stage4": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "stage5": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "stage6": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "labelsStageScoped": true,
+  "profile": {
+    "meshes": 989,
+    "triangles": 117536,
+    "materials": 103,
+    "textured": 941,
+    "environment": true,
+    "backdoors": []
+  },
+  "oldFilesUnchanged": 41,
+  "protectedUnchanged": 3,
+  "visualAcceptance": "pending-user-review"
+}

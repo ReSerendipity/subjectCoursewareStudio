@@ -1,0 +1,120 @@
+{
+  "deliverable": "语文样板/高中语文.html",
+  "bytes": 798243,
+  "sha256": "796704c145453f58794c3318f4dd9c930c2b90ca3fdf2c6b09f258ded5c8b8f2",
+  "built": "2026-10-30T09:26:28.499Z",
+  "topic": "高中语文 · 赤壁赋 · 江上清风（八段月夜江景）",
+  "stages": 8,
+  "functional": {
+    "offline": true,
+    "externalRequests": 0,
+    "errors": [],
+    "stages": 8,
+    "emotionArc": [
+      "乐",
+      "乐",
+      "乐",
+      "怅",
+      "悲",
+      "悲",
+      "释",
+      "喜"
+    ],
+    "pause": true,
+    "controls": {
+      "time": "23:30",
+      "wind": true
+    },
+    "fluteStaging": true,
+    "labels": true,
+    "mobile": true,
+    "orbit": true,
+    "wheel": true,
+    "reset": true,
+    "oldFilesUnchanged": 41,
+    "profile": {
+      "meshes": 486,
+      "textured": 116,
+      "instanced": 1,
+      "triangles": 135293,
+      "environment": true,
+      "water": true,
+      "moon": true,
+      "boat": true
+    },
+    "visualAcceptance": "pending-user-review"
+  },
+  "performance": {
+    "method": "median rAF interval over 3x60 frames at 1440x1080, night river overview, continuous render",
+    "old": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "medianMs": 8.4,
+      "minMs": 8.3
+    },
+    "new": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "medianMs": 12.5,
+      "minMs": 12.5
+    }
+  },
+  "evidence": [
+    {
+      "file": "final-overview.png",
+      "bytes": 980874
+    },
+    {
+      "file": "final-stage-1.png",
+      "bytes": 859445
+    },
+    {
+      "file": "final-stage-2.png",
+      "bytes": 978726
+    },
+    {
+      "file": "final-stage-3.png",
+      "bytes": 899660
+    },
+    {
+      "file": "final-stage-4.png",
+      "bytes": 817805
+    },
+    {
+      "file": "final-stage-5.png",
+      "bytes": 905353
+    },
+    {
+      "file": "final-stage-6.png",
+      "bytes": 911422
+    },
+    {
+      "file": "final-stage-7.png",
+      "bytes": 942104
+    },
+    {
+      "file": "final-mobile.png",
+      "bytes": 215503
+    },
+    {
+      "file": "verified-mobile.png",
+      "bytes": 273209
+    },
+    {
+      "file": "before-overview.png",
+      "bytes": 664550
+    },
+    {
+      "file": "before-stage-4.png",
+      "bytes": 688781
+    },
+    {
+      "file": "改造前后对照.png",
+      "bytes": 1323956
+    }
+  ],
+  "tests": "node --test chinese.test.cjs (4 passed)",
+  "knownLimits": [
+    "人物为风格化重建而非写实人体；洞箫只在“箫声”一段被举起，其余段落客人垂手。",
+    "三维江景是文学意境重建，不是历史地貌复原；这条已写进课件的教学说明。",
+    "视觉验收等待用户确认，本清单只记录功能、性能与离线证据。"
+  ]
+}

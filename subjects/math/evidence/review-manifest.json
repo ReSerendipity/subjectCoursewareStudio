@@ -1,0 +1,345 @@
+{
+  "deliverable": "数学样板/高中数学.html",
+  "bytes": 820981,
+  "sha256": "48c0737b31faa7ab6901a13021f1f4628a014b14823b1047aff65dc981ac62a3",
+  "built": "2026-10-30T14:24:30.610Z",
+  "topic": "高中数学 · 一刀，切出圆锥曲线（七段光刃几何台）",
+  "stages": 7,
+  "tests": {
+    "command": "node --test math.test.cjs",
+    "passed": 8,
+    "total": 8
+  },
+  "design": {
+    "material": "B as default, A available in-page",
+    "camera": "B",
+    "switch": {
+      "id": "glass-toggle",
+      "location": "panel footer toolbar, always visible",
+      "default": "B",
+      "effect": "swaps cone-upper/lower between MeshPhysicalMaterial and MeshStandardMaterial and hides/shows cone-fresnel-upper/lower",
+      "scope": "hero double cone only; plane glass and lab glassware keep the tuned material",
+      "evidence": [
+        "verified-glass-A.png",
+        "verified-glass-B.png",
+        "switch-A.png",
+        "switch-B.png",
+        "glass-switch-ab.png"
+      ]
+    },
+    "notes": "B keeps the double cone readable as glass, adds grazing-angle glints and a clean golden intersection; A reads as a milky shell and loses the plane-cut depth. The toolbar switch keeps both available without a rebuild. / B keeps the ellipse and focus labels large while showing enough of the upper cone and plane to read the cut; A crops the cone, C flattens the ellipse through a higher view."
+  },
+  "functional": {
+    "offline": true,
+    "externalRequests": 0,
+    "errors": [],
+    "title": "高中数学 · 一刀，切出圆锥曲线",
+    "file": "数学样板/高中数学.html",
+    "bytes": 820981,
+    "sha256": "48c0737b31faa7ab6901a13021f1f4628a014b14823b1047aff65dc981ac62a3",
+    "stages": 7,
+    "stageFacts": [
+      {
+        "stage": 0,
+        "title": "同一个圆锥，四种截线",
+        "props": {
+          "eScale": false,
+          "screen": false,
+          "focus": false,
+          "directrix": false
+        },
+        "labels": 2
+      },
+      {
+        "stage": 1,
+        "title": "30° 半顶角，60° 临界角",
+        "props": {
+          "eScale": false,
+          "screen": false,
+          "focus": false,
+          "directrix": false
+        },
+        "labels": 3
+      },
+      {
+        "stage": 2,
+        "title": "闭合的截线：圆与椭圆",
+        "props": {
+          "eScale": false,
+          "screen": false,
+          "focus": true,
+          "directrix": false
+        },
+        "labels": 4
+      },
+      {
+        "stage": 3,
+        "title": "与母线平行：抛物线",
+        "props": {
+          "eScale": false,
+          "screen": false,
+          "focus": true,
+          "directrix": true
+        },
+        "labels": 4
+      },
+      {
+        "stage": 4,
+        "title": "截到两叶：双曲线",
+        "props": {
+          "eScale": false,
+          "screen": false,
+          "focus": true,
+          "directrix": false
+        },
+        "labels": 4
+      },
+      {
+        "stage": 5,
+        "title": "一个 e，把四类曲线排成光谱",
+        "props": {
+          "eScale": true,
+          "screen": false,
+          "focus": false,
+          "directrix": false
+        },
+        "labels": 2
+      },
+      {
+        "stage": 6,
+        "title": "消去 y，让几何与代数相遇",
+        "props": {
+          "eScale": false,
+          "screen": true,
+          "focus": false,
+          "directrix": false
+        },
+        "labels": 3
+      }
+    ],
+    "pause": true,
+    "signatureUI": true,
+    "glassSwitch": {
+      "default": {
+        "mode": "B",
+        "material": "MeshPhysicalMaterial",
+        "fresnel": true,
+        "text": "玻璃 B",
+        "pressed": "false"
+      },
+      "A": {
+        "mode": "A",
+        "material": "MeshStandardMaterial",
+        "fresnel": false,
+        "text": "玻璃 A",
+        "pressed": "true"
+      },
+      "B": {
+        "mode": "B",
+        "material": "MeshPhysicalMaterial",
+        "fresnel": true,
+        "text": "玻璃 B",
+        "pressed": "false"
+      },
+      "resetRestoresB": true
+    },
+    "controls": {
+      "angle": {
+        "value": 60,
+        "kind": "抛物线",
+        "planeRot": 1.0471975511965976,
+        "cursor": 2.066666666666666
+      },
+      "height": {
+        "value": 3.2,
+        "planeY": 3.2,
+        "carriage": 3.2
+      }
+    },
+    "labelsStageScoped": true,
+    "stageProps": true,
+    "reset": {
+      "stage": 0,
+      "values": {
+        "angle": 30,
+        "height": 2
+      },
+      "elapsed": 0,
+      "posture": [
+        "30",
+        "2",
+        "椭圆"
+      ]
+    },
+    "mobile": true,
+    "orbit": true,
+    "wheel": true,
+    "profile": {
+      "meshes": 762,
+      "materials": 49,
+      "textured": 692,
+      "triangles": 105590,
+      "environment": true,
+      "backdoors": []
+    },
+    "oldFilesUnchanged": 41,
+    "protectedUnchanged": 2,
+    "visualAcceptance": "pending-user-review"
+  },
+  "performance": {
+    "method": "median rAF interval over 3x60 frames at 1440x1080, overview, continuous render",
+    "old": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "medianMs": 4.2,
+      "minMs": 4.2,
+      "maxMs": 4.2
+    },
+    "new": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "medianMs": 16.7,
+      "minMs": 16.7,
+      "maxMs": 16.7
+    }
+  },
+  "hashGuard": {
+    "originals": 41,
+    "originalsUnchanged": true,
+    "protectedSamples": 2,
+    "protectedUnchanged": true
+  },
+  "evidence": [
+    {
+      "file": "final-overview.png",
+      "bytes": 982462
+    },
+    {
+      "file": "final-stage-1.png",
+      "bytes": 1031137
+    },
+    {
+      "file": "final-stage-2.png",
+      "bytes": 1081348
+    },
+    {
+      "file": "final-stage-3.png",
+      "bytes": 1101696
+    },
+    {
+      "file": "final-stage-4.png",
+      "bytes": 1056627
+    },
+    {
+      "file": "final-stage-5.png",
+      "bytes": 916041
+    },
+    {
+      "file": "final-stage-6.png",
+      "bytes": 986360
+    },
+    {
+      "file": "final-mobile.png",
+      "bytes": 245155
+    },
+    {
+      "file": "verified-mobile.png",
+      "bytes": 285932
+    },
+    {
+      "file": "verified-signature.png",
+      "bytes": 1031266
+    },
+    {
+      "file": "opened-window.png",
+      "bytes": 818881
+    },
+    {
+      "file": "before-overview.png",
+      "bytes": 522187
+    },
+    {
+      "file": "before-stage-4.png",
+      "bytes": 548716
+    },
+    {
+      "file": "改造前后对照.png",
+      "bytes": 1349926
+    },
+    {
+      "file": "hero-material-ab.png",
+      "bytes": 828197
+    },
+    {
+      "file": "glass-switch-ab.png",
+      "bytes": 637219
+    },
+    {
+      "file": "verified-glass-A.png",
+      "bytes": 990322
+    },
+    {
+      "file": "verified-glass-B.png",
+      "bytes": 984665
+    },
+    {
+      "file": "switch-A.png",
+      "bytes": 990455
+    },
+    {
+      "file": "switch-B.png",
+      "bytes": 987076
+    },
+    {
+      "file": "camera-abc.png",
+      "bytes": 601307
+    },
+    {
+      "file": "ui-atlas.png",
+      "bytes": 973951
+    },
+    {
+      "file": "ab-mat-A-flat.png",
+      "bytes": 1122665
+    },
+    {
+      "file": "ab-mat-B-tuned.png",
+      "bytes": 1107577
+    },
+    {
+      "file": "ab-cam-A.png",
+      "bytes": 1104628
+    },
+    {
+      "file": "ab-cam-B.png",
+      "bytes": 1067996
+    },
+    {
+      "file": "ab-cam-C.png",
+      "bytes": 1153763
+    },
+    {
+      "file": "functional-verification.json",
+      "bytes": 3202
+    },
+    {
+      "file": "performance-math.json",
+      "bytes": 445
+    },
+    {
+      "file": "design-ab.json",
+      "bytes": 1746
+    },
+    {
+      "file": "ledger.md",
+      "bytes": 5709
+    }
+  ],
+  "knownLimits": [
+    "玻璃为程序化透明材质 + 菲涅耳边缘壳，是近似而非光学级折射；掠射角下截平面薄片偏奶白。",
+    "抛物线/双曲线在有限锥体边界处截断，曲线本身继续延伸；第五、六段的方程坐标系是 xz 投影方程，不是截平面内标准方程。",
+    "移动端 390×844 的下半屏是知识面板，3D 只保留上部长条；抛物线/双曲线下支可能被面板遮挡，未逐段单独构图。",
+    "第 5/6 段正文较长，h 滑条在首屏下沿被裁切，需要滚动；运行按钮固定在页脚。",
+    "离心率标尺的游标顶端是青色小灯，容易被读成灯具而不是指针。",
+    "性能：旧交付 4.2ms/帧，新交付 16.7ms/帧（同 Intel UHD、1440×1080、3×60 rAF 中位数）；新场景更重，约 60fps。",
+    "视觉验收等待用户确认；本清单只记录功能、离线、哈希与性能证据，不声称外观已被接受。"
+  ]
+}

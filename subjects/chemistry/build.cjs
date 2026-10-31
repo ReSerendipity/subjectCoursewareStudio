@@ -1,0 +1,51 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),esbuild=require('esbuild');
+const base=path.resolve(__dirname,'../build'),out=path.resolve(__dirname,'../../化学样板/高中化学.html');
+const read=(file,dir=__dirname)=>fs.readFileSync(path.join(dir,file),'utf8');
+function literal(v){if(typeof v==='function'){const t=v.toString();return '('+(/^function/.test(t)?t:'function '+t)+')';}if(Array.isArray(v))return '['+v.map(literal).join(',')+']';if(v&&typeof v==='object')return '{'+Object.entries(v).map(([k,x])=>JSON.stringify(k)+':'+literal(x)).join(',')+'}';return JSON.stringify(v);}
+function replace(source,old,next){if(!source.includes(old))throw new Error('Missing anchor: '+old.slice(0,70));return source.replace(old,next);}
+(async()=>{
+ const bundle=await esbuild.build({entryPoints:[path.join(__dirname,'render-entry.js')],bundle:true,minify:true,format:'iife',write:false,target:['es2020'],legalComments:'inline'});
+ const lesson=require(path.join(base,'lesson-data.cjs')).find(x=>x.id==='chemistry');delete lesson.scenarios;lesson.sky=0xc5cbd0;
+ lesson.stages[0].body='造气、净化、合成氨，设备高低错落；未反应的 N₂、H₂ 送回压缩机入口，形成完整循环。';lesson.stages[0].controls=[];
+ const paragraphs={1:'甲烷与水蒸气在高温、催化剂作用下反应，得到 CO 和 H₂。炉管吸收燃烧室的热量，原料气沿立管流动，经过后续变换获得更多氢气。',2:'净化后的空气经压缩、冷却后液化，再利用 N₂（沸点约 −196 °C）与 O₂（约 −183 °C）的沸点差进行精馏分离。氮更易汽化。',3:'水蒸气进入变换塔，CO 在催化剂作用下转化为 CO₂，同时继续生成 H₂。变换反应提高氢含量，为后续脱碳与精制创造条件。',4:'洗涤脱除原料气中的 CO₂，后续精制继续控制 CO、水等杂质，保护合成氨催化剂。塔内多层接触结构使气液充分接触。',5:'原料气混合后加压至合成条件。升高压强有利于平衡向生成氨的方向移动，但设备承压与能耗要求也随之提高。',6:'气体在 400～500 °C、高压和铁基催化剂作用下发生合成氨反应。热原料气依次通过催化床层；控制温度，需要同时兼顾反应速率和平衡产率。',7:'合成塔出口的热气体在管壳式换热器中预热进料，回收反应热并降低出口气温度，有利于后续氨的冷凝分离。',8:'混合气体在冷却器中降温，氨液化后流入储罐；未反应的 N₂、H₂ 仍以气体形式进入循环管线。',9:'未反应的 N₂、H₂ 返回压缩机入口，与新鲜原料气混合后再次进入合成系统。循环利用减少原料损失；实际装置还需要排放少量气体，避免惰性杂质积累。'};
+ for(const [i,text]of Object.entries(paragraphs))lesson.stages[i].body=text;
+ lesson.stages[5].controls=['pressure'];lesson.stages[5].callout=undefined;lesson.stages[6].controls=['temp'];lesson.stages[8].controls=['recycle'];lesson.stages[9].controls=['recycle','ratio'];lesson.stages[7].controls=[];
+ lesson.stages[5].title='压缩机 · 混合加压';lesson.stages[6].title='合成氨塔 · 催化反应';
+ for(const s of lesson.stages)if(s.callout===undefined)delete s.callout;
+ let app=read('app.js',base);
+ app=replace(app,'renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6))','renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35))');
+ app=replace(app,'renderer.toneMappingExposure=1.18','renderer.toneMappingExposure=.94');
+ app=replace(app,'new T.PerspectiveCamera(43,innerWidth/innerHeight,0.1,350)','new T.PerspectiveCamera(43,innerWidth/innerHeight,0.15,650)');
+ app=replace(app,'new T.HemisphereLight(0xeaf6ff,0x5c6460,2.0)','new T.HemisphereLight(0xc5deef,0x4a453b,.85)');
+ app=replace(app,'new T.DirectionalLight(0xfff0d5,3.2)','new T.DirectionalLight(0xffecd1,2.85)');
+ app=replace(app,'sun.position.set(-20,35,18)','sun.position.set(-19,32,22)');
+ app=replace(app,'sun.shadow.mapSize.set(2048,2048)','sun.shadow.mapSize.set(4096,4096);renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true');
+ app=replace(app,'left:-35,right:35,top:35,bottom:-35','left:-24,right:24,top:24,bottom:-24');
+ app=replace(app,'new T.DirectionalLight(0xc0dbff,0.7)','new T.DirectionalLight(0xb6d0e9,.35)');
+ app=replace(app,"const envImages=[];","const envTarget=window.createFactoryEnvironment(T,renderer);const envImages=[];");
+ app=replace(app,"const pmrem=new T.PMREMGenerator(renderer);const envTarget=pmrem.fromCubemap(env);scene.environment=envTarget.texture;pmrem.dispose();env.dispose();","if(envTarget)scene.environment=envTarget.texture;");
+ app=replace(app,'const desired={target:','const post=window.createPost(renderer,scene,camera);\nconst desired={target:');
+ app=app.replaceAll('renderer.render(scene,camera)','post.render()');
+ app=replace(app,'renderer.setSize(w,h,false);camera.aspect=w/h','renderer.setSize(w,h,false);post.resize(w,h);const runRow=document.querySelector(\'.run-row\');if(w<=700&&h>w){document.querySelector(\'.panel-bottom\').prepend(runRow);}else{$(\'adjust\').insertBefore(runRow,$(\'feedback\'));}camera.aspect=w/h');
+ app=replace(app,'scene.fog=new T.Fog(config.sky,85,190);','scene.fog=new T.Fog(config.sky,70,200);if(!scene.getObjectByName(\'factory-environment\'))window.buildEnvironment({THREE:T,scene});');
+ app=replace(app,'radius=view.radius*fit;camera.position.set','radius=view.radius*fit;scene.fog.near=70*Math.max(1,fit*.9);scene.fog.far=200*Math.max(1,fit*.9);camera.position.set');
+ app=replace(app,"updateFeedback();updateRun();if(document.hidden)","updateFeedback();updateRun();$('feedback').hidden=i===0;document.querySelectorAll('.scene-label.detail').forEach(el=>el.hidden=i!==6&&i!==8);if(document.hidden)");
+ app=replace(app,"labels.push({anchor,el,stage,variant})", "labels.push({anchor,el,stage,variant,fullText:text})");
+ app=replace(app,"$('stage-name').textContent=s.label;", "for(const l of labels){if(l.variant!=='danger')l.el.textContent=i===0?l.fullText.split('\\n')[0]:l.fullText;}$('stage-name').textContent=s.label;");
+ app=replace(app,"const width=l.el.offsetWidth||80,height=l.el.offsetHeight||24;", "if(l.lastText!==l.el.textContent||l.viewport!==w){l.el.style.display='';l.width=l.el.offsetWidth||80;l.height=l.el.offsetHeight||24;l.lastText=l.el.textContent;l.viewport=w;}const width=l.width,height=l.height;");
+ app=replace(app,"let show=visible&&vector.z<1", "let show=visible&&l.el.textContent.trim().length>0&&!l.el.hidden&&vector.z<1");
+ app=replace(app,"l.el.style.transform='translate('+Math.round(x-width/2)+'px,'+Math.round(y-height/2)+'px)'", "l.el.style.transform='translate('+Math.round(Math.max(5,Math.min(w-width-5,x-width/2)))+'px,'+Math.round(y-height/2)+'px)'");
+ app=replace(app,"$('formulas').append(box);}$('formula-block').hidden=!s.formula;", "$('formulas').append(box);}if(i===0){$('formulas').innerHTML='<div class=\"formula equation\"><span>CH₄ + H₂O</span><span class=\"equilibrium\">高温<b>⇌</b><small>催化剂</small></span><span>CO + 3H₂</span></div><div class=\"formula equation\"><span>CO + H₂O</span><span class=\"equilibrium\">高温<b>⇌</b><small>催化剂</small></span><span>CO₂ + H₂</span></div><div class=\"formula equation\"><span>N₂ + 3H₂</span><span class=\"equilibrium\">高温、高压<b>⇌</b><small>催化剂</small></span><span>2NH₃</span></div>';} $('formula-block').hidden=!s.formula;");
+ app=replace(app,"state.playing?", "state.playing?");
+ let template=read('template.html',base);
+ const run=template.match(/<div class="run-row">[\s\S]*?<\/button><\/div>/)[0];template=template.replace(run,'');template=replace(template,'<div id="controls"></div>','<div id="controls"></div>'+run);
+ template=replace(template,'<div id="legend"></div>','<div id="legend"></div><label class="check-row"><input type="checkbox" id="shell-option" checked>剖开设备 · 观察内部结构</label>');
+ app=replace(app,"$('previous').addEventListener", "$('shell-option').addEventListener('change',()=>{state.cutaway=$('shell-option').checked;updateCutaway();});\n$('previous').addEventListener");
+ app=replace(app,"function updateCutaway(){", "function updateCutaway(){renderer.shadowMap.needsUpdate=true;$('shell-option').checked=state.cutaway;");
+ template=replace(template,'<title>__TITLE__</title>','<title>__TITLE__</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23177ae8%22/%3E%3Ctext x=%226%22 y=%2223%22 font-size=%2220%22 fill=%22white%22%3EN%3C/text%3E%3C/svg%3E">');
+ const parts={TITLE:'高中化学 · 合成氨的生产流程',CSS:read('app.css',base)+'\n'+read('refine.css'),THREE:bundle.outputFiles[0].text,DATA:literal(lesson),KIT:read('industrial.js')+'\n'+read('environment.js'),SCENE:read('plant.js'),APP:app};
+ const before=process.env.MAT_BEFORE==='1';
+ if(before){parts.KIT=replace(parts.KIT,'return{T,root,M,geo','return{T,root,M,tex,geo');parts.SCENE=replace(parts.SCENE,'root.userData.materials=K.M;','root.userData.materials={M,tex:K.tex};');parts.APP+='\n'+read('before-materials.js');}
+ const file=before?path.join(__dirname,'evidence/before-variant.html'):out;
+ const html=template.replace(/__(TITLE|CSS|THREE|DATA|KIT|SCENE|APP)__/g,(_,key)=>parts[key]);fs.writeFileSync(file,html);fs.writeFileSync(path.join(__dirname,'app.built.js'),app);if(!before)fs.writeFileSync(path.join(__dirname,'evidence/manifest.json'),JSON.stringify({file:out,bytes:Buffer.byteLength(html),sha256:crypto.createHash('sha256').update(html).digest('hex')}));console.log(file+' '+(Buffer.byteLength(html)/1048576).toFixed(2)+' MiB');
+})().catch(e=>{console.error(e);process.exitCode=1;});
