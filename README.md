@@ -2,7 +2,7 @@
 
 > 治理规范：[ReSerendipity/.github/governance](https://github.com/ReSerendipity/.github/tree/main/governance)
 >
-> 治理定位：`delivery=content`；`lifecycle` 待 `governance/desired-state.json` 登记（脚手架已建，五处治理同步未做）。
+> 治理定位：`delivery=content`、`lifecycle=active`、`distribution=none`（私有仓，无远端部署；以 `governance/desired-state.json` 为准）。
 
 九科课件按「化学样板」的画质门槛与验证闸门重建后的**完整交付物 + 生产线 + 证据 + 流程技能**。
 每个课件是一个自包含 HTML：双击即开，无网络、无外部请求、无构建产物依赖。
