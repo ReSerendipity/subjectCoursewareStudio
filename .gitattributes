@@ -1,0 +1,12 @@
+# 所有文本文件统一 LF 落地（§18.2）：本机 core.autocrlf=true 会把检出文件转成 CRLF，
+# 既造成全文件 diff，也会让带 CR 的脚本在 bash 下连行尾比较一起失效。
+* text=auto eol=lf
+*.sh text eol=lf
+
+# 产物与图片保持字节原样：courseware/*.html 的 sha256 记在 docs/验收台账.md，
+# 一旦被换行规范化就会与台账失配。
+*.html -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.zip -text
