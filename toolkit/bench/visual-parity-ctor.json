@@ -1,0 +1,39 @@
+{
+  "method": "改前(仓库副本) vs 改后(新构建)，同页接管 rAF、固定时间戳冻结后 readPixels 出 48×32 亮度网格；stage 0",
+  "stage": 0,
+  "rows": [
+    {
+      "cn": "化学",
+      "meanAbs": 0.186,
+      "maxAbs": 2.1,
+      "cellsOver2": 1,
+      "elapsedOld": 0,
+      "elapsedNew": 0
+    },
+    {
+      "cn": "物理",
+      "meanAbs": 0.273,
+      "maxAbs": 8.3,
+      "cellsOver2": 38,
+      "elapsedOld": 0,
+      "elapsedNew": 0
+    },
+    {
+      "cn": "生物",
+      "meanAbs": 0.056,
+      "maxAbs": 3,
+      "cellsOver2": 7,
+      "elapsedOld": 0,
+      "elapsedNew": 0
+    },
+    {
+      "cn": "地理",
+      "meanAbs": 0.026,
+      "maxAbs": 1.4,
+      "cellsOver2": 0,
+      "elapsedOld": 0,
+      "elapsedNew": 0
+    }
+  ],
+  "verdict": "无损（差值在量化噪声内）"
+}

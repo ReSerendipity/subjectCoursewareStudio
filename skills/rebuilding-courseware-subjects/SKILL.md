@@ -200,7 +200,13 @@ any other live WebGL tab). So:
   the baseline arm.
 - To prove a quality reduction is **invisible**, don't eyeball two screenshots. While the
   scene is frozen, `readPixels` the default framebuffer right after a manual render (same
-  task, so the buffer is still valid) and reduce it to a 48×32 luma grid.
+  task, so the buffer is still valid) and reduce it to a 48×32 luma grid. Pin
+  `state.elapsed = 0` before sampling, or you are measuring animation phase, not your change.
+- **Always run the control: the same file loaded twice.** These scenes scatter props with
+  `Math.random`, so two loads of one build differ (physics: mean 0.372/255, 72 cells > 2).
+  A treatment diff at or below that floor is "no visible change"; above it, go look at where.
+  Measuring old-vs-new artifacts this way is what proved the four-subject constructor fix
+  inert (treatment 0.273 ≤ control 0.372 for physics) rather than asserting it.
 - **Cross-page A/B is contaminated by load order, not only by session.** Measured on two
   separately loaded builds, the reduced post config read as −18% when its page always
   loaded second — and *slower* than full when the order moved. Load order alone moved the

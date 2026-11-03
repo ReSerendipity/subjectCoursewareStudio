@@ -256,7 +256,7 @@ dir(path.join(DST, 'toolkit', 'pack'));
 dir(path.join(DST, 'toolkit', 'bench'));
 for (const f of ['pack-project.cjs', 'pack-docs.cjs', 'scrub-local-paths.cjs']) fs.copyFileSync(path.join(__dirname, f), path.join(DST, 'toolkit', 'pack', f));
 /* 跨科测量工装与原始实测数据：台账里的帧时间必须能追溯到同一份 JSON，否则数字不可复核。 */
-for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json']) {
+for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json']) {
   const src = path.join(__dirname, f === 'performance-all-nine-fair.json' ? '..' : '.', f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DST, 'toolkit', 'bench', f));
   else console.log('跳过缺失的工装文件 ' + f);

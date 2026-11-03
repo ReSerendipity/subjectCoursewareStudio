@@ -13,9 +13,7 @@
       ],
       "opaque": false,
       "ctor": {
-        "found": true,
-        "full": true,
-        "args": "innerWidth, innerHeight"
+        "found": false
       },
       "unverifiableReason": "",
       "initPasses": [
@@ -30,9 +28,7 @@
         "Bloom 1440×1080 比例1",
         "Output null×null 比例—"
       ],
-      "inconsistent": [
-        "构造写的是 innerWidth, innerHeight（说满分辨率），实测首帧比例只有 0.6——源码与实际不符，读代码必然误判"
-      ],
+      "inconsistent": [],
       "pageErrors": 0
     },
     {
@@ -115,9 +111,7 @@
       ],
       "opaque": false,
       "ctor": {
-        "found": true,
-        "full": true,
-        "args": "innerWidth, innerHeight"
+        "found": false
       },
       "unverifiableReason": "",
       "initPasses": [
@@ -132,9 +126,7 @@
         "Bloom 1440×1080 比例1",
         "Output null×null 比例—"
       ],
-      "inconsistent": [
-        "构造写的是 innerWidth, innerHeight（说满分辨率），实测首帧比例只有 0.581——源码与实际不符，读代码必然误判"
-      ],
+      "inconsistent": [],
       "pageErrors": 0
     },
     {
@@ -145,9 +137,7 @@
       ],
       "opaque": false,
       "ctor": {
-        "found": true,
-        "full": true,
-        "args": "innerWidth, innerHeight"
+        "found": false
       },
       "unverifiableReason": "",
       "initPasses": [
@@ -162,9 +152,7 @@
         "Bloom 1440×1080 比例1",
         "Output null×null 比例—"
       ],
-      "inconsistent": [
-        "构造写的是 innerWidth, innerHeight（说满分辨率），实测首帧比例只有 0.6——源码与实际不符，读代码必然误判"
-      ],
+      "inconsistent": [],
       "pageErrors": 0
     },
     {
@@ -199,9 +187,7 @@
       ],
       "opaque": false,
       "ctor": {
-        "found": true,
-        "full": true,
-        "args": "innerWidth, innerHeight"
+        "found": false
       },
       "unverifiableReason": "",
       "initPasses": [
@@ -216,9 +202,7 @@
         "Bloom 1440×1080 比例1",
         "Output null×null 比例—"
       ],
-      "inconsistent": [
-        "构造写的是 innerWidth, innerHeight（说满分辨率），实测首帧比例只有 0.6——源码与实际不符，读代码必然误判"
-      ],
+      "inconsistent": [],
       "pageErrors": 0
     },
     {
@@ -249,10 +233,5 @@
     }
   ],
   "unverifiable": [],
-  "inconsistent": [
-    "高中化学.html",
-    "高中物理.html",
-    "高中生物.html",
-    "高中地理.html"
-  ]
+  "inconsistent": []
 }

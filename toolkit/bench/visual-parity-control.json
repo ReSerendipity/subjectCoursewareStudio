@@ -1,0 +1,24 @@
+{
+  "method": "改前(仓库副本) vs 改后(新构建)，同页接管 rAF、固定时间戳冻结后 readPixels 出 48×32 亮度网格；stage 0【对照组：同一文件两次加载】",
+  "stage": 0,
+  "control": true,
+  "rows": [
+    {
+      "cn": "物理",
+      "meanAbs": 0.372,
+      "maxAbs": 6.3,
+      "cellsOver2": 72,
+      "elapsedOld": 0,
+      "elapsedNew": 0
+    },
+    {
+      "cn": "生物",
+      "meanAbs": 0.056,
+      "maxAbs": 4.2,
+      "cellsOver2": 10,
+      "elapsedOld": 0,
+      "elapsedNew": 0
+    }
+  ],
+  "verdict": "无损（差值在量化噪声内）"
+}
