@@ -73,7 +73,8 @@ Do them in this order; each has a proof, and you must actually run the proof.
    drag orbits, wheel zooms, reset restores, `errors===[]`, `external===[]`, 41 hashes
    unchanged. Write `evidence/functional-verification.json`.
 9. **Perf A/B** (`perf.cjs`) new file vs the same subject's `交付/` original, same GPU,
-   median of 3×60 rAF. Report both numbers.
+   paired in one process; report the rAF median *and* the frozen `gl.finish()` cost
+   (see "Performance numbers").
 10. **Strip debug hooks.** Delete any `window.__model/__view/__state` exposure from
     `build.cjs`, then rebuild and re-run 7–9.
 11. **Evidence + manifest**: `final-*` screenshots for every stage and mobile,
@@ -133,6 +134,73 @@ changes per stage (a named prop group toggled `visible`, arms slerped between a 
 an action quaternion) over a frozen action pose in every stage — it fixes narrative
 inconsistency and hides modelling error at once.
 
+## Performance numbers: how to measure so they mean something
+
+Frame times on integrated GPUs drift up to 2× across a session (thermal/power state, plus
+any other live WebGL tab). So:
+
+- **Never compare a number from one session with a number from another.** A per-subject
+  table assembled from nine separate agent runs is not a ranking — one file measured
+  50 ms in one run and 29 ms in another.
+- Measure **paired and interleaved in one process** (`for rep { new; old }`), report the
+  median of per-rep differences, ≥4 reps. Tight within-run spread with wide across-run
+  spread means external noise, not code. This design is only good for **large** effects
+  (new scene vs old scene, 5–40×); for anything under ~25% use same-page runtime switching.
+- **Check for live WebGL contexts before the first number.** An aborted browser run leaves
+  a headless Chrome (with its own GPU process) holding the iGPU: measured costs inflated
+  1.5–2×, and two "identical medians" turned out to be three builds of the same config.
+  Count `chrome.exe` roots whose command line has `--headless` and no `--type=`, verify
+  their launching `node` is gone, then kill only those trees. Re-measure one known file
+  afterwards — if it dropped, the earlier numbers are void.
+- Use **two instruments, not one**: the rAF median (what the user feels, includes
+  compositor pacing) and a *frozen-loop* per-frame cost. Freeze with
+  `Object.defineProperty(document,'hidden',{configurable:true,get:()=>true})` — the shared
+  animate loop returns before it renders and before it advances `state.elapsed`, so the
+  scene stops changing and you can drive it: `render(); gl.finish();` timed, 6 warm-ups +
+  40 frames. That is continuous and vsync-independent, so it discriminates configs the
+  rAF median cannot.
+- **Never add `--disable-gpu-vsync`/`--disable-frame-rate-limit`.** Without pacing the loop
+  saturates the integrated GPU, which power-throttles: absolute numbers roughly double, and
+  a config change worth 7% reads as 30%.
+- Before blaming geometry, split the cost: reload with the post chain replaced by a
+  passthrough (`Object.defineProperty(window,'createPost',…)` returning
+  `{render(){renderer.render(scene,camera)},resize(){}}`) and compare scene vs full-frame.
+  That share decides whether to merge meshes or fix the passes.
+- `EffectComposer.setSize()` re-calls `pass.setSize()` for every pass, so a pass resolution
+  set in the constructor is **overwritten**. Apply custom scales inside `resize()` after
+  `composer.setSize()`, and confirm by reading `pass.width/height` and
+  `bloom.renderTargetsHorizontal[0].width` in the page — not by reading your own code.
+- To prove a quality reduction is **invisible**, don't eyeball two screenshots. While the
+  scene is frozen, `readPixels` the default framebuffer right after a manual render (same
+  task, so the buffer is still valid) and reduce it to a 48×32 luma grid.
+- **Cross-page A/B is contaminated by load order, not only by session.** Measured on two
+  separately loaded builds, the reduced post config read as −18% when its page always
+  loaded second — and *slower* than full when the order moved. Load order alone moved the
+  sign; anything under ~25% is unmeasurable that way.
+- The trustworthy instrument is **same-page runtime switching with Latin-square rotation**
+  (`bench-abba.cjs`): expose the passes (`window.__post = {render, resize, ao, bloom, Q}`),
+  switch `ao.setSize` / `bloom.setSize` / AO kernel size between blocks, rotate the config
+  order by round, warm 7 frames per block, then time 20–25 frames of `gl.finish()`. Judge
+  with the **sign across rounds** plus median Δ% — not the median of each variant alone.
+  Result there: each single knob was inside noise (+2.1%, +0.5%, −1.2%), the combination
+  was −10% in **8 of 8 rounds**, and every config's luma diff was 0.08–0.21 / 255.
+- Two traps in that approach, both found by crashing: AO's kernel size is a shader
+  `#define`, so changing it means `ao.kernel.length = 0; ao.generateSampleKernel(n);
+  uniforms.kernel.value = ao.kernel; defines.KERNEL_SIZE = n; needsUpdate = true` —
+  otherwise the uniform upload throws `reading 'toArray'` (array length ≠ KERNEL_SIZE).
+  And **never combine forced `document.hidden` with `setSize`**: reallocating render
+  targets on a page the compositor ignores wedges `gl.finish()` (no error, >170 s hang).
+  Freeze instead by taking over `requestAnimationFrame` and driving it with a **constant
+  timestamp** — that makes `dt = 0`, so simulation time stops and the frame is reproducible.
+  The rAF you must capture is the one already queued: install the stub, then `await` until
+  the loop re-registers itself, or there is nothing to drive.
+- Make failure observable: return per-phase timings (`applyMs/firstMs/warmMs`) so a stall
+  names its own cause; append progress to a file (piping through `tail` buffers everything
+  until exit, so a hung run looks identical to a slow one); `browser.close()` in the catch,
+  or Node stays alive holding the GPU after the script has already failed.
+- Record conditions (viewport, reps, GPU, same-session pairing, which instrument) next to
+  every number in the ledger, or the number is an unfalsifiable claim.
+
 ## Red flags — stop
 
 - Declaring the subject done on functional green alone.
@@ -140,6 +208,11 @@ inconsistency and hides modelling error at once.
 - "The screenshot looks roughly right" without checking occlusion by the panel.
 - Judging a shot taken <1.5s after a stage click.
 - Debug globals still in the built file.
+- A frame-time number quoted against another number that was measured in a different session.
+- Starting a measurement while a previous browser run may still be alive.
+- Treating an unpaced (vsync-disabled) benchmark as the app's real cost, or a cross-page
+  pair difference under 25% as a measured effect — load order alone can flip its sign.
+- Comparing two configs on two page loads when one of them could be switched at runtime.
 - Editing a shared-app anchor and not grepping the output for it.
 - Starting subject N+1.
 
@@ -155,6 +228,8 @@ inconsistency and hides modelling error at once.
 | Structural tests | `node --test <subject>.test.cjs` |
 | Functional | `node verify.cjs` → `evidence/functional-verification.json` |
 | Perf | `node perf.cjs` → `evidence/performance-*.json` |
+| Perf, same-session pair | `output/bench-nine-v2.cjs`（逐科 A→B 交替；只用于大差异） |
+| Perf, config attribution | `politics-rebuild/bench-abba.cjs`（同页切档 + 拉丁方轮换） |
 | Manifest | `node manifest.cjs` → `evidence/review-manifest.json` |
 | Paste-ready brief | generic: `assets/next-subject-prompt.md`; per subject: `assets/prompts/{physics,biology,history,geography,politics}.md` |
 
@@ -169,3 +244,5 @@ inconsistency and hides modelling error at once.
 | Foreground props never visible | Project to pixels; they were outside the horizontal FOV |
 | Close-up exposes crude model | Pull to a medium shot; fix pose staging instead |
 | "Done" message without visual caveat | Gate 12 wording; name your own weaknesses |
+| Config A/B flips sign between runs | Cross-page load order dominated; switch configs in one page (`bench-abba.cjs`) |
+| `gl.finish()` hangs with no error | Forced `document.hidden` + render-target realloc; freeze with a constant-timestamp rAF driver instead |
