@@ -139,6 +139,19 @@ Three moves, each a throwaway browser or vm experiment, reverted afterwards:
    for the new literal, and prefer editing `scene.js`/kit directly over chained
    `replace()` calls. `build.cjs` should hard-fail on a missing anchor.
 
+4. **A fix is not done until a number moves.** On 语文 I "fixed" the flat dark ridges
+   twice — first fog near 26→58 plus moon/hemi light up, then four mist sheets lowered —
+   and both measured *nothing* (visible-region edge density 8.6% → 8.6%, mean luma ±1).
+   The raycast then showed the real cause: the rock is `map=false` untextured low-poly
+   under deliberately dim night light. That is a modelling gap, not a parameter, and no
+   knob will close it. Two lessons: revert changes that show no measured effect (don't
+   leave unexplained drift in an artifact), and check whether your metric can even see
+   the thing you changed — edge density counts gradients, so it is blind to a uniform
+   wash by construction.
+5. **Keep the before-frames.** The first round overwrote its own "before" screenshots,
+   so the comparison had to be rebuilt from aggregates. Copy the capture dir aside
+   (`acceptance-before-<科>`) before recapturing.
+
 Other confirmed traps: geometry helpers that cache by key must key on real dimensions;
 duplicate `const` names break the bundle; `onBeforeCompile` uniforms must be stored on
 `material.userData.shader` or they never update; a local static server sends no
