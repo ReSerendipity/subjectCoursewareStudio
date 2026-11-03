@@ -1,5 +1,5 @@
 {
-  "status": "sample-awaiting-user-review",
+  "status": "visually-accepted",
   "file": "<源工作区>",
   "sha256": "b739a340b40c6785658a558a5a3cb63a98ffa50e730995754a8b49a8cbe3ae17",
   "size": 840924,
@@ -27,5 +27,13 @@
     "设备比例、厂区布局及材质光照仍非原视频资产的逐像素复现。",
     "样板等待用户视觉认可，功能验证不代表视觉验收通过。"
   ],
-  "bytes": 840952
+  "bytes": 840952,
+  "visualAcceptance": {
+    "verdict": "通过",
+    "by": "user",
+    "at": "2026-11-03T12:06:35.203Z",
+    "artifactSha": "b739a340b40c6785658a558a5a3cb63a98ffa50e730995754a8b49a8cbe3ae17",
+    "framesJudged": 11,
+    "note": "全景与 9 段逐一看过，移动端一并"
+  }
 }

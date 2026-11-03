@@ -17,6 +17,27 @@ const slowList = slow.map(l => `- **${l.cn}**：同台实测 实况 ${l.perfNew}
 const sigList = ledger.filter(l => l.signature).map(l => `- **${l.cn}**：${short(l.signature)}`).join('\n');
 const limitList = ledger.map(l => `### ${l.cn}\n${(l.limits.length ? l.limits : ['（清单未单列，见 subjects/' + l.id + '/evidence/review-manifest.json）']).map(x => '- ' + short(x)).join('\n')}`).join('\n');
 
+/* 视觉验收结论：来自各科 review-manifest.json（record-verdict.cjs 写入），
+   每条结论都绑定被判定那个构建的 sha——产物再变，旧结论自动标为作废。 */
+const verdictOf = l => (l.visual && ['通过', '打回'].includes(l.visual.verdict)) ? l.visual : null;
+const accepted = ledger.filter(l => verdictOf(l) && l.visual.verdict === '通过');
+const rejected = ledger.filter(l => verdictOf(l) && l.visual.verdict === '打回');
+const pending = ledger.filter(l => !verdictOf(l));
+const visualRows = ledger.map(l => {
+  const v = verdictOf(l);
+  const bound = v && v.artifactSha ? (v.artifactSha.slice(0, 16) === l.sha256.slice(0, 16) ? '对得上当前产物' : '**与当前产物不符，结论作废**') : '—';
+  return `| ${l.cn} | ${v ? v.verdict : '待判'} | ${v ? String(v.at || '').slice(0, 10) : '—'} | ${v ? v.framesJudged + ' 张' : '—'} | ${bound} | ${v ? short(v.note) : ''} |`;
+}).join('\n');
+const visualDoc = `## 视觉验收结论（逐科，用户判定）
+
+| 学科 | 结论 | 日期 | 判据 | 结论绑定的构建 | 备注 |
+|---|---|---|---|---|---|
+${visualRows}
+
+已判 ${accepted.length + rejected.length}/9：通过 ${accepted.length}、打回 ${rejected.length}；待判 ${pending.length}（${pending.map(p => p.cn).join('、') || '无'}）。
+判据是 \`output/acceptance/<科>/\` 的逐段取景（全景 + 每段 + 移动端），每张都做过 PNG 亮度黑帧校验。
+`;
+
 const readme = `# Subject-Courseware-Studio — 高中九科离线三维课件
 
 九科课件按「化学样板」的画质门槛与验证闸门重建后的**完整交付物 + 生产线 + 证据 + 流程技能**。
@@ -43,11 +64,12 @@ ${rows}
 - 帧时间口径：${perfMethod}。「旧」为 \`archive/first-batch-rejected/\` 同科初版，与「新」在同一进程内逐轮交替测量。**绝对值不可跨会话比较**（同一文件在不同时段可差 30%），只有同会话配对差值有意义。
 - 实测不比已验收参照（化学样板 ${refLive} ms 实况）更快或持平的学科见 \`docs/验收台账.md\`；${slowest}。九件重建产物都比被否的初版重，这是「按化学样板质量重做」的既定代价。
 
-## 尚未完成的一步：视觉验收
+## 视觉验收进度（数据取自各科清单结论，非手填）
 
-九科的 \`visualAcceptance\` 都是 **pending-user-review**。功能全绿不等于画面达标——初版九件正是因为
+已判 ${accepted.length + rejected.length}/9：通过 ${accepted.length}（${accepted.map(a => a.cn).join('、') || '无'}）、打回 ${rejected.length}（${rejected.map(r => r.cn).join('、') || '无'}）；待判 ${pending.length}：${pending.map(p => p.cn).join('、') || '无'}。
+功能全绿不等于画面达标——初版九件正是因为
 「只看断言与截图数量、画质不达标」被打回（\`docs/教学取舍与已知问题.md\` 记了原因）。
-逐科弱点见 \`docs/验收台账.md\`。
+逐科弱点与逐科结论见 \`docs/验收台账.md\`。
 
 ## 跑起来
 
@@ -140,6 +162,7 @@ ${slowList || '无'}
 
 ${postAuditDoc}
 
+${visualDoc}
 ## 每科自报弱点（原文摘自 knownLimits）
 
 ${limitList}
@@ -256,9 +279,12 @@ dir(path.join(DST, 'toolkit', 'pack'));
 dir(path.join(DST, 'toolkit', 'bench'));
 for (const f of ['pack-project.cjs', 'pack-docs.cjs', 'scrub-local-paths.cjs']) fs.copyFileSync(path.join(__dirname, f), path.join(DST, 'toolkit', 'pack', f));
 /* 跨科测量工装与原始实测数据：台账里的帧时间必须能追溯到同一份 JSON，否则数字不可复核。 */
-for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json']) {
-  const src = path.join(__dirname, f === 'performance-all-nine-fair.json' ? '..' : '.', f);
-  if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DST, 'toolkit', 'bench', f));
+for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'record-verdict.cjs', 'acceptance-shots.cjs', 'acceptance-sheet.cjs', 'png-luma.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json', 'acceptance-shot-report.json']) {
+  /* 工装脚本在 output/，两份实测 JSON 在会话根目录，取景报告在 output/acceptance/ */
+  const from = f === 'performance-all-nine-fair.json' ? path.join(__dirname, '..', f)
+    : f === 'acceptance-shot-report.json' ? path.join(__dirname, 'acceptance', 'shot-report.json')
+      : path.join(__dirname, f);
+  if (fs.existsSync(from)) fs.copyFileSync(from, path.join(DST, 'toolkit', 'bench', f));
   else console.log('跳过缺失的工装文件 ' + f);
 }
 console.log('docs written: ' + ['README.md', 'docs/验收台账.md', 'docs/生产流程.md', 'docs/教学取舍与已知问题.md', '.gitignore', 'toolkit/pack/*'].join(', '));

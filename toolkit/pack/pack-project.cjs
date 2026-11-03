@@ -82,6 +82,7 @@ function summarize(merged, evidenceDir) {
     perfNew: ms(pnew), perfOld: ms(pold),
     signature: typeof sig === 'string' ? sig : '',
     limits: Array.isArray(limits) ? limits : (limits ? [String(limits)] : []),
+    visual: merged.visualAcceptance && typeof merged.visualAcceptance === 'object' ? merged.visualAcceptance : null,
   };
 }
 

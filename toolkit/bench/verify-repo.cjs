@@ -16,6 +16,12 @@ for (const l of ledger) {
   if (size !== l.bytes) fails.push(`${l.cn}：仓库副本字节不等于台账 ${size} ≠ ${l.bytes}`);
   if (l.perfBuildSha && l.sha256.slice(0, 16) !== l.perfBuildSha) fails.push(`${l.cn}：帧时间对应的构建 ${l.perfBuildSha} 与当前产物不符，数字已过期`);
   if (!l.perfBuildSha) notes.push(`${l.cn}：帧时间缺少构建指纹（旧数据，重测后会自动补）`);
+  const v = l.visual && ['通过', '打回'].includes(l.visual.verdict) ? l.visual : null;
+  if (v) {
+    if (!v.artifactSha || v.artifactSha.slice(0, 16) !== real.slice(0, 16))
+      fails.push(`${l.cn}：视觉验收「${v.verdict}」绑定的是 ${v.artifactSha ? v.artifactSha.slice(0, 16) : '无 sha'}，当前产物 ${real.slice(0, 16)}——产物已变，这条结论作废，需重新判定`);
+    if (!v.framesJudged) fails.push(`${l.cn}：验收结论没记判据帧数，无法证明看过全部段落`);
+  } else notes.push(`${l.cn}：视觉验收未判定`);
 }
 const user = os.userInfo().username;
 const TEXT = new Set(['.md', '.json', '.cjs', '.js', '.mjs', '.css', '.py', '.txt', '.html']);

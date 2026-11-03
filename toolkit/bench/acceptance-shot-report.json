@@ -1,0 +1,87 @@
+{
+  "method": "每科一次加载逐段截图；每张 readPixels 采样平均亮度，<6 判黑帧",
+  "generatedAt": "2026-11-03T11:09:22.132Z",
+  "report": [
+    {
+      "cn": "化学",
+      "ledgerStages": 10,
+      "capturedButtons": 10,
+      "shots": 11,
+      "minMean": 130.8,
+      "darkFrames": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "语文",
+      "ledgerStages": 8,
+      "capturedButtons": 8,
+      "shots": 9,
+      "minMean": 91.6,
+      "darkFrames": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "数学",
+      "ledgerStages": 7,
+      "capturedButtons": 7,
+      "shots": 8,
+      "minMean": 106.5,
+      "darkFrames": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "英文",
+      "ledgerStages": 7,
+      "capturedButtons": 7,
+      "shots": 8,
+      "minMean": 96.8,
+      "darkFrames": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "物理",
+      "ledgerStages": 7,
+      "capturedButtons": 7,
+      "shots": 8,
+      "minMean": 97.6,
+      "darkFrames": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "生物",
+      "ledgerStages": 8,
+      "capturedButtons": 8,
+      "shots": 9,
+      "minMean": 101.6,
+      "darkFrames": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "历史",
+      "ledgerStages": 8,
+      "capturedButtons": 8,
+      "shots": 9,
+      "minMean": 134.1,
+      "darkFrames": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "地理",
+      "ledgerStages": 8,
+      "capturedButtons": 8,
+      "shots": 9,
+      "minMean": 147.2,
+      "darkFrames": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "政治",
+      "ledgerStages": 7,
+      "capturedButtons": 7,
+      "shots": 8,
+      "minMean": 156.2,
+      "darkFrames": [],
+      "pageErrors": 0
+    }
+  ]
+}

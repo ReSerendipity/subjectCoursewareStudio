@@ -1,0 +1,28 @@
+/* 登记一科的视觉验收结论。结论必须绑定「被判定那个构建的 sha」——
+   否则产物后来变了，旧的「通过」会被当成对新产物的认可（性能数字我已经踩过这个坑，
+   画面判定同理）。 */
+const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+const ROOT = path.resolve(__dirname, '..');
+const MAP = { chemistry: '化学', chinese: '语文', math: '数学', english: '英文', physics: '物理', biology: '生物', history: '历史', geography: '地理', politics: '政治' };
+const [idArg, verdictArg, ...rest] = process.argv.slice(2);
+if (!MAP[idArg]) { console.error('未知科目：' + idArg + '（可选 ' + Object.keys(MAP).join('、') + '）'); process.exit(2); }
+if (!['通过', '打回'].includes(verdictArg)) { console.error('结论只能是 通过 / 打回'); process.exit(2); }
+const cn = MAP[idArg];
+const art = path.join(ROOT, cn + '样板', '高中' + cn + '.html');
+const sha = crypto.createHash('sha256').update(fs.readFileSync(art)).digest('hex');
+const manPath = path.join(__dirname, idArg + '-rebuild', 'evidence', 'review-manifest.json');
+const shotsDir = path.join(__dirname, 'acceptance', cn);
+const frames = fs.existsSync(shotsDir) ? fs.readdirSync(shotsDir).filter(f => f.endsWith('.png')).length : 0;
+if (!frames) throw new Error('该科没有取景图，无法登记验收（先跑 acceptance-shots.cjs）');
+const man = JSON.parse(fs.readFileSync(manPath, 'utf8'));
+man.visualAcceptance = {
+  verdict: verdictArg,
+  by: 'user',
+  at: new Date().toISOString(),
+  artifactSha: sha,
+  framesJudged: frames,
+  note: rest.join(' ') || (verdictArg === '通过' ? '逐段取景 + 移动端全看过' : '')
+};
+man.status = verdictArg === '通过' ? 'visually-accepted' : 'rejected-awaiting-rework';
+fs.writeFileSync(manPath, JSON.stringify(man, null, 2));
+console.log(`${cn}：视觉验收 ${verdictArg}，绑定构建 ${sha.slice(0, 16)}，判据 ${frames} 张取景${rest.length ? '；备注：' + rest.join(' ') : ''}`);
