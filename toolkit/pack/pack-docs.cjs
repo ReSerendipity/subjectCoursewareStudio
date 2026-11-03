@@ -225,7 +225,8 @@ CO₂=0 → 碳反应速率与糖输出为 0，但光子、水的光解、O₂ �
 - 每科的简化都写进了课件自身的「教学说明」，不接受只在文档里说明。
 `;
 
-const gitignore = `node_modules/
+const gitignore = `# 新仓最小基线（脚手架 §15.7）；其余规则按 §3 / §9 追加
+node_modules/
 package-lock.json
 *.log
 serve.log
