@@ -14,12 +14,17 @@ const OUT = path.join(__dirname, 'evidence', process.env.ABBA_OUT || 'performanc
 const BLOCK_TIMEOUT = +(process.env.ABBA_BLOCK_TIMEOUT_MS || 60000);
 const CFGS = {
   full: { ao: 1, kernel: 12, bloom: 1 },
+  shipped: { ao: .6, kernel: 12, bloom: 1 },
+  kernelOnly: { ao: .6, kernel: 8, bloom: 1 },
+  bloomOnly: { ao: .6, kernel: 12, bloom: .5 },
   aoRes: { ao: .6, kernel: 12, bloom: 1 },
   aoKernel: { ao: 1, kernel: 8, bloom: 1 },
   aoResBloom: { ao: .6, kernel: 12, bloom: .5 },
   all: { ao: .6, kernel: 8, bloom: .5 }
 };
 const NAMES = ONLY.length ? ONLY : Object.keys(CFGS);
+const BASE = process.env.ABBA_BASE || 'full';
+if (!NAMES.includes(BASE)) throw new Error('基线档位 ' + BASE + ' 不在本次测量集合里：' + NAMES.join(','));
 const LOGF = process.env.ABBA_LOG || '';
 const log = s => { process.stdout.write(s + '\n'); if (LOGF) fs.appendFileSync(LOGF, s + '\n'); };
 const withTimeout = (p, ms, label) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(`${label} 超过 ${ms}ms 未返回`)), ms))]);
@@ -111,18 +116,18 @@ let browser = null;
   const st = (a, b) => { const d = a.map((v, i) => Math.abs(v - b[i])); return +(d.reduce((x, y) => x + y, 0) / d.length).toFixed(3); };
   const summary = NAMES.map(n => ({
     cfg: n, want: CFGS[n], alloc: detail[n][detail[n].length - 1].alloc, blocks: res[n], medianMs: +med(res[n]).toFixed(2),
-    vsFullPct: res[n].map((v, i) => +(100 * (v - res.full[i]) / res.full[i]).toFixed(1))
-  })).map(x => ({ ...x, medianVsFullPct: +med(x.vsFullPct).toFixed(1), gridVsFull: x.cfg === 'full' ? 0 : +st(grids[x.cfg], grids.full).toFixed(3) }));
+    vsBasePct: res[n].map((v, i) => +(100 * (v - res[BASE][i]) / res[BASE][i]).toFixed(1))
+  })).map(x => ({ ...x, medianVsBasePct: +med(x.vsBasePct).toFixed(1), gridVsBase: x.cfg === BASE ? 0 : +st(grids[x.cfg], grids[BASE]).toFixed(3) }));
   const report = {
-    file: path.basename(FILE), stage: STAGE, rounds: ROUNDS, framesPerBlock: FRAMES, viewport: [1440, 1080], configs: CFGS,
+    file: path.basename(FILE), stage: STAGE, rounds: ROUNDS, framesPerBlock: FRAMES, baseline: BASE, viewport: [1440, 1080], configs: CFGS,
     method: '同页接管 rAF、固定时间戳驱动（dt=0）冻结场景；切档 + 1 帧吸收重编译/重分配 + 7 帧预热 + ' + FRAMES + ' 帧逐帧 gl.finish() 取中位；轮间拉丁方打散顺序；计时含整帧（场景+合成+标签）',
     order: Array.from({ length: ROUNDS }, (_, r) => NAMES.map((_, i) => NAMES[(i + r) % NAMES.length])),
     summary, grids, detail, errors: errs
   };
   fs.writeFileSync(OUT, JSON.stringify(report, null, 2));
-  log('\n档位         各块中位(ms)              对 full 逐轮%          中位Δ%   亮度网格差');
-  for (const x of summary) log(`${x.cfg.padEnd(12)} ${x.blocks.join(' ').padEnd(26)} ${x.vsFullPct.join(' ').padEnd(24)} ${String(x.medianVsFullPct).padStart(6)}%  ${x.gridVsFull}`);
-  log('\nfull 各块中位（同页热漂移诊断）：' + res.full.join(' '));
+  log(`\n档位         各块中位(ms)              对 ${BASE} 逐轮%          中位Δ%   亮度网格差`);
+  for (const x of summary) log(`${x.cfg.padEnd(12)} ${x.blocks.join(' ').padEnd(26)} ${x.vsBasePct.join(' ').padEnd(24)} ${String(x.medianVsBasePct).padStart(6)}%  ${x.gridVsBase}`);
+  log(`\n${BASE} 各块中位（同页热漂移诊断）：` + res[BASE].join(' '));
   log('报错：' + (errs.length ? errs.slice(0, 3).join(' | ') : '无'));
 })().catch(async e => {
   log('FAILED: ' + e.message);

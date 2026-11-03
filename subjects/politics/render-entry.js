@@ -6,7 +6,7 @@ import {UnrealBloomPass} from '../build/node_modules/three/examples/jsm/postproc
 import {OutputPass} from '../build/node_modules/three/examples/jsm/postprocessing/OutputPass.js';
 window.THREE=THREE;
 window.createPost=function(renderer,scene,camera){
-  const Q=Object.assign({aoScale:.6,aoSamples:8,bloomScale:.5},window.__POST||{});
+  const Q=Object.assign({aoScale:.6,aoSamples:12,bloomScale:1},window.__POST||{});
   const aoW=Math.ceil(innerWidth*Q.aoScale),aoH=Math.ceil(innerHeight*Q.aoScale);
   const composer=new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene,camera));
