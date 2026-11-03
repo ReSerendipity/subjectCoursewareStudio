@@ -1,0 +1,258 @@
+{
+  "method": "加载后与派发同尺寸 resize 后各取一次 composer.passes[].width/height；同一 pass 宽高发生变化即判不一致；取不到合成链判为看不见档位，不算通过",
+  "viewport": [
+    1440,
+    1080
+  ],
+  "rows": [
+    {
+      "file": "高中化学.html",
+      "canvas": [
+        1440,
+        1080
+      ],
+      "opaque": false,
+      "ctor": {
+        "found": true,
+        "full": true,
+        "args": "innerWidth, innerHeight"
+      },
+      "unverifiableReason": "",
+      "initPasses": [
+        "Render null×null 比例—",
+        "SSAO 864×648 比例0.6",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "afterPasses": [
+        "Render null×null 比例—",
+        "SSAO 864×648 比例0.6",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "inconsistent": [
+        "构造写的是 innerWidth, innerHeight（说满分辨率），实测首帧比例只有 0.6——源码与实际不符，读代码必然误判"
+      ],
+      "pageErrors": 0
+    },
+    {
+      "file": "高中语文.html",
+      "canvas": [
+        1440,
+        1080
+      ],
+      "opaque": false,
+      "ctor": {
+        "found": false
+      },
+      "unverifiableReason": "",
+      "initPasses": [
+        "Render null×null 比例—",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "afterPasses": [
+        "Render null×null 比例—",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "inconsistent": [],
+      "pageErrors": 0
+    },
+    {
+      "file": "高中数学.html",
+      "canvas": [
+        1440,
+        1080
+      ],
+      "opaque": false,
+      "ctor": {
+        "found": false
+      },
+      "unverifiableReason": "",
+      "initPasses": [
+        "Render null×null 比例—",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "afterPasses": [
+        "Render null×null 比例—",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "inconsistent": [],
+      "pageErrors": 0
+    },
+    {
+      "file": "高中英文.html",
+      "canvas": [
+        1440,
+        1080
+      ],
+      "opaque": false,
+      "ctor": {
+        "found": false
+      },
+      "unverifiableReason": "",
+      "initPasses": [
+        "Render null×null 比例—",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "afterPasses": [
+        "Render null×null 比例—",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "inconsistent": [],
+      "pageErrors": 0
+    },
+    {
+      "file": "高中物理.html",
+      "canvas": [
+        1440,
+        1080
+      ],
+      "opaque": false,
+      "ctor": {
+        "found": true,
+        "full": true,
+        "args": "innerWidth, innerHeight"
+      },
+      "unverifiableReason": "",
+      "initPasses": [
+        "Render null×null 比例—",
+        "SSAO 836×627 比例0.581",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "afterPasses": [
+        "Render null×null 比例—",
+        "SSAO 836×627 比例0.581",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "inconsistent": [
+        "构造写的是 innerWidth, innerHeight（说满分辨率），实测首帧比例只有 0.581——源码与实际不符，读代码必然误判"
+      ],
+      "pageErrors": 0
+    },
+    {
+      "file": "高中生物.html",
+      "canvas": [
+        1440,
+        1080
+      ],
+      "opaque": false,
+      "ctor": {
+        "found": true,
+        "full": true,
+        "args": "innerWidth, innerHeight"
+      },
+      "unverifiableReason": "",
+      "initPasses": [
+        "Render null×null 比例—",
+        "SSAO 864×648 比例0.6",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "afterPasses": [
+        "Render null×null 比例—",
+        "SSAO 864×648 比例0.6",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "inconsistent": [
+        "构造写的是 innerWidth, innerHeight（说满分辨率），实测首帧比例只有 0.6——源码与实际不符，读代码必然误判"
+      ],
+      "pageErrors": 0
+    },
+    {
+      "file": "高中历史.html",
+      "canvas": [
+        1440,
+        1080
+      ],
+      "opaque": false,
+      "ctor": {
+        "found": false
+      },
+      "unverifiableReason": "",
+      "initPasses": [
+        "Render null×null 比例—",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "afterPasses": [
+        "Render null×null 比例—",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "inconsistent": [],
+      "pageErrors": 0
+    },
+    {
+      "file": "高中地理.html",
+      "canvas": [
+        1440,
+        1080
+      ],
+      "opaque": false,
+      "ctor": {
+        "found": true,
+        "full": true,
+        "args": "innerWidth, innerHeight"
+      },
+      "unverifiableReason": "",
+      "initPasses": [
+        "Render null×null 比例—",
+        "SSAO 864×648 比例0.6",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "afterPasses": [
+        "Render null×null 比例—",
+        "SSAO 864×648 比例0.6",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "inconsistent": [
+        "构造写的是 innerWidth, innerHeight（说满分辨率），实测首帧比例只有 0.6——源码与实际不符，读代码必然误判"
+      ],
+      "pageErrors": 0
+    },
+    {
+      "file": "高中政治.html",
+      "canvas": [
+        1440,
+        1080
+      ],
+      "opaque": false,
+      "ctor": {
+        "found": false
+      },
+      "unverifiableReason": "",
+      "initPasses": [
+        "Render null×null 比例—",
+        "SSAO 864×648 比例0.6",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "afterPasses": [
+        "Render null×null 比例—",
+        "SSAO 864×648 比例0.6",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "inconsistent": [],
+      "pageErrors": 0
+    }
+  ],
+  "unverifiable": [],
+  "inconsistent": [
+    "高中化学.html",
+    "高中物理.html",
+    "高中生物.html",
+    "高中地理.html"
+  ]
+}

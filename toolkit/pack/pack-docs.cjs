@@ -65,52 +65,57 @@ cd ../../subjects/physics && node build.cjs && node --test physics.test.cjs && n
 本仓库只保留每科关键证据（\`subjects/<id>/evidence/\`：final-overview / final-mobile / before-overview / 对照图 + 四份 JSON）。
 `;
 
-/* 后处理分辨率一致性审计：直接读各科 render-entry.js 判定，不手写结论。
-   缺陷定义：SSAOPass 构造时用满分辨率，缩放只在 resize() 里补 —— 于是首帧与任何一次
-   窗口变化之后的画面不是同一档质量，且首帧多付出一倍填充率。 */
+/* 后处理档位审计：构造声明（读 render-entry.js）× 实测比例（读 audit-post-chain 的 JSON）。
+   缺陷不是「首帧≠resize 后」——共享 app 初始化时就会调一次 resize()，实测首帧已是缩放档；
+   缺陷是「构造参数与实际生效不符」：代码里的分辨率是假注释，读源码的人（本轮＝我自己）
+   会据此推出错误的性能结论。取不到实测档位的科目单列，不算通过。 */
+const auditPath = path.join(SRC_REL, 'output', 'post-chain-audit.json');
+const audit = fs.existsSync(auditPath) ? JSON.parse(fs.readFileSync(auditPath, 'utf8')) : null;
+/* 台账里的 cn 已含「高中」前缀，审计 JSON 记的是文件名——别再拼一次前缀（拼错过一次，
+   结果是九科全被标成「未实测」，而「未实测」在本审计里是失败态，不是空值）。 */
+const rowFor = cn => audit && audit.rows.find(r => r.file === cn + '.html');
+const ratioOf = (r, kind) => { const s = r && r.initPasses ? r.initPasses.find(x => x.startsWith(kind)) : null; const m = s && s.match(/比例([\d.]+)/); return m ? m[1] : '—'; };
 const postAudit = ledger.map(l => {
   const f = path.join(DST, 'subjects', l.id, 'render-entry.js');
-  if (!fs.existsSync(f)) return { cn: l.cn, ao: '—', bloom: '—', defect: '无生产线源文件' };
-  const s = fs.readFileSync(f, 'utf8').replace(/\s+/g, ' ');
+  const s = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').replace(/\s+/g, ' ') : '';
   const aoArgs = (s.match(/new SSAOPass\([^)]*\)/) || [''])[0];
-  const bloomSeg = (s.slice(s.indexOf('new UnrealBloomPass'), s.indexOf('new UnrealBloomPass') + 150));
-  const hasAo = !!aoArgs, scaledInit = /Math\.ceil|Q\.aoScale|\*\s*\.6|\*\.6/.test(aoArgs);
-  const scaledResize = /setSize\([^)]*\*|Math\.ceil\([a-z]\*/.test(s);
-  const bloomScaledInit = /Math\.ceil|Q\.bloomScale|\*\s*\.5|\*\.5/.test(bloomSeg);
-  const hasBloom = s.includes('new UnrealBloomPass');
-  return {
-    cn: l.cn,
-    ao: hasAo ? (scaledInit ? '构造即缩放' : '构造满分辨率' + (scaledResize ? '，仅 resize 缩放' : '')) : '无 AO',
-    bloom: hasBloom ? (bloomScaledInit ? '构造即缩放' : '满分辨率') : '无 bloom',
-    defect: hasAo && !scaledInit ? '首帧 ≠ resize 后' : ''
-  };
+  const hasAo = !!aoArgs;
+  const ctorFull = hasAo && /innerWidth\s*,\s*innerHeight/.test(aoArgs);
+  const r = rowFor(l.cn);
+  const ao = ratioOf(r, 'SSAO'), bl = ratioOf(r, 'Bloom');
+  const verdict = !s ? '无生产线源文件' : !r ? '未实测' : (r.inconsistent || []).length ? '实测不一致'
+    : hasAo && ctorFull && ao !== '—' && +ao < .99 ? '构造≠实际' : '一致';
+  return { cn: l.cn, ctor: hasAo ? (ctorFull ? '满分辨率' : '构造即缩放') : '无 AO', ao, bl, verdict };
 });
-const auditRows = postAudit.map(a => `| ${a.cn} | ${a.ao} | ${a.bloom} | ${a.defect || '一致'} |`).join('\n');
-const affected = postAudit.filter(a => a.defect).map(a => a.cn);
+const auditRows = postAudit.map(a => `| ${a.cn} | ${a.ctor} | ${a.ao} | ${a.bl} | ${a.verdict} |`).join('\n');
+const affected = postAudit.filter(a => a.verdict === '构造≠实际').map(a => a.cn);
+if (audit && postAudit.length && postAudit.every(a => a.verdict === '未实测'))
+  throw new Error('审计 JSON 与台账学科名一个都没对上（这是接线错误，不是没测）：' + audit.rows.map(r => r.file).join(','));
+const abbaFile = path.join(SRC_REL, 'output', 'politics-rebuild', 'evidence', 'performance-post-abba.json');
 const pairFile = path.join(SRC_REL, 'output', 'politics-rebuild', 'evidence', 'performance-post-orig-scaled.json');
-let pairNote = '（未取得配对实测）';
-if (fs.existsSync(pairFile)) {
-  const pj = JSON.parse(fs.readFileSync(pairFile, 'utf8'));
-  const f0 = pj.rows.orig.map(r => r.median), f1 = pj.rows.scaled.map(r => r.median);
-  const dl = f0.map((v, i) => 100 * (f1[i] - v) / v), m = dl.slice().sort((x, y) => x - y)[dl.length >> 1];
-  const st = (a, b) => { const d = a.map((v, i) => Math.abs(v - b[i])); return d.reduce((x, y) => x + y, 0) / d.length; };
-  const g = n => pj.rows[n].map(r => r.grid);
-  if (!g('orig')[0]) throw new Error('配对实测缺少亮度网格，无法判定可见差异');
-  const ctrl = [], names = Object.keys(pj.rows);
-  for (const n of names) for (let i = 0; i < g(n).length; i++) for (let k = i + 1; k < g(n).length; k++) ctrl.push(st(g(n)[i], g(n)[k]));
-  const treat = g('orig').map((v, i) => st(v, g('scaled')[i]));
-  const ratio = (treat.reduce((a, b) => a + b, 0) / treat.length) / (ctrl.reduce((a, b) => a + b, 0) / ctrl.length);
-  pairNote = `同会话 ${pj.reps} 轮交替：AO 0.6 + 8 采样 + bloom 0.5 相对满分辨率档，最重一段（第 7 段）逐轮差值 ${dl.map(x => x.toFixed(0) + '%').join(' / ')}，配对中位 ${m.toFixed(0)}%；48×32 亮度网格「跨变体差 / 同变体跨轮差」= ${ratio.toFixed(2)}${ratio <= 1.2 ? '（噪声地板内，判无可见差异）' : '（高于噪声地板，需目视复核）'}。`;
+let pairNote = '（未取得同页切档实测）';
+if (fs.existsSync(abbaFile)) {
+  const aj = JSON.parse(fs.readFileSync(abbaFile, 'utf8'));
+  const base = aj.baseline || 'full';
+  const by = Object.fromEntries(aj.summary.map(x => [x.cfg, x]));
+  pairNote = `同页切档（基线=${base}，即出厂件实际跑的档位）：${aj.summary.filter(x => x.cfg !== base).map(x => `${x.cfg} ${x.medianVsBasePct}%`).join('、')}，`
+    + `亮度网格差 ${aj.summary.filter(x => x.cfg !== base).map(x => x.gridVsBase).join('/')}（同帧对照）。`
+    + `结论：三个旋钮合并 ${by.all ? by.all.medianVsBasePct : '?'}%，属噪声级，因此只保留「构造即声明」这一处修正，`
+    + `采样 12→8 与 bloom 1.0→0.5 已回退——不为看不见的收益动画面。`
+    + `（此前对「从未运行过的满分辨率档」测得的 −10% 已作废。）`;
+} else if (fs.existsSync(pairFile)) {
+  pairNote = '（早期跨页面配对结果已作废：加载顺序能翻转符号，见 skills/…/SKILL.md「Performance numbers」）';
 }
-const postAuditDoc = `## 后处理分辨率一致性审计（由 render-entry.js 机器判定）
+const postAuditDoc = `## 后处理档位审计（构造声明 × 实测比例）
 
-| 学科 | SSAO | UnrealBloom | 首帧与 resize 是否同档 |
-|---|---|---|---|
+| 学科 | SSAO 构造声明 | SSAO 实测比例 | Bloom 实测比例 | 判定 |
+|---|---|---|---|---|
 ${auditRows}
 
-- 缺陷机理：\`EffectComposer.setSize(w,h)\` 会对每个 pass 再调一次 \`pass.setSize(w,h)\`，把构造时设定的分辨率覆写回满尺寸；因此只在 \`resize()\` 里补缩放的文件，**首帧跑满分辨率**，任何一次窗口变化之后才降到缩放档。
-- 受影响学科：${affected.length ? affected.join('、') : '无'}。${pairNote}
-- 政治已按「构造即缩放 + resize 内重设」修正并重建；其余各科属于会改变画面的改动，等视觉验收一并决定。
+- 机理：\`EffectComposer.setSize(w,h)\` 会对每个 pass 再调一次 \`pass.setSize(w,h)\`，构造时写的分辨率被覆写；而共享 app 在初始化阶段就调用 \`resize()\`，所以**首帧实际就是缩放档**——构造参数于是成了假注释。
+- 判据来源：\`output/build/audit-post-chain.cjs\` 直接加载产物读取 \`composer.passes\` 的实际宽高（SSAO 取 \`width/height\`，Bloom 取 \`renderTargetsHorizontal[0]×2\`，因为那是 mip1）；读不到档位记「未实测」，不算通过。
+- 构造与实际不符的学科：${affected.length ? affected.join('、') : '无'}。修法是把缩放系数同时写进构造与 \`resize()\`，让源码说真话；是否再降档属于画质决策，须逐科实测后单独批。
+- 政治：${pairNote}
 `;
 
 const ledgerDoc = `# 验收台账
@@ -251,7 +256,7 @@ dir(path.join(DST, 'toolkit', 'pack'));
 dir(path.join(DST, 'toolkit', 'bench'));
 for (const f of ['pack-project.cjs', 'pack-docs.cjs', 'scrub-local-paths.cjs']) fs.copyFileSync(path.join(__dirname, f), path.join(DST, 'toolkit', 'pack', f));
 /* 跨科测量工装与原始实测数据：台账里的帧时间必须能追溯到同一份 JSON，否则数字不可复核。 */
-for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'performance-all-nine-fair.json']) {
+for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json']) {
   const src = path.join(__dirname, f === 'performance-all-nine-fair.json' ? '..' : '.', f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DST, 'toolkit', 'bench', f));
   else console.log('跳过缺失的工装文件 ' + f);
