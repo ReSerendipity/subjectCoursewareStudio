@@ -10,7 +10,7 @@ window.THREE = Object.assign({}, THREE, { RoundedBoxGeometry });
 window.createPost = function (renderer, scene, camera) {
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const ao = new SSAOPass(scene, camera, innerWidth, innerHeight, 12);
+  const ao = new SSAOPass(scene, camera, Math.ceil(innerWidth * .58), Math.ceil(innerHeight * .58), 12);
   ao.kernelRadius = .26; ao.minDistance = .0012; ao.maxDistance = .055;
   composer.addPass(ao);
   const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .26, .42, .84);

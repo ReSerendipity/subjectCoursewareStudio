@@ -1,7 +1,7 @@
 {
   "status": "sample-awaiting-user-review",
   "file": "<源工作区>",
-  "sha256": "f4d43e265b8e94b00a63db99a8e99e4a43cd47f953b5a2d32e30ccc1d6021433",
+  "sha256": "b739a340b40c6785658a558a5a3cb63a98ffa50e730995754a8b49a8cbe3ae17",
   "size": 840924,
   "comparison": "<源工作区>",
   "materialPass": {
@@ -26,5 +26,6 @@
   "remainingVisualDifferences": [
     "设备比例、厂区布局及材质光照仍非原视频资产的逐像素复现。",
     "样板等待用户视觉认可，功能验证不代表视觉验收通过。"
-  ]
+  ],
+  "bytes": 840952
 }
