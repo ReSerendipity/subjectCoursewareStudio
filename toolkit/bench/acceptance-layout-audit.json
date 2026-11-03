@@ -1,0 +1,79 @@
+{
+  "rule": "字号<11px 判不可读；标签盒与面板盒相交判遮挡；每段可见标签须 1–10",
+  "rows": [
+    {
+      "cn": "化学",
+      "stages": 10,
+      "maxLabels": 9,
+      "minFontPx": 12,
+      "flags": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "语文",
+      "stages": 8,
+      "maxLabels": 2,
+      "minFontPx": 12,
+      "flags": [
+        "第 0 段可见标签 0 个"
+      ],
+      "pageErrors": 0
+    },
+    {
+      "cn": "数学",
+      "stages": 7,
+      "maxLabels": 4,
+      "minFontPx": 12,
+      "flags": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "英文",
+      "stages": 7,
+      "maxLabels": 4,
+      "minFontPx": 12,
+      "flags": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "物理",
+      "stages": 7,
+      "maxLabels": 4,
+      "minFontPx": 11,
+      "flags": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "生物",
+      "stages": 8,
+      "maxLabels": 7,
+      "minFontPx": 12,
+      "flags": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "历史",
+      "stages": 8,
+      "maxLabels": 6,
+      "minFontPx": 12,
+      "flags": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "地理",
+      "stages": 8,
+      "maxLabels": 6,
+      "minFontPx": 11,
+      "flags": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "政治",
+      "stages": 7,
+      "maxLabels": 5,
+      "minFontPx": 12,
+      "flags": [],
+      "pageErrors": 0
+    }
+  ]
+}

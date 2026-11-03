@@ -49,7 +49,11 @@ const { stats } = require('./png-luma.cjs');
     console.log(`${cn}：截 ${all.length} 张（按钮 ${real} 个，台账记 ${stages} 段），最暗均值 ${Math.min(...all.map(s => s.mean))}/255，黑帧 ${dark.length}，页面报错 ${errs.length}`);
   }
   await browser.close();
-  fs.writeFileSync(path.join(OUT, 'shot-report.json'), JSON.stringify({ method: '每科一次加载逐段截图；每张 readPixels 采样平均亮度，<6 判黑帧', generatedAt: new Date().toISOString(), report }, null, 2));
+  const repPath = path.join(OUT, 'shot-report.json');
+  /* 单科重跑时合并旧报告，别把另外八科的取景记录覆盖掉 */
+  const prev = fs.existsSync(repPath) ? JSON.parse(fs.readFileSync(repPath, 'utf8')).report : [];
+  const merged = [...prev.filter(r => !report.some(n => n.cn === r.cn)), ...report].sort((a, b) => SUBS.findIndex(s => s[0] === a.cn) - SUBS.findIndex(s => s[0] === b.cn));
+  fs.writeFileSync(repPath, JSON.stringify({ method: '每科一次加载逐段截图；每张解 PNG 算平均亮度，mean<6 或 darkPct>60% 判黑帧', generatedAt: new Date().toISOString(), report: merged }, null, 2));
   const bad = report.filter(r => r.darkFrames.length || r.pageErrors || Math.abs(r.capturedButtons - r.ledgerStages) > 0);
   console.log('\n汇总：' + report.length + ' 科 · 异常 ' + bad.length + ' 科' + (bad.length ? '：' + bad.map(b => b.cn).join('、') : ''));
   for (const b of bad) console.log('  注意 ' + b.cn + '：黑帧 ' + b.darkFrames.length + '，报错 ' + b.pageErrors + '，按钮数 ' + b.capturedButtons + ' vs 台账 ' + b.ledgerStages);

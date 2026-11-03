@@ -28,6 +28,39 @@ const visualRows = ledger.map(l => {
   const bound = v && v.artifactSha ? (v.artifactSha.slice(0, 16) === l.sha256.slice(0, 16) ? '对得上当前产物' : '**与当前产物不符，结论作废**') : '—';
   return `| ${l.cn} | ${v ? v.verdict : '待判'} | ${v ? String(v.at || '').slice(0, 10) : '—'} | ${v ? v.framesJudged + ' 张' : '—'} | ${bound} | ${v ? short(v.note) : ''} |`;
 }).join('\n');
+/* 画面客观审计（像素级 + 版面级）：把「比参照空」变成可核对的数字，
+   而不是留给「看起来还行」。密度=可见画布区（面板左侧）的边缘密度中位。 */
+const vAudit = path.join(SRC_REL, 'output', 'acceptance', 'visual-audit.json');
+const lAudit = path.join(SRC_REL, 'output', 'acceptance', 'layout-audit.json');
+let densityDoc = '';
+if (fs.existsSync(vAudit)) {
+  const va = JSON.parse(fs.readFileSync(vAudit, 'utf8'));
+  const medOf = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
+  const refRow = va.rows.find(r => r.cn === '高中化学' || r.cn === '化学');
+  const refMed = refRow ? medOf(refRow.dens) : 0;
+  const lines = va.rows.map(r => {
+    const m = medOf(r.dens);
+    return `| ${r.cn} | ${m}% | ${refMed ? Math.round(100 * m / refMed) + '% of 化学' : '—'} | ${(r.flags || []).length ? (r.flags || []).map(x => short(x)).join('；') : '无'} |`;
+  }).join('\n');
+  const la = fs.existsSync(lAudit) ? JSON.parse(fs.readFileSync(lAudit, 'utf8')) : null;
+  const layoutLines = la ? la.rows.map(r => `| ${r.cn} | ${r.stages} | ${r.minFontPx ?? '—'} | ${(r.flags || []).length ? (r.flags || []).map(x => short(x)).join('；') : '无'} |`).join('\n') : '（未跑版面审计）';
+  densityDoc = `## 画面客观审计（像素级密度 + 版面事实）
+
+密度口径：可见画布区（右侧面板左缘之外）的边缘密度中位，参照=已验收的化学。这是「画面空不空」的度量，不是美丑判定。
+
+| 学科 | 可见区密度 | 相对化学 | 像素级告警 |
+|---|---|---|---|
+${lines}
+
+版面事实（逐段真实 DOM：字号 / 面板遮挡 / 每段标签数 / 移动端溢出）：
+
+| 学科 | 段数 | 最小字号 px | 事实性问题 |
+|---|---|---|---|
+${layoutLines}
+
+- 工具：\`toolkit/bench/visual-audit.cjs\`（解 PNG 算亮度与边缘密度，零 GPU）、\`toolkit/bench/layout-audit.cjs\`（逐段读 DOM 盒与字号）、\`toolkit/bench/png-luma.cjs\`（自带极简 PNG 解码，验的是截图文件本身；早先在页面里 readPixels 会读到空缓冲，把 11 张正常图误报成黑帧）。
+`;
+}
 const visualDoc = `## 视觉验收结论（逐科，用户判定）
 
 | 学科 | 结论 | 日期 | 判据 | 结论绑定的构建 | 备注 |
@@ -162,6 +195,7 @@ ${slowList || '无'}
 
 ${postAuditDoc}
 
+${densityDoc}
 ${visualDoc}
 ## 每科自报弱点（原文摘自 knownLimits）
 
@@ -279,10 +313,11 @@ dir(path.join(DST, 'toolkit', 'pack'));
 dir(path.join(DST, 'toolkit', 'bench'));
 for (const f of ['pack-project.cjs', 'pack-docs.cjs', 'scrub-local-paths.cjs']) fs.copyFileSync(path.join(__dirname, f), path.join(DST, 'toolkit', 'pack', f));
 /* 跨科测量工装与原始实测数据：台账里的帧时间必须能追溯到同一份 JSON，否则数字不可复核。 */
-for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'record-verdict.cjs', 'acceptance-shots.cjs', 'acceptance-sheet.cjs', 'png-luma.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json', 'acceptance-shot-report.json']) {
-  /* 工装脚本在 output/，两份实测 JSON 在会话根目录，取景报告在 output/acceptance/ */
-  const from = f === 'performance-all-nine-fair.json' ? path.join(__dirname, '..', f)
-    : f === 'acceptance-shot-report.json' ? path.join(__dirname, 'acceptance', 'shot-report.json')
+for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'record-verdict.cjs', 'acceptance-shots.cjs', 'acceptance-sheet.cjs', 'visual-audit.cjs', 'layout-audit.cjs', 'png-luma.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json', 'acceptance-shot-report.json', 'acceptance-visual-audit.json', 'acceptance-layout-audit.json']) {
+  /* 工装脚本在 output/；实测 JSON 有的在会话根目录，取景与画面审计在 output/acceptance/ */
+  const ACCEPT = { 'acceptance-shot-report.json': 'shot-report.json', 'acceptance-visual-audit.json': 'visual-audit.json', 'acceptance-layout-audit.json': 'layout-audit.json' };
+  const from = ACCEPT[f] ? path.join(__dirname, 'acceptance', ACCEPT[f])
+    : f === 'performance-all-nine-fair.json' ? path.join(__dirname, '..', f)
       : path.join(__dirname, f);
   if (fs.existsSync(from)) fs.copyFileSync(from, path.join(DST, 'toolkit', 'bench', f));
   else console.log('跳过缺失的工装文件 ' + f);

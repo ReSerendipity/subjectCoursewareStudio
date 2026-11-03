@@ -139,6 +139,14 @@ window.buildScene=function(ctx){
  labels.song=ctx.label('扣舷而歌之',-1.5,2.2,3.9,3,'detail');
  labels.flute=ctx.label('客有吹洞箫者',1.4,2.5,4.2,4,'detail');
  labels.cliff2=ctx.label('山川相缪，郁乎苍苍',-24,16,-54,5,'detail');
+ // 全景段原本一个标签都没有：11 个标签全是 detail 变体，而共享 app 在全景隐藏 detail。
+ // 这四个是开场讲解的地理锚点（崖/江/舟/雾），stage=0 且非 detail，只在全景显示。
+ labels.overview=[
+  ctx.label('赤壁',-6,15,-52,0),
+  ctx.label('长江',-1,.8,-12,0),
+  ctx.label('客舟',-1,2.6,3.2,0),
+  ctx.label('白露横江',-8,4.4,-24,0)
+ ];
  labels.water=ctx.label('逝者如斯，而未尝往也',-2.5,1.5,-11,6,'detail');
  labels.water2=ctx.label('盈虚者如彼，而卒莫消长也',4.5,1.5,-17,6,'detail');
  labels.breeze=ctx.label('惟江上之清风，与山间之明月',4.4,3.9,2.4,7,'detail');
