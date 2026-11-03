@@ -3,8 +3,8 @@
   "topic": "社会再生产 · 经济如何循环",
   "status": "awaiting-user-visual-acceptance",
   "deliverable": "<源工作区>",
-  "bytes": 875674,
-  "sha256": "a75d26fafd6483fc59d8a0c799327da913523d9ff95bf0a7df8d6fc85eb3d533",
+  "bytes": 875973,
+  "sha256": "bc3f4128136e03b48ef78f23a0c61e8b51d4dbd9a1935cbc8c0a9aa22d442bc3",
   "signatureElement": "一座城的物资流：城西生产厂 → 物资分配中心 → 城东集市 → 梧桐里社区，常亮环轨 + 消费指回生产的反馈箭头（未复用化学科的故障/微步骤/剖切装置）",
   "stages": [
     "全景",
@@ -44,13 +44,39 @@
     "consoleErrors": [],
     "stages": 7,
     "labelsPerStage": [
-      5,
-      1,
-      1,
-      2,
-      2,
-      3,
-      5
+      [
+        "城西生产厂",
+        "物资分配中心",
+        "城东集市",
+        "梧桐里社区",
+        "环轨常亮 · 四环节相连"
+      ],
+      [
+        "生产车间 · 出厂货箱"
+      ],
+      [
+        "分配调度 · 收入与储蓄"
+      ],
+      [
+        "集市与货架 · 交换",
+        "未满足需求队列"
+      ],
+      [
+        "消费能力仪表",
+        "消费是生产的目的"
+      ],
+      [
+        "库存区：供给 − 需求",
+        "未满足需求：需求 − 供给",
+        "反馈箭头 · 消费 → 生产"
+      ],
+      [
+        "生产",
+        "分配",
+        "交换",
+        "消费",
+        "反馈：消费反作用于生产"
+      ]
     ],
     "surplus": {
       "inventory": 60,
@@ -93,10 +119,43 @@
     "wheel": true,
     "reset": true,
     "mobile": {
+      "metrics": [
+        {
+          "text": "生产数量 80 件",
+          "insideViewport": true,
+          "covered": false
+        },
+        {
+          "text": "库存 0 件",
+          "insideViewport": true,
+          "covered": false
+        },
+        {
+          "text": "未满足需求 0 件",
+          "insideViewport": true,
+          "covered": false
+        },
+        {
+          "text": "消费能力指数 56.0",
+          "insideViewport": true,
+          "covered": false
+        }
+      ],
+      "controls": [
+        {
+          "id": "control-production",
+          "readout": "供给数量 80 件 20 120",
+          "reachable": true
+        },
+        {
+          "id": "control-demand",
+          "readout": "意愿需求数量 80 件 20 120",
+          "reachable": true
+        }
+      ],
+      "sceneHeight": 844,
       "noSideScroll": true,
-      "readingsUncovered": true,
-      "controlsReachable": true,
-      "sceneHeightPx": 844
+      "panelWidth": 370
     },
     "oldFilesUnchanged": 41,
     "profile": {
@@ -105,55 +164,161 @@
       "meshes": 3885,
       "instances": 138,
       "labels": 19
-    }
+    },
+    "errors": [],
+    "labelCountsPerStage": [
+      5,
+      1,
+      1,
+      2,
+      2,
+      3,
+      5
+    ],
+    "pauseFreezesClock": true,
+    "visualAcceptance": "pending-user-review"
   },
   "performance": {
-    "method": "median rAF interval, 3x60 frames at 1440x1080, opening view, loop animation running, offline file://, same GPU",
-    "old": {
-      "medianMs": 16.6,
-      "minMs": 12.6,
-      "maxMs": 16.7,
-      "approxFps": 60.2,
-      "scene": {
-        "sceneMeshes": 286,
-        "sceneTriangles": 42947,
-        "instancedCrates": 263,
-        "texturedMaterials": 3,
-        "drawCalls": 282,
-        "renderedTriangles": 42911,
-        "programs": 10,
-        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    "method": "同会话 A→B 逐轮交替（标签 政治产物 vs 已验收化学样板）4 轮 · 1440×1080 · 离线 file:// · 实况=rAF 120 帧中位 · 冻结=动画停止后每帧 gl.finish() 40 帧中位 · Intel UHD 集显；参照=已被验收的化学样板（不是被否的初版）",
+    "politics": {
+      "liveMedianMs": 37.5,
+      "liveRuns": [
+        41.6,
+        37.5,
+        37.5,
+        37.5
+      ],
+      "frozenMedianMs": 21.9,
+      "frozenRuns": [
+        21.9,
+        20.2,
+        25.1,
+        19.8
+      ],
+      "meshes": 3885,
+      "triangles": 315990
+    },
+    "referenceChemistry": {
+      "liveMedianMs": 37.5,
+      "liveRuns": [
+        41.7,
+        37.5,
+        37.5,
+        37.5
+      ],
+      "frozenMedianMs": 29.7,
+      "frozenRuns": [
+        29.7,
+        30,
+        29.5,
+        28.6
+      ]
+    },
+    "ratioVsReference": {
+      "live": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "frozen": [
+        0.74,
+        0.67,
+        0.85,
+        0.69
+      ]
+    },
+    "gate": {
+      "kind": "relative",
+      "tolerance": 1.15,
+      "verdict": "pass",
+      "note": "绝对毫秒数不能当门禁：已验收的化学样板本身就在 28–30 ms（冻结）／37–42 ms（实况）"
+    },
+    "abba": {
+      "full": {
+        "want": {
+          "ao": 1,
+          "kernel": 12,
+          "bloom": 1
+        },
+        "allocProof": [
+          1440,
+          1440,
+          12,
+          720
+        ],
+        "medianMs": 41.4,
+        "vsFullPct": 0,
+        "lumaGridDiff": 0
+      },
+      "aoRes": {
+        "want": {
+          "ao": 0.6,
+          "kernel": 12,
+          "bloom": 1
+        },
+        "allocProof": [
+          864,
+          864,
+          12,
+          720
+        ],
+        "medianMs": 43.3,
+        "vsFullPct": 2.1,
+        "lumaGridDiff": 0.082
+      },
+      "aoKernel": {
+        "want": {
+          "ao": 1,
+          "kernel": 8,
+          "bloom": 1
+        },
+        "allocProof": [
+          1440,
+          1440,
+          8,
+          720
+        ],
+        "medianMs": 41.8,
+        "vsFullPct": 0.5,
+        "lumaGridDiff": 0.103
+      },
+      "aoResBloom": {
+        "want": {
+          "ao": 0.6,
+          "kernel": 12,
+          "bloom": 0.5
+        },
+        "allocProof": [
+          864,
+          864,
+          12,
+          360
+        ],
+        "medianMs": 39.9,
+        "vsFullPct": -1.2,
+        "lumaGridDiff": 0.165
+      },
+      "all": {
+        "want": {
+          "ao": 0.6,
+          "kernel": 8,
+          "bloom": 0.5
+        },
+        "allocProof": [
+          864,
+          864,
+          8,
+          360
+        ],
+        "medianMs": 36.8,
+        "vsFullPct": -10,
+        "lumaGridDiff": 0.214
       }
     },
-    "new": {
-      "medianMs": 50,
-      "minMs": 45.9,
-      "maxMs": 54.2,
-      "approxFps": 20,
-      "scene": {
-        "sceneMeshes": 3885,
-        "sceneTriangles": 315990,
-        "instancedCrates": 138,
-        "texturedMaterials": 1467,
-        "drawCalls": 1,
-        "renderedTriangles": 1,
-        "programs": 32,
-        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
-      }
-    },
-    "comparison": {
-      "frameTimeDeltaMs": 33.4,
-      "fpsRatio": 0.33,
-      "sceneDetailRatio": 13.58
-    },
-    "referenceAcceptedChemistrySample": {
-      "medianMs": 54.2,
-      "fps": 18.5,
-      "meshes": 733,
-      "triangles": 676858,
-      "texturedMaterials": 367
-    },
-    "noiseNote": "同一文件在本机重复测量的中位数在 45.8–129.2ms 之间抖动（Intel UHD 集显功耗限制），因此只把中位数的量级当结论，不当精确值。"
+    "abbaVerdict": "单项 knob 都在噪声内（aoRes 2.1%、aoKernel 0.5%、aoResBloom -1.2%），三项合并 -10%，且 8/8 轮都更快；出厂满档与合并档在同一冻结帧上的 48×32 亮度网格平均差 0.214/255",
+    "instrumentNote": "实况=rAF 中位，受合成节奏量化（本次四轮都落在 37.5ms 同一档），分辨不了 <1 个节奏步长的差异；冻结后每帧 gl.finish() 才是可分辨的渲染成本。跨页面配对还会被加载顺序翻转符号——政治的后处理收益从「-18%」修正为「-10%」就是这个原因。",
+    "superseded": "本清单原记「政治 50 ms，九科最慢」：那是九个不同会话的数字互比，已被同会话逐科交替实测推翻（化学 45.6/58.4 > 政治 39.3/54.1，中位口径）。"
   },
   "factRedlines": {
     "bidirectionalRelation": "生产决定消费、消费反作用于生产：场景同时保留常亮环轨与消费→生产的反馈箭头，面板与文案均按双向表述，未画成单向箭头。",
@@ -163,7 +328,7 @@
     "mutualExclusion": "库存与未满足需求按 max(0, 差) 计算，功能验证覆盖供>需、需>供、供=需三种状态。"
   },
   "knownLimits": [
-    "集显帧率：新文件在本机 Intel UHD 上两轮中位为 50.0ms（≈20fps）与 62.5ms（≈16fps），已通过的化学样板同法测得 54.2ms（≈18.5fps），旧版空壳场景 16.6–20.8ms（≈48–60fps）。同文件重复测量抖动可达 ±30%，所以只报量级。要再快需要合并静态网格或降低 SSAO/像素比，会牵动画质，未擅自执行。",
+    "集显帧率（已回炉，口径改正）：政治不是九科最慢。同会话与已验收的化学样板逐轮交替实测，默认机位实况 37.5–41.6 ms 对 37.5–41.7 ms（比值 1.00），冻结后每帧渲染 19.8–25.1 ms 对 28.6–30.0 ms（比值 0.67–0.85，即政治反而更省）。产物里已修掉一处真缺陷：EffectComposer.setSize 会把 pass 构造分辨率覆写回满尺寸，导致 SSAO 的 0.6 缩放只在窗口变化后才生效、bloom 从未缩放；现为构造即缩放 + resize 内重设（AO 864×648 / 8 次采样 / bloom 半分辨率）。同页切档 8 轮：三项合并再快约 10%（8/8 轮都更快），单项都在噪声内，画面差 0.21/255（同帧对照）。仍未解决的本机负担是 3885 个网格的绘制提交量；再快要把远景楼群与塔楼合并成 InstancedMesh，会牵动结构测试「网格数 > 900」这条断言的口径，属画质决策，等视觉验收一并定。",
     "远景楼群重复：28 圈远景楼 + 19 座塔楼共用 3 套立面贴图，近看窗户图案有循环感。",
     "数据牌小字：牌面大数字（80 / 60 / 56.0）在默认机位可读，标题与脚注行在 1440×1080 下约 8–10px，需要滚轮放大才完全清晰。",
     "集市内部货架被摊位雨棚遮挡，商品主要在“当季果蔬”前沿摊位与货筐上可读。",
@@ -197,6 +362,13 @@
     "改造前后对照.png",
     "functional-verification.json",
     "performance-materials.json",
-    "structural-tests.txt"
+    "structural-tests.txt",
+    "performance-politics-vs-chemistry.json",
+    "performance-post-abba.json",
+    "performance-post-orig-scaled.json",
+    "performance-post-variants.json",
+    "abba-stage6.png",
+    "pair-orig-stage6.png",
+    "pair-scaled-stage6.png"
   ]
 }

@@ -1,5 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');let esbuild;try{esbuild=require('esbuild');}catch{esbuild=require('../chemistry-rebuild/node_modules/esbuild');}
-const base=path.resolve(__dirname,'../build'),out=path.resolve(__dirname,'../../政治样板/高中政治.html');
+const base=path.resolve(__dirname,'../build'),out=path.resolve(__dirname,process.env.POLITICS_OUT||'../../政治样板/高中政治.html');
+const POST=process.env.POLITICS_POST?JSON.parse(process.env.POLITICS_POST):null;
 const read=(file,dir=__dirname)=>fs.readFileSync(path.join(dir,file),'utf8');
 function literal(v){if(typeof v==='function'){const t=v.toString();return '('+(/^function/.test(t)?t:'function '+t)+')';}if(Array.isArray(v))return '['+v.map(literal).join(',')+']';if(v&&typeof v==='object')return '{'+Object.entries(v).map(([k,x])=>JSON.stringify(k)+':'+literal(x)).join(',')+'}';return JSON.stringify(v);}
 function replace(source,old,next){if(!source.includes(old))throw new Error('Missing anchor: '+old.slice(0,80));return source.replace(old,next);}
@@ -39,7 +40,7 @@ function replace(source,old,next){if(!source.includes(old))throw new Error('Miss
  let template=read('template.html',base);
  template=replace(template,'<div id="metrics"></div>','<div id="metrics"></div><div id="reprod-strip" aria-label="社会再生产四个环节"><span class="node" data-node="production">生产</span><i>→</i><span class="node" data-node="distribution">分配</span><i>→</i><span class="node" data-node="exchange">交换</span><i>→</i><span class="node" data-node="consumption">消费</span><span class="back">↺ 反馈</span></div>');
  template=replace(template,'<title>__TITLE__</title>','<title>__TITLE__</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2317393a%22/%3E%3Cpath d=%22M8 22h16M8 10h16M10 10v12M22 10v12%22 stroke=%22%23e0a75c%22 stroke-width=%222%22 fill=%22none%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%223%22 fill=%22%23f6ecd5%22/%3E%3C/svg%3E">');
- const parts={TITLE:'高中政治 · 社会再生产 · 经济如何循环',CSS:read('app.css',base)+'\n'+read('refine.css')+'\n'+read('politics.css'),THREE:bundle.outputFiles[0].text,DATA:literal(lesson),KIT:read('city-kit.js'),SCENE:read('scene.js'),APP:app};
+ const parts={TITLE:'高中政治 · 社会再生产 · 经济如何循环',CSS:read('app.css',base)+'\n'+read('refine.css')+'\n'+read('politics.css'),THREE:(POST?'window.__POST='+JSON.stringify(POST)+';':'')+bundle.outputFiles[0].text,DATA:literal(lesson),KIT:read('city-kit.js'),SCENE:read('scene.js'),APP:app};
  const html=template.replace(/__(TITLE|CSS|THREE|DATA|KIT|SCENE|APP)__/g,(_,key)=>parts[key]);
  fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,html);fs.writeFileSync(path.join(__dirname,'app.built.js'),app);
  fs.writeFileSync(path.join(__dirname,'evidence/manifest.json'),JSON.stringify({file:out,bytes:Buffer.byteLength(html),sha256:crypto.createHash('sha256').update(html).digest('hex')},null,2));

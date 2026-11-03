@@ -1,0 +1,142 @@
+{
+  "method": "同会话 A→B 逐轮交替（标签 政治产物 vs 已验收化学样板）4 轮 · 1440×1080 · 离线 file:// · 实况=rAF 120 帧中位 · 冻结=动画停止后每帧 gl.finish() 40 帧中位 · Intel UHD 集显",
+  "reps": 4,
+  "generatedAt": "2026-11-03T03:00:26.757Z",
+  "table": [
+    {
+      "id": "polvschem",
+      "cn": "政治vs化学",
+      "meshes": 3885,
+      "triangles": 315990,
+      "oldMeshes": 733,
+      "oldTris": 676858,
+      "via": "composer",
+      "liveMs": 37.5,
+      "oldLiveMs": 37.5,
+      "deltaLiveMs": 0,
+      "frozenMs": 21.9,
+      "oldFrozenMs": 29.7,
+      "deltaFrozenMs": -7.8,
+      "fps": 27,
+      "liveRuns": [
+        41.6,
+        37.5,
+        37.5,
+        37.5
+      ],
+      "frozenRuns": [
+        21.9,
+        20.2,
+        25.1,
+        19.8
+      ],
+      "oldLiveRuns": [
+        41.7,
+        37.5,
+        37.5,
+        37.5
+      ],
+      "oldFrozenRuns": [
+        29.7,
+        30,
+        29.5,
+        28.6
+      ]
+    }
+  ],
+  "rows": {
+    "polvschem": {
+      "cn": "政治vs化学",
+      "new": [
+        {
+          "live": 41.6,
+          "med": 21.9,
+          "p90": 29,
+          "via": "composer",
+          "meshes": 3885,
+          "triangles": 315990,
+          "understate": false,
+          "errors": 0
+        },
+        {
+          "live": 37.5,
+          "med": 20.2,
+          "p90": 27.1,
+          "via": "composer",
+          "meshes": 3885,
+          "triangles": 315990,
+          "understate": false,
+          "errors": 0
+        },
+        {
+          "live": 37.5,
+          "med": 25.1,
+          "p90": 29.5,
+          "via": "composer",
+          "meshes": 3885,
+          "triangles": 315990,
+          "understate": false,
+          "errors": 0
+        },
+        {
+          "live": 37.5,
+          "med": 19.8,
+          "p90": 25.3,
+          "via": "composer",
+          "meshes": 3885,
+          "triangles": 315990,
+          "understate": false,
+          "errors": 0
+        }
+      ],
+      "old": [
+        {
+          "live": 41.7,
+          "med": 29.7,
+          "p90": 41.9,
+          "via": "composer",
+          "meshes": 733,
+          "triangles": 676858,
+          "understate": false,
+          "errors": 0
+        },
+        {
+          "live": 37.5,
+          "med": 30,
+          "p90": 37,
+          "via": "composer",
+          "meshes": 733,
+          "triangles": 676858,
+          "understate": false,
+          "errors": 0
+        },
+        {
+          "live": 37.5,
+          "med": 29.5,
+          "p90": 37.9,
+          "via": "composer",
+          "meshes": 733,
+          "triangles": 676858,
+          "understate": false,
+          "errors": 0
+        },
+        {
+          "live": 37.5,
+          "med": 28.6,
+          "p90": 41.2,
+          "via": "composer",
+          "meshes": 733,
+          "triangles": 676858,
+          "understate": false,
+          "errors": 0
+        }
+      ],
+      "via": "composer",
+      "meshes": 3885,
+      "triangles": 315990,
+      "oldMeshes": 733,
+      "oldTris": 676858,
+      "oldVia": "composer"
+    }
+  }
+}

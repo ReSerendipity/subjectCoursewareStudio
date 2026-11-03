@@ -6,12 +6,15 @@ import {UnrealBloomPass} from '../build/node_modules/three/examples/jsm/postproc
 import {OutputPass} from '../build/node_modules/three/examples/jsm/postprocessing/OutputPass.js';
 window.THREE=THREE;
 window.createPost=function(renderer,scene,camera){
+  const Q=Object.assign({aoScale:.6,aoSamples:8,bloomScale:.5},window.__POST||{});
+  const aoW=Math.ceil(innerWidth*Q.aoScale),aoH=Math.ceil(innerHeight*Q.aoScale);
   const composer=new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene,camera));
-  const ao=new SSAOPass(scene,camera,innerWidth,innerHeight,12);
+  const ao=new SSAOPass(scene,camera,aoW,aoH,Q.aoSamples);
   ao.kernelRadius=.52;ao.minDistance=.0015;ao.maxDistance=.06;
   composer.addPass(ao);
-  const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.14,.3,1.08);
+  const bloom=new UnrealBloomPass(new THREE.Vector2(Math.ceil(innerWidth*Q.bloomScale),Math.ceil(innerHeight*Q.bloomScale)),.14,.3,1.08);
   composer.addPass(bloom);composer.addPass(new OutputPass());
-  return{render(){composer.render();},resize(w,h){composer.setSize(w,h);ao.setSize(Math.ceil(w*.6),Math.ceil(h*.6));},composer};
+  const api={render(){composer.render();},resize(w,h){composer.setSize(w,h);ao.setSize(Math.ceil(w*Q.aoScale),Math.ceil(h*Q.aoScale));bloom.setSize(Math.ceil(w*Q.bloomScale),Math.ceil(h*Q.bloomScale));},composer,ao,bloom,Q};
+  window.__post=api;return api;
 };
