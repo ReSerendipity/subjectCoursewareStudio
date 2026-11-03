@@ -1,7 +1,7 @@
 /* 把九科课件产物、工具代码、证据与技能打包成一个独立项目文件夹。可重复执行，只写入目标目录。 */
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
-const SRC = process.env.COURSEWARE_SRC || '';
-const DST = process.argv[2] || path.resolve(__dirname, '../..');
+const SRC = '<源工作区>';
+const DST = process.argv[2] || '.';
 const SUBJECTS = [
   ['chemistry', '高中化学', '合成氨的生产流程'],
   ['chinese', '高中语文', '赤壁赋 · 江上清风'],
@@ -18,7 +18,7 @@ const size = f => fs.statSync(f).size;
 const dir = p => fs.mkdirSync(p, { recursive: true });
 const readJson = p => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } };
 const CODE_EXT = new Set(['.cjs', '.js', '.mjs', '.css', '.py', '.json', '.md']);
-const SKIP_DIRS = new Set(['node_modules', 'browsers', 'chrome-profile-open', 'evidence', 'visualizations', '__pycache__']);
+const SKIP_DIRS = new Set(['node_modules', 'browsers', 'chrome-profile-open', 'evidence', 'visualizations', '__pycache__', 'variants']);
 const SKIP_FILES = new Set(['app.built.js', 'package-lock.json', 'serve.log', 'verify.out']);
 const isCode = name => CODE_EXT.has(path.extname(name).toLowerCase()) && !SKIP_FILES.has(name);
 const EV_PATTERN = /^(functional-verification|review-manifest|manifest|performance[-\w]*|acceptance|final-overview|verified-overview|before-overview|.*对照.*|contact-sheet.*|sheet[-\w]*)\.(json|png)$/i;
@@ -86,7 +86,6 @@ function summarize(merged, evidenceDir) {
 }
 
 function build() {
-  if (!SRC || !fs.existsSync(SRC)) { console.error('请先设置环境变量 COURSEWARE_SRC 指向生产线源工作区（路径不入库）'); process.exit(2); }
   dir(path.join(DST, 'courseware'));
   dir(path.join(DST, 'archive', 'first-batch-rejected'));
   dir(path.join(DST, 'docs'));

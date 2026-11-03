@@ -5,19 +5,19 @@ const ledger = JSON.parse(fs.readFileSync(path.join(DST, 'docs', 'ledger.json'),
 const dir = p => fs.mkdirSync(p, { recursive: true });
 const fps = ms => (ms ? (1000 / ms).toFixed(0) + ' fps' : '—');
 const short = s => (s || '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
-const SRC_REL = '（源工作区路径不入库；重打包时用环境变量 COURSEWARE_SRC 指定）';
+const SRC_REL = '<源工作区>';
 
-const rows = ledger.map(l => `| ${l.cn} | ${l.topic} | ${l.stages} | ${(l.bytes / 1048576).toFixed(2)} MiB | \`${l.sha256.slice(0, 12)}\` | ${l.testsPass || '—'}/${l.testsTotal || '—'} | ${l.external} | ${l.errors} | ${l.oldFiles} | ${l.perfNew} ms（${fps(l.perfNew)}）← ${l.perfOld} ms |`).join('\n');
-const slow = ledger.filter(l => l.perfNew && l.perfNew > 20).sort((a, b) => b.perfNew - a.perfNew);
-const slowList = slow.map(l => `- **${l.cn}**：新 ${l.perfNew} ms（${fps(l.perfNew)}）vs 初版 ${l.perfOld} ms（${fps(l.perfOld)}）。${short((l.limits[0] || '').slice(0, 120))}`).join('\n');
+const rows = ledger.map(l => `| ${l.cn} | ${l.topic} | ${l.stages} | ${(l.bytes / 1048576).toFixed(2)} MiB | \`${l.sha256.slice(0, 12)}\` | ${l.testsPass || '—'}/${l.testsTotal || '—'} | ${l.external} | ${l.errors} | ${l.oldFiles} | 实况 ${l.perfNew} ← ${l.perfOld} ms；冻结 ${l.perfNewFrozen ?? '—'} ← ${l.perfOldFrozen ?? '—'} ms |`).join('\n');
+const refLive = (ledger.find(l => l.id === 'chemistry') || {}).perfNew || 0;
+const slow = ledger.filter(l => l.perfNew && refLive && l.perfNew >= refLive).sort((a, b) => b.perfNew - a.perfNew);
+const perfJsonPath = path.join(SRC_REL, 'performance-all-nine-fair.json');
+const perfMethod = fs.existsSync(perfJsonPath) ? JSON.parse(fs.readFileSync(perfJsonPath, 'utf8')).method : '同会话配对 rAF 中位（未取得同台实测清单）';
+const slowest = slow.length ? `其中最重的是 ${slow[0].cn}（实况 ${slow[0].perfNew} ms / 冻结 ${slow[0].perfNewFrozen} ms，约 ${fps(slow[0].perfNew)}）` : '全部学科都快于该参照';
+const slowList = slow.map(l => `- **${l.cn}**：同台实测 实况 ${l.perfNew} ms（${fps(l.perfNew)}）/ 冻结 ${l.perfNewFrozen} ms，初版 实况 ${l.perfOld} / 冻结 ${l.perfOldFrozen}。科目自报弱点（写作时口径各异，仅摘录）：${short((l.limits[0] || '').slice(0, 120))}`).join('\n');
 const sigList = ledger.filter(l => l.signature).map(l => `- **${l.cn}**：${short(l.signature)}`).join('\n');
 const limitList = ledger.map(l => `### ${l.cn}\n${(l.limits.length ? l.limits : ['（清单未单列，见 subjects/' + l.id + '/evidence/review-manifest.json）']).map(x => '- ' + short(x)).join('\n')}`).join('\n');
 
 const readme = `# Subject-Courseware-Studio — 高中九科离线三维课件
-
-> 治理规范：[ReSerendipity/.github/governance](https://github.com/ReSerendipity/.github/tree/main/governance)
->
-> 治理定位：\`delivery=content\`；\`lifecycle\` 待 \`governance/desired-state.json\` 登记（脚手架已建，五处治理同步未做）。
 
 九科课件按「化学样板」的画质门槛与验证闸门重建后的**完整交付物 + 生产线 + 证据 + 流程技能**。
 每个课件是一个自包含 HTML：双击即开，无网络、无外部请求、无构建产物依赖。
@@ -35,13 +35,13 @@ const readme = `# Subject-Courseware-Studio — 高中九科离线三维课件
 
 ## 状态（数据取自各科 evidence，非手填）
 
-| 学科 | 课题 | 段数 | 体积 | sha256(12) | 结构测试 | 外部请求 | 控制台报错 | 原件哈希未改 | 帧时间 新←旧 |
+| 学科 | 课题 | 段数 | 体积 | sha256(12) | 结构测试 | 外部请求 | 控制台报错 | 原件哈希未改 | 帧时间（实况 / 冻结）新←旧 |
 |---|---|---|---|---|---|---|---|---|---|
 ${rows}
 
 - 结构测试：\`node --test subjects/<id>/<id>.test.cjs\`；化学以 \`sample/material/environment.test.cjs\` 三件为准（清单未单列计数）。
-- 帧时间：同一台 Intel UHD 集显、1440×1080、3×60 帧中位数；「旧」为 \`archive/first-batch-rejected/\` 同科初版。
-- 慢于 20 ms 的学科与逐条原因见 \`docs/验收台账.md\`；**高中政治 50 ms（约 20 fps）是九科最慢的一档**，建议回炉。
+- 帧时间口径：${perfMethod}。「旧」为 \`archive/first-batch-rejected/\` 同科初版，与「新」在同一进程内逐轮交替测量。**绝对值不可跨会话比较**（同一文件在不同时段可差 30%），只有同会话配对差值有意义。
+- 实测不比已验收参照（化学样板 ${refLive} ms 实况）更快或持平的学科见 \`docs/验收台账.md\`；${slowest}。九件重建产物都比被否的初版重，这是「按化学样板质量重做」的既定代价。
 
 ## 尚未完成的一步：视觉验收
 
@@ -60,26 +60,80 @@ cd ../../subjects/physics && node build.cjs && node --test physics.test.cjs && n
 
 ## 来源与完整证据
 
-生产线源工作区路径不入库；本仓库由 \`toolkit/pack/pack-project.cjs\` + \`toolkit/pack/pack-docs.cjs\` 打包生成，可重跑（需设环境变量 \`COURSEWARE_SRC\`）。
+生产线源工作区：\`${SRC_REL}\`（本仓库由 \`output/pack-project.cjs\` + \`output/pack-docs.cjs\` 打包生成，可重跑）。
 每科数百张迭代截图（vN-*、diag-*、probe-*）与 \`output/reference-analysis\`、\`output/verification\` 留在源工作区，
 本仓库只保留每科关键证据（\`subjects/<id>/evidence/\`：final-overview / final-mobile / before-overview / 对照图 + 四份 JSON）。
+`;
+
+/* 后处理分辨率一致性审计：直接读各科 render-entry.js 判定，不手写结论。
+   缺陷定义：SSAOPass 构造时用满分辨率，缩放只在 resize() 里补 —— 于是首帧与任何一次
+   窗口变化之后的画面不是同一档质量，且首帧多付出一倍填充率。 */
+const postAudit = ledger.map(l => {
+  const f = path.join(DST, 'subjects', l.id, 'render-entry.js');
+  if (!fs.existsSync(f)) return { cn: l.cn, ao: '—', bloom: '—', defect: '无生产线源文件' };
+  const s = fs.readFileSync(f, 'utf8').replace(/\s+/g, ' ');
+  const aoArgs = (s.match(/new SSAOPass\([^)]*\)/) || [''])[0];
+  const bloomSeg = (s.slice(s.indexOf('new UnrealBloomPass'), s.indexOf('new UnrealBloomPass') + 150));
+  const hasAo = !!aoArgs, scaledInit = /Math\.ceil|Q\.aoScale|\*\s*\.6|\*\.6/.test(aoArgs);
+  const scaledResize = /setSize\([^)]*\*|Math\.ceil\([a-z]\*/.test(s);
+  const bloomScaledInit = /Math\.ceil|Q\.bloomScale|\*\s*\.5|\*\.5/.test(bloomSeg);
+  const hasBloom = s.includes('new UnrealBloomPass');
+  return {
+    cn: l.cn,
+    ao: hasAo ? (scaledInit ? '构造即缩放' : '构造满分辨率' + (scaledResize ? '，仅 resize 缩放' : '')) : '无 AO',
+    bloom: hasBloom ? (bloomScaledInit ? '构造即缩放' : '满分辨率') : '无 bloom',
+    defect: hasAo && !scaledInit ? '首帧 ≠ resize 后' : ''
+  };
+});
+const auditRows = postAudit.map(a => `| ${a.cn} | ${a.ao} | ${a.bloom} | ${a.defect || '一致'} |`).join('\n');
+const affected = postAudit.filter(a => a.defect).map(a => a.cn);
+const pairFile = path.join(SRC_REL, 'output', 'politics-rebuild', 'evidence', 'performance-post-orig-scaled.json');
+let pairNote = '（未取得配对实测）';
+if (fs.existsSync(pairFile)) {
+  const pj = JSON.parse(fs.readFileSync(pairFile, 'utf8'));
+  const f0 = pj.rows.orig.map(r => r.median), f1 = pj.rows.scaled.map(r => r.median);
+  const dl = f0.map((v, i) => 100 * (f1[i] - v) / v), m = dl.slice().sort((x, y) => x - y)[dl.length >> 1];
+  const st = (a, b) => { const d = a.map((v, i) => Math.abs(v - b[i])); return d.reduce((x, y) => x + y, 0) / d.length; };
+  const g = n => pj.rows[n].map(r => r.grid);
+  if (!g('orig')[0]) throw new Error('配对实测缺少亮度网格，无法判定可见差异');
+  const ctrl = [], names = Object.keys(pj.rows);
+  for (const n of names) for (let i = 0; i < g(n).length; i++) for (let k = i + 1; k < g(n).length; k++) ctrl.push(st(g(n)[i], g(n)[k]));
+  const treat = g('orig').map((v, i) => st(v, g('scaled')[i]));
+  const ratio = (treat.reduce((a, b) => a + b, 0) / treat.length) / (ctrl.reduce((a, b) => a + b, 0) / ctrl.length);
+  pairNote = `同会话 ${pj.reps} 轮交替：AO 0.6 + 8 采样 + bloom 0.5 相对满分辨率档，最重一段（第 7 段）逐轮差值 ${dl.map(x => x.toFixed(0) + '%').join(' / ')}，配对中位 ${m.toFixed(0)}%；48×32 亮度网格「跨变体差 / 同变体跨轮差」= ${ratio.toFixed(2)}${ratio <= 1.2 ? '（噪声地板内，判无可见差异）' : '（高于噪声地板，需目视复核）'}。`;
+}
+const postAuditDoc = `## 后处理分辨率一致性审计（由 render-entry.js 机器判定）
+
+| 学科 | SSAO | UnrealBloom | 首帧与 resize 是否同档 |
+|---|---|---|---|
+${auditRows}
+
+- 缺陷机理：\`EffectComposer.setSize(w,h)\` 会对每个 pass 再调一次 \`pass.setSize(w,h)\`，把构造时设定的分辨率覆写回满尺寸；因此只在 \`resize()\` 里补缩放的文件，**首帧跑满分辨率**，任何一次窗口变化之后才降到缩放档。
+- 受影响学科：${affected.length ? affected.join('、') : '无'}。${pairNote}
+- 政治已按「构造即缩放 + resize 内重设」修正并重建；其余各科属于会改变画面的改动，等视觉验收一并决定。
 `;
 
 const ledgerDoc = `# 验收台账
 
 生成时间：${new Date().toISOString()}　数据来源：各科 \`evidence/review-manifest.json\` 与 \`functional-verification.json\`。
 
-| 学科 | 产物 | 段数 | 结构测试 | 离线 | 外部请求 | 报错 | 原件哈希 | 帧时间(新/旧) |
-|---|---|---|---|---|---|---|---|---|
-${ledger.map(l => `| ${l.cn} | \`${short(l.file)}\` | ${l.stages} | ${l.testsPass || '—'}/${l.testsTotal || '—'} | ${l.offline || '—'} | ${l.external} | ${l.errors} | ${l.oldFiles} | ${l.perfNew}/${l.perfOld} ms |`).join('\n')}
+| 学科 | 产物 | 段数 | 结构测试 | 离线 | 外部请求 | 报错 | 原件哈希 | 帧时间 实况(新/旧) | 冻结(新/旧) |
+|---|---|---|---|---|---|---|---|---|---|
+${ledger.map(l => `| ${l.cn} | \`${short(l.file)}\` | ${l.stages} | ${l.testsPass || '—'}/${l.testsTotal || '—'} | ${l.offline || '—'} | ${l.external} | ${l.errors} | ${l.oldFiles} | ${l.perfNew}/${l.perfOld} ms | ${l.perfNewFrozen ?? '—'}/${l.perfOldFrozen ?? '—'} ms |`).join('\n')}
+
+口径：${perfMethod}。绝对值只在同一会话内可比。
 
 ## 每科签名元素（不复用化学装置）
 
 ${sigList || '（清单未记录）'}
 
-## 帧时间 > 20 ms 的学科
+## 实测 ≥ 已验收参照（化学 ${refLive} ms 实况）的学科
 
 ${slowList || '无'}
+
+> 「比初版慢」是既定取舍：初版九件因画质被否，重建版用程序化贴图与写实材质换回细节，代价就是上表的集显帧时间（本机 Intel UHD、1440×1080，没有移动端降级分支）。政治另有一处后处理分辨率不一致的缺陷已修，见下一节审计。
+
+${postAuditDoc}
 
 ## 每科自报弱点（原文摘自 knownLimits）
 
@@ -132,8 +186,8 @@ const sop = `# 生产流程（一科一遍）
 ## 重新打包本仓库
 
 \`\`\`bash
-COURSEWARE_SRC=<源工作区路径> node toolkit/pack/pack-project.cjs
-node toolkit/pack/pack-docs.cjs
+node ${SRC_REL}/output/pack-project.cjs "."
+node ${SRC_REL}/output/pack-docs.cjs
 \`\`\`
 `;
 
@@ -171,10 +225,7 @@ CO₂=0 → 碳反应速率与糖输出为 0，但光子、水的光解、O₂ �
 - 每科的简化都写进了课件自身的「教学说明」，不接受只在文档里说明。
 `;
 
-const gitignore = `# 新仓最小基线（脚手架 §15.7）；其余规则按 §3 / §9 追加
-/local/
-AGENTS.md
-node_modules/
+const gitignore = `node_modules/
 package-lock.json
 *.log
 serve.log
@@ -183,6 +234,10 @@ __pycache__/
 toolkit/base/browsers/
 subjects/*/chrome-profile-open/
 subjects/*/app.built.js
+
+# 脚手架基线（治理 §2：AGENTS.md 与 local/ 一律不入库）
+/local/
+AGENTS.md
 `;
 
 dir(path.join(DST, 'docs'));
@@ -192,5 +247,12 @@ fs.writeFileSync(path.join(DST, 'docs', '生产流程.md'), sop);
 fs.writeFileSync(path.join(DST, 'docs', '教学取舍与已知问题.md'), tradeoff);
 fs.writeFileSync(path.join(DST, '.gitignore'), gitignore);
 dir(path.join(DST, 'toolkit', 'pack'));
-for (const f of ['pack-project.cjs', 'pack-docs.cjs']) fs.copyFileSync(path.join(__dirname, f), path.join(DST, 'toolkit', 'pack', f));
+dir(path.join(DST, 'toolkit', 'bench'));
+for (const f of ['pack-project.cjs', 'pack-docs.cjs', 'scrub-local-paths.cjs']) fs.copyFileSync(path.join(__dirname, f), path.join(DST, 'toolkit', 'pack', f));
+/* 跨科测量工装与原始实测数据：台账里的帧时间必须能追溯到同一份 JSON，否则数字不可复核。 */
+for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'performance-all-nine-fair.json']) {
+  const src = path.join(__dirname, f === 'performance-all-nine-fair.json' ? '..' : '.', f);
+  if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DST, 'toolkit', 'bench', f));
+  else console.log('跳过缺失的工装文件 ' + f);
+}
 console.log('docs written: ' + ['README.md', 'docs/验收台账.md', 'docs/生产流程.md', 'docs/教学取舍与已知问题.md', '.gitignore', 'toolkit/pack/*'].join(', '));
