@@ -63,16 +63,35 @@ Do them in this order; each has a proof, and you must actually run the proof.
    where hours are lost if skipped.
 6. **Diagnose visual artifacts, don't guess.** See "Diagnosis" below.
 7. **Structural tests** (`<subject>.test.cjs`, `node --test`): run `scene.js` in a `vm`
-   with real three.js and a stub `label()`; assert stage/target counts match the stage
-   list, every matrix and vertex is finite, mesh count, and that each control actually
-   moves a shader uniform / named object.
-8. **Offline functional verify** (`verify.cjs`, `file://`, `offline:true` context):
-   title, stage buttons, every stage switches and renders a title, the subject's
-   signature UI updates, run/pause freezes elapsed, each control changes its metric and
-   scene uniform, labels appear only on their stage, mobile has no horizontal overflow,
-   drag orbits, wheel zooms, reset restores, `errors===[]`, `external===[]`, 41 hashes
-   unchanged. Write `evidence/functional-verification.json`.
-9. **Perf A/B** (`perf.cjs`) new file vs the same subject's `交付/` original, same GPU,
+   with real three.js and a stub `label()`. The structural contract is six counted
+   assertions — a new subject may not ship with fewer, and "fixing" a failure by
+   weakening the assertion is forbidden:
+   1 stage count == camera-target count, every value finite and above ground;
+   2 geometry exists, all vertices finite, mesh/triangle budget met;
+   3 every declared control changes at least one readout (drive it min→max);
+   4 readouts are sane: ≥2 metrics, unique labels, any numeric string parses finite,
+     plus declared mutually-exclusive pairs are never both non-zero;
+   5 every label anchor sits inside its own stage's frustum budget (this is the
+     framing check — it catches "prop exists but is never visible" without screenshots);
+   6 no node name from another subject's signature instrument (chemistry's reactor etc.).
+   Report `pass/total` into the manifest; `scaffold-subject.cjs` emits this file.
+8. **Offline functional verify** (`verify.cjs`, `file://`, `offline:true` context). Seven
+   counted assertions: h1 == `LESSON.title` and stage-button count == stage count; each
+   stage activates and shows real teaching text; visible labels per stage stay 1–10 and
+   belong to that stage; each control changes the metric DOM; `#run` actually toggles
+   `state.playing` and the simulated clock advances only while playing; `#reset` restores
+   every control to its declared value and zeroes the clock; mobile (390×844) has no
+   horizontal overflow, readouts stay in viewport, no page errors. Additionally
+   `errors===[]`, `external===[]`, 41 baseline hashes unchanged.
+   Any assertion that "skips itself" when a selector is missing is a fake assertion —
+   make the missing control a failure (the first template did `if (paused) {...}` and
+   silently reported green). Write `evidence/functional-verification.json`.
+9. **Pass-scale audit, then perf A/B.** First
+   `node output/build/audit-post-chain.cjs <产物路径>` — it loads the built artifact, reads
+   every composer pass's *actual* resolution (SSAO from `width/height`, bloom from
+   `renderTargetsHorizontal[0] × 2`, "can't measure" is a failure, not a pass), compares it
+   before/after a same-size `resize`, and cross-checks it against what the constructor
+   claims. Then `perf.cjs`: new file vs the same subject's `交付/` original, same GPU,
    paired in one process; report the rAF median *and* the frozen `gl.finish()` cost
    (see "Performance numbers").
 10. **Strip debug hooks.** Delete any `window.__model/__view/__state` exposure from
@@ -166,10 +185,19 @@ any other live WebGL tab). So:
   passthrough (`Object.defineProperty(window,'createPost',…)` returning
   `{render(){renderer.render(scene,camera)},resize(){}}`) and compare scene vs full-frame.
   That share decides whether to merge meshes or fix the passes.
-- `EffectComposer.setSize()` re-calls `pass.setSize()` for every pass, so a pass resolution
-  set in the constructor is **overwritten**. Apply custom scales inside `resize()` after
-  `composer.setSize()`, and confirm by reading `pass.width/height` and
-  `bloom.renderTargetsHorizontal[0].width` in the page — not by reading your own code.
+- `EffectComposer.setSize()` re-calls `pass.setSize()` for every pass, so a resolution set
+  in the constructor is **overwritten** — and because the shared app calls `resize()`
+  during initialization, the *first frame already runs the scaled size*. A constructor that
+  says `innerWidth, innerHeight` while `resize()` multiplies by `.6` therefore describes
+  nothing that ever renders. Write the scale at construction **and** in `resize()` so the
+  source states the truth, then prove it in the page: SSAO reports `pass.width/height`,
+  bloom reports `renderTargetsHorizontal[0].width × 2` (that array is mip-1, half size by
+  design — reading it raw made me "measure" 1.0 as 0.5). `audit-post-chain.cjs` does this.
+- **The A/B baseline must be a configuration the product actually ran.** I measured the
+  politics post knobs against "full resolution", a state the shipped artifact never
+  entered, and reported −10% (8/8 rounds); against the real出厂 config the same knobs buy
+  −2.7%, i.e. nothing. Before comparing, snapshot the live pass sizes and use *that* as
+  the baseline arm.
 - To prove a quality reduction is **invisible**, don't eyeball two screenshots. While the
   scene is frozen, `readPixels` the default framebuffer right after a manual render (same
   task, so the buffer is still valid) and reduce it to a 48×32 luma grid.
@@ -182,8 +210,10 @@ any other live WebGL tab). So:
   switch `ao.setSize` / `bloom.setSize` / AO kernel size between blocks, rotate the config
   order by round, warm 7 frames per block, then time 20–25 frames of `gl.finish()`. Judge
   with the **sign across rounds** plus median Δ% — not the median of each variant alone.
-  Result there: each single knob was inside noise (+2.1%, +0.5%, −1.2%), the combination
-  was −10% in **8 of 8 rounds**, and every config's luma diff was 0.08–0.21 / 255.
+  Result there, against the config politics actually shipped with: AO-resolution knob
+  +2.1%, kernel 12→8 +2.3%, bloom 0.5 −2.3%, all three −2.7% — i.e. no real gain, which is
+  why the two look-changing knobs were reverted and only the "source states the truth"
+  fix kept.
 - Two traps in that approach, both found by crashing: AO's kernel size is a shader
   `#define`, so changing it means `ao.kernel.length = 0; ao.generateSampleKernel(n);
   uniforms.kernel.value = ao.kernel; defines.KERNEL_SIZE = n; needsUpdate = true` —
@@ -230,6 +260,8 @@ any other live WebGL tab). So:
 | Perf | `node perf.cjs` → `evidence/performance-*.json` |
 | Perf, same-session pair | `output/bench-nine-v2.cjs`（逐科 A→B 交替；只用于大差异） |
 | Perf, config attribution | `politics-rebuild/bench-abba.cjs`（同页切档 + 拉丁方轮换） |
+| Pass-scale audit | `node output/build/audit-post-chain.cjs <产物>`（看不见档位=FAIL） |
+| New subject skeleton | `node output/scaffold-subject.cjs <id> <中文名> <标题> --stages N` |
 | Manifest | `node manifest.cjs` → `evidence/review-manifest.json` |
 | Paste-ready brief | generic: `assets/next-subject-prompt.md`; per subject: `assets/prompts/{physics,biology,history,geography,politics}.md` |
 
@@ -244,5 +276,6 @@ any other live WebGL tab). So:
 | Foreground props never visible | Project to pixels; they were outside the horizontal FOV |
 | Close-up exposes crude model | Pull to a medium shot; fix pose staging instead |
 | "Done" message without visual caveat | Gate 12 wording; name your own weaknesses |
+| Contract green on a scene that renders nothing | Test stub drifted from the real API (`label(text,x,y,z,stage,variant)` is positional); stubs must mirror production signatures |
 | Config A/B flips sign between runs | Cross-page load order dominated; switch configs in one page (`bench-abba.cjs`) |
 | `gl.finish()` hangs with no error | Forced `document.hidden` + render-target realloc; freeze with a constant-timestamp rAF driver instead |
