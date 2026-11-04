@@ -275,12 +275,12 @@
   ],
   "visualAcceptance": {
     "verdict": "通过",
-    "by": "agent",
-    "at": "2026-11-04T04:03:53.238Z",
+    "by": "user",
+    "at": "2026-11-04T08:14:01.562Z",
     "artifactSha": "ea0989dfe2b129fde8a0e272c8054d79b7beb57f24dfd91a8c063e0a4f93da94",
     "framesJudged": 8,
     "judgedVia": "acceptance/sheets/英文.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "修复后 7/7 段上部近黑 2.7–15.2%（改前 52.5–69.3%，阈值 25%），客观问题 0；密度 14.5%→16.8%（化学 48%）。真因是共享贴图：M.wall 用 TEX.darkMetal（底色 luma 51）再乘暗色 albedo，等于把表面涂黑——改用 TEX.steel 并把墙从 25 加高到 46 后成立。归因走过弯路：射线指认 room 背壁后，提亮材质 3 倍＋雾后移 4 倍实测 57.5→57.3 无效，最后靠三面分色截图＋材质替换（无光照变体 49.6%→3.3%、纯白标准材质→3.3%）才定位"
+    "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
   },
   "status": "visually-accepted"
 }

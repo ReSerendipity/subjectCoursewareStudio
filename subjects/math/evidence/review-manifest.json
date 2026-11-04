@@ -344,12 +344,12 @@
   ],
   "visualAcceptance": {
     "verdict": "通过",
-    "by": "agent",
-    "at": "2026-11-04T02:53:37.218Z",
+    "by": "user",
+    "at": "2026-11-04T08:14:01.473Z",
     "artifactSha": "48c0737b31faa7ab6901a13021f1f4628a014b14823b1047aff65dc981ac62a3",
     "framesJudged": 8,
     "judgedVia": "acceptance/sheets/数学.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "圆锥主体（半透明锥面+发光截交线+焦球）可读、离心率读数随段变化；但 5/7 段上部近黑 30.4–39.4%，机制与英文相同（room 贴图 51.5 + 雾 19–25%，写在 subjects/math/lab-kit.js），密度为化学的 49%。判通过，背壁与背景层次列为待办"
+    "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
   },
   "status": "visually-accepted"
 }

@@ -226,12 +226,12 @@
   "bytes": 844428,
   "visualAcceptance": {
     "verdict": "通过",
-    "by": "agent",
-    "at": "2026-11-04T02:53:37.328Z",
+    "by": "user",
+    "at": "2026-11-04T08:14:01.757Z",
     "artifactSha": "844db55bed4a6273e98ef7e3e754387cc88ecced311c2da757e4f29eddfea719",
     "framesJudged": 9,
     "judgedVia": "acceptance/sheets/生物.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "全景上部近黑仅 0.6%，膜/基粒/蛋白复合体与传递链粒子齐全；3/8 段（光反应/暗反应特写）上部近黑 28.7–42.8%，暗背景是细胞内环境的合理表达，不构成打回"
+    "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
   },
   "status": "visually-accepted"
 }

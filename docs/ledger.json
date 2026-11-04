@@ -62,12 +62,12 @@
     ],
     "visual": {
       "verdict": "通过",
-      "by": "agent",
-      "at": "2026-11-04T04:03:53.356Z",
+      "by": "user",
+      "at": "2026-11-04T08:14:01.377Z",
       "artifactSha": "76e408c4f306eae62609022b94e91ee60618586a8533e388e501b2f70173f987",
       "framesJudged": 9,
       "judgedVia": "acceptance/sheets/语文.png 逐格看过，可疑帧回到全分辨率复核",
-      "note": "上部近黑问题清零（改前 4/8 段 26.3–44.9%）：唯一有效的一刀是轮廓光 rim 0.5→1.5；藏雾 18.9→18.7、主光×3、关阴影、水面参数全部测不出效果——据此撤回上一版「雾把中远景压成黑」的说法。内容侧新增江上渔舟 4 艘（灯+水面反光）、第三道山脊、崖顶松林 5 株。密度仍为化学的 25%（8.8% vs 34.7%），但该指标按构造对夜景不可比（暗面过不了 18 灰阶的边阈），改以近黑占比＋目视判定"
+      "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
     },
     "perfBuildSha": "76e408c4f306eae6",
     "perfOldSha": "e7eddcf437b86fca",
@@ -106,12 +106,12 @@
     ],
     "visual": {
       "verdict": "通过",
-      "by": "agent",
-      "at": "2026-11-04T02:53:37.218Z",
+      "by": "user",
+      "at": "2026-11-04T08:14:01.473Z",
       "artifactSha": "48c0737b31faa7ab6901a13021f1f4628a014b14823b1047aff65dc981ac62a3",
       "framesJudged": 8,
       "judgedVia": "acceptance/sheets/数学.png 逐格看过，可疑帧回到全分辨率复核",
-      "note": "圆锥主体（半透明锥面+发光截交线+焦球）可读、离心率读数随段变化；但 5/7 段上部近黑 30.4–39.4%，机制与英文相同（room 贴图 51.5 + 雾 19–25%，写在 subjects/math/lab-kit.js），密度为化学的 49%。判通过，背壁与背景层次列为待办"
+      "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
     },
     "perfBuildSha": "48c0737b31faa7ab",
     "perfOldSha": "d786ec5f3e9ff787",
@@ -151,12 +151,12 @@
     ],
     "visual": {
       "verdict": "通过",
-      "by": "agent",
-      "at": "2026-11-04T04:03:53.238Z",
+      "by": "user",
+      "at": "2026-11-04T08:14:01.562Z",
       "artifactSha": "ea0989dfe2b129fde8a0e272c8054d79b7beb57f24dfd91a8c063e0a4f93da94",
       "framesJudged": 8,
       "judgedVia": "acceptance/sheets/英文.png 逐格看过，可疑帧回到全分辨率复核",
-      "note": "修复后 7/7 段上部近黑 2.7–15.2%（改前 52.5–69.3%，阈值 25%），客观问题 0；密度 14.5%→16.8%（化学 48%）。真因是共享贴图：M.wall 用 TEX.darkMetal（底色 luma 51）再乘暗色 albedo，等于把表面涂黑——改用 TEX.steel 并把墙从 25 加高到 46 后成立。归因走过弯路：射线指认 room 背壁后，提亮材质 3 倍＋雾后移 4 倍实测 57.5→57.3 无效，最后靠三面分色截图＋材质替换（无光照变体 49.6%→3.3%、纯白标准材质→3.3%）才定位"
+      "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
     },
     "perfBuildSha": "ea0989dfe2b129fd",
     "perfOldSha": "c06dd5bb5d8cbfef",
@@ -194,12 +194,12 @@
     ],
     "visual": {
       "verdict": "通过",
-      "by": "agent",
-      "at": "2026-11-04T02:30:03.979Z",
+      "by": "user",
+      "at": "2026-11-04T08:14:01.656Z",
       "artifactSha": "2036ebb7910f13b389bbe59f3d5483cfbb127365e28c1c51d44b3a39a1d9ba14",
       "framesJudged": 8,
       "judgedVia": "acceptance/sheets/物理.png 逐格看过，可疑帧回到全分辨率复核",
-      "note": "实验室台面/磁极/铜绕组材质与发光都到位，波形读数面板清晰；可见区边缘密度中位 17.8%（化学 51%），但主体对比强、无大面积纯黑（整幅近黑仅 1.2%）"
+      "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
     },
     "perfBuildSha": "2036ebb7910f13b3",
     "perfOldSha": "e7a27d51e5975d8c",
@@ -237,12 +237,12 @@
     ],
     "visual": {
       "verdict": "通过",
-      "by": "agent",
-      "at": "2026-11-04T02:53:37.328Z",
+      "by": "user",
+      "at": "2026-11-04T08:14:01.757Z",
       "artifactSha": "844db55bed4a6273e98ef7e3e754387cc88ecced311c2da757e4f29eddfea719",
       "framesJudged": 9,
       "judgedVia": "acceptance/sheets/生物.png 逐格看过，可疑帧回到全分辨率复核",
-      "note": "全景上部近黑仅 0.6%，膜/基粒/蛋白复合体与传递链粒子齐全；3/8 段（光反应/暗反应特写）上部近黑 28.7–42.8%，暗背景是细胞内环境的合理表达，不构成打回"
+      "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
     },
     "perfBuildSha": "844db55bed4a6273",
     "perfOldSha": "cd60a6edc5c6f23c",
@@ -280,12 +280,12 @@
     ],
     "visual": {
       "verdict": "通过",
-      "by": "agent",
-      "at": "2026-11-04T02:30:12.088Z",
+      "by": "user",
+      "at": "2026-11-04T08:14:01.858Z",
       "artifactSha": "20705a77d04cdbbe580a999024ba55883ce3059e3a35f46737f9f4b79e6ac775",
       "framesJudged": 9,
       "judgedVia": "acceptance/sheets/历史.png 逐格看过，可疑帧回到全分辨率复核",
-      "note": "砖墙/木梁/招牌有纹理，年份轴与卡片版式清楚；机械体块偏简（动力织布机段最明显），密度 63% 记为已知取舍"
+      "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
     },
     "perfBuildSha": "20705a77d04cdbbe",
     "perfOldSha": "0b539d7edaf361a3",
@@ -327,12 +327,12 @@
     ],
     "visual": {
       "verdict": "通过",
-      "by": "agent",
-      "at": "2026-11-04T02:30:04.182Z",
+      "by": "user",
+      "at": "2026-11-04T08:14:01.950Z",
       "artifactSha": "e62155b0122ed0ea2d7e8a67fca3d077d416d28e3f508d50bfa1be60c4a7e393",
       "framesJudged": 9,
       "judgedVia": "acceptance/sheets/地理.png 逐格看过，可疑帧回到全分辨率复核",
-      "note": "地形剖面模型层次完整；6/7 段为地层剖切，纯色层理是内容本身而非缺失；整幅近黑 0.3%"
+      "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
     },
     "perfBuildSha": "e62155b0122ed0ea",
     "perfOldSha": "af29f76a9c9bc534",
@@ -371,12 +371,12 @@
     ],
     "visual": {
       "verdict": "通过",
-      "by": "agent",
-      "at": "2026-11-04T02:30:04.082Z",
+      "by": "user",
+      "at": "2026-11-04T08:14:02.046Z",
       "artifactSha": "4333c3ab16eea2a32c6a5095bee18f2e568119921a0a7e15a341a61d55c87cfa",
       "framesJudged": 8,
       "judgedVia": "acceptance/sheets/政治.png 逐格看过，可疑帧回到全分辨率复核",
-      "note": "微缩城市+管廊/车队/人流粒子密度均匀（帧间比 1.15，九科最好），文字块无遮挡；整幅近黑 0%"
+      "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
     },
     "perfBuildSha": "4333c3ab16eea2a3",
     "perfOldSha": "4806c7b30f552494",

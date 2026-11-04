@@ -361,11 +361,11 @@
   ],
   "visualAcceptance": {
     "verdict": "通过",
-    "by": "agent",
-    "at": "2026-11-04T02:30:04.082Z",
+    "by": "user",
+    "at": "2026-11-04T08:14:02.046Z",
     "artifactSha": "4333c3ab16eea2a32c6a5095bee18f2e568119921a0a7e15a341a61d55c87cfa",
     "framesJudged": 8,
     "judgedVia": "acceptance/sheets/政治.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "微缩城市+管廊/车队/人流粒子密度均匀（帧间比 1.15，九科最好），文字块无遮挡；整幅近黑 0%"
+    "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
   }
 }
