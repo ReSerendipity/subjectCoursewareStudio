@@ -3,7 +3,7 @@
    画面判定同理）。 */
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const ROOT = path.resolve(__dirname, '..');
-const MAP = { chemistry: '化学', chinese: '语文', math: '数学', english: '英文', physics: '物理', biology: '生物', history: '历史', geography: '地理', politics: '政治', technology: '通用技术' };
+const MAP = Object.fromEntries(require('./subjects.cjs').LIST.map(s => [s.id, s.cn]));
 const argv = process.argv.slice(2);
 const byIdx = argv.findIndex(a => a.startsWith('--by='));
 /* 判定人必须写实：我自查的不能记成 user 认可，否则产物一改，「用户已通过」就是假凭证 */

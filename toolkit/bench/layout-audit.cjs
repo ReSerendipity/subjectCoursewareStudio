@@ -7,7 +7,7 @@
 const { chromium } = require('./build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '..');
-const SUBS = [['化学', 'chemistry'], ['语文', 'chinese'], ['数学', 'math'], ['英文', 'english'], ['物理', 'physics'], ['生物', 'biology'], ['历史', 'history'], ['地理', 'geography'], ['政治', 'politics'], ['通用技术', 'technology']];
+const SUBS = require('./subjects.cjs').LIST.map(s => [s.cn, s.id]);
 const probe = () => {
   const panel = document.getElementById('panel') || document.querySelector('.panel') || [...document.querySelectorAll('aside,section,div')].find(e => e.getBoundingClientRect().width > 300 && e.getBoundingClientRect().left > innerWidth * .5);
   const pr = panel ? panel.getBoundingClientRect() : { left: innerWidth, right: innerWidth, top: 0, bottom: 0 };

@@ -2,18 +2,9 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const SRC = '<源工作区>';
 const DST = process.argv[2] || '.';
-const SUBJECTS = [
-  ['chemistry', '高中化学', '合成氨的生产流程'],
-  ['chinese', '高中语文', '赤壁赋 · 江上清风'],
-  ['math', '高中数学', '一刀，切出圆锥曲线'],
-  ['english', '高中英文', '定语从句 · 句子如何连接'],
-  ['physics', '高中物理', '电磁感应 · 发电机如何工作'],
-  ['biology', '高中生物', '光合作用 · 叶绿体里的工厂'],
-  ['history', '高中历史', '工业革命 · 蒸汽改变世界'],
-  ['geography', '高中地理', '水循环 · 一滴水的旅程'],
-  ['technology', '高中通用技术', '闭环控制系统：恒温水箱如何自己稳住温度'],
-  ['politics', '高中政治', '社会再生产 · 经济如何循环'],
-];
+const { LIST: REGISTRY } = require('./subjects.cjs');
+/* 学科清单唯一来源是 subjects.cjs；这里保持原来的三元组形状给下游用 */
+const SUBJECTS = REGISTRY.map(s => [s.id, s.full, s.topic]);
 const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const size = f => fs.statSync(f).size;
 const dir = p => fs.mkdirSync(p, { recursive: true });

@@ -133,10 +133,12 @@ template — check them before trusting a skeleton:
    `manifest.cjs` that derives everything (sha/bytes from the artifact, tests by actually
    running `node --test`, evidence by listing the dir) and refuses to generate when a test
    fails; `technology-rebuild/manifest.cjs` is the reference copy.
-6. **The subject list is duplicated in six tools** (pack-project, bench, layout-audit,
-   acceptance-shots, visual-audit, record-verdict). Adding a subject means editing all six —
-   a single registry is the open debt, and forgetting one silently drops the subject from that
-   gate instead of failing it.
+6. **One registry, and it self-audits.** `output/subjects.cjs` is now the only subject list;
+   pack-project, bench, layout-audit, acceptance-shots, visual-audit and record-verdict all
+   derive from it. Run `node output/subjects.cjs` to reconcile four sides at once
+   (registry = repo ledger = artifact dirs = production dirs). Proved by negative control:
+   inserting a fake subject fails three independent checks and exits 1. Adding a subject is
+   now one line here plus `scaffold-subject.cjs`.
 
 ## Framing (the hours-saver)
 

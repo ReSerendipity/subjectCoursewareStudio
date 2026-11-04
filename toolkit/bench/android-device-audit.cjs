@@ -7,7 +7,9 @@
    页面 JS 报错走 logcat 的 chromium INFO:CONSOLE（本会话实测该通道存在）。 */
 const cp = require('node:child_process'), fs = require('node:fs'), path = require('node:path');
 const { readPng } = require('../png-luma.cjs');
-const ADB = process.env.ADB_BIN || '<本机路径已省略>';
+const os = require('node:os');
+/* adb 位置从家目录派生，不写死用户名：写死的副本入仓后会被 scrub 改成跑不通的占位符 */
+const ADB = process.env.ADB_BIN || path.join(os.homedir(), 'AppData', 'Local', 'Android', 'Sdk', 'platform-tools', 'adb.exe');
 const SERIAL = process.env.ANDROID_SERIAL || 'dc57ebe3';
 const OUT = __dirname;
 const SUBS = [['化学', 'chemistry'], ['语文', 'chinese'], ['数学', 'math'], ['英文', 'english'], ['物理', 'physics'], ['生物', 'biology'], ['历史', 'history'], ['地理', 'geography'], ['政治', 'politics']];

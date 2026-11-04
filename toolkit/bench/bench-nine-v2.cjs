@@ -6,7 +6,7 @@
 const { chromium } = require('./build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), crypto = require('node:crypto'), { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '..');
-const SUBS = [['chemistry', '化学'], ['chinese', '语文'], ['math', '数学'], ['english', '英文'], ['physics', '物理'], ['biology', '生物'], ['history', '历史'], ['geography', '地理'], ['politics', '政治'], ['technology', '通用技术']];
+const SUBS = require('./subjects.cjs').LIST.map(s => [s.id, s.cn]);
 const REPS = +(process.argv[2] || 3);
 const FRAMES = +(process.argv[3] || 40);
 const ONLY = (process.argv[4] || '').split(',').filter(Boolean);
