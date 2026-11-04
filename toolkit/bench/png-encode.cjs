@@ -13,24 +13,36 @@ function crc32(buf) {
 function writePng(file, w, h, rgb, opts = {}) {
   const quant = opts.quant || 0, stride = w * 3;
   const raw = Buffer.alloc((stride + 1) * h);
-  const q = v => quant ? ((v >> quant) << (8 - quant)) + (1 << (7 - quant)) : v;
+  /* 量化：丢掉低位再补半个台阶（居中），不是把高位往左挪。
+     原先写成 (v>>q)<<(8-q)，值直接溢出字节域，渐变全花。 */
+  const q = v => quant ? ((v >> quant) << quant) + (1 << (quant - 1)) : v;
   const at = (y, x) => q(rgb[y * stride + x]);
+  /* 预测只用「重建后的样本值」，且评分与发射共用这一个函数。
+     原先发射那半段把邻域当成了已写入的差值字节，除 None 外的过滤器全部错位，
+     Chrome 独立解码实测平均差 98/255——图是全花的，不是有点偏。 */
+  const predOf = (f, a, b, c) => {
+    if (f === 0) return 0;
+    if (f === 1) return a;
+    if (f === 2) return b;
+    if (f === 3) return (a + b) >> 1;
+    const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+    return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+  };
+  const nb = (y, x) => [x >= 3 ? at(y, x - 3) : 0, y > 0 ? at(y - 1, x) : 0, x >= 3 && y > 0 ? at(y - 1, x - 3) : 0];
   for (let y = 0; y < h; y++) {
     let best = 0, bestSum = Infinity;
     for (let f = 0; f < 5; f++) {
       let sum = 0;
       for (let x = 0; x < stride; x++) {
-        const v = at(y, x), a = x >= 3 ? at(y, x - 3) : 0, b = y > 0 ? at(y - 1, x) : 0, c = x >= 3 && y > 0 ? at(y - 1, x - 3) : 0;
-        const pred = f === 0 ? 0 : f === 1 ? a : f === 2 ? b : f === 3 ? (a + b) >> 1 : (() => { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); return pa <= pb && pa <= pc ? a : pb <= pc ? b : c; })();
-        let d = (v - pred) & 255; if (d > 127) d -= 256; sum += Math.abs(d);
+        const [a, b, c] = nb(y, x);
+        let d = (at(y, x) - predOf(f, a, b, c)) & 255; if (d > 127) d -= 256; sum += Math.abs(d);
       }
       if (sum < bestSum) { bestSum = sum; best = f; }
     }
     raw[y * (stride + 1)] = best;
     for (let x = 0; x < stride; x++) {
-      const a = x >= 3 ? raw[y * (stride + 1) + 1 + x - 3] : 0, b = y > 0 ? raw[(y - 1) * (stride + 1) + 1 + x] : 0, c = x >= 3 && y > 0 ? raw[(y - 1) * (stride + 1) + 1 + x - 3] : 0;
-      const pred = best === 0 ? 0 : best === 1 ? a : best === 2 ? b : best === 3 ? (a + b) >> 1 : (() => { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); return pa <= pb && pa <= pc ? a : pb <= pc ? b : c; })();
-      raw[y * (stride + 1) + 1 + x] = (at(y, x) + 256 - pred) & 255;
+      const [a, b, c] = nb(y, x);
+      raw[y * (stride + 1) + 1 + x] = (at(y, x) + 256 - predOf(best, a, b, c)) & 255;
     }
   }
   const idat = zlib.deflateSync(raw, { level: 9 });
