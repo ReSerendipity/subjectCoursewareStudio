@@ -6,7 +6,7 @@ const { chromium } = require('./build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(__dirname, 'acceptance');
-const SUBS = [['化学', 10], ['语文', 8], ['数学', 7], ['英文', 7], ['物理', 7], ['生物', 8], ['历史', 8], ['地理', 8], ['政治', 7]];
+const SUBS = [['化学', 10], ['语文', 8], ['数学', 7], ['英文', 7], ['物理', 7], ['生物', 8], ['历史', 8], ['地理', 8], ['政治', 7], ['通用技术', 7]];
 const only = process.argv[2];
 const { stats } = require('./png-luma.cjs');
 /* 亮度从截图文件本身算（见 png-luma.cjs 的说明）；在页面里 readPixels 会读到空缓冲。 */

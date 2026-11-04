@@ -4,8 +4,8 @@
   "errors": [],
   "title": "高中数学 · 一刀，切出圆锥曲线",
   "file": "数学样板/高中数学.html",
-  "bytes": 820981,
-  "sha256": "48c0737b31faa7ab6901a13021f1f4628a014b14823b1047aff65dc981ac62a3",
+  "bytes": 820979,
+  "sha256": "9d1e12b553f7fa2296164582e4260ea16262eb21949d42d8682d199cf0aaeade",
   "stages": 7,
   "stageFacts": [
     {
@@ -152,6 +152,6 @@
     "backdoors": []
   },
   "oldFilesUnchanged": 41,
-  "protectedUnchanged": 2,
+  "protectedUnchanged": 10,
   "visualAcceptance": "pending-user-review"
 }

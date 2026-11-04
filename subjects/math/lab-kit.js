@@ -84,7 +84,7 @@ function create(T,root,scene){
   copper:mat('copper',()=>new T.MeshStandardMaterial({map:TEX.copper,color:0xb46a46,metalness:.9,roughness:.3,envMapIntensity:1.2})),
   floor:mat('floor',()=>new T.MeshStandardMaterial({map:TEX.epoxy,color:0x5b6a74,metalness:.35,roughness:.48,envMapIntensity:.7})),
   concrete:mat('concrete',()=>new T.MeshStandardMaterial({map:TEX.concrete,color:0x59646d,roughness:.9,metalness:.02})),
-  wall:mat('wall',()=>new T.MeshStandardMaterial({map:TEX.darkMetal,color:0x2b343c,metalness:.55,roughness:.55,envMapIntensity:.55})),
+  wall:mat('wall',()=>new T.MeshStandardMaterial({map:TEX.steel,color:0xa8b8c4,metalness:.15,roughness:.78,envMapIntensity:.6})),
   wood:mat('wood',()=>new T.MeshStandardMaterial({map:TEX.wood,color:0xa57a52,roughness:.72,metalness:.03})),
   woodDark:mat('woodDark',()=>new T.MeshStandardMaterial({map:TEX.wood,color:0x6b4a32,roughness:.7,metalness:.04})),
   ply:mat('ply',()=>new T.MeshStandardMaterial({map:TEX.ply,color:0xb58e63,roughness:.78,metalness:.02})),
@@ -244,9 +244,9 @@ function create(T,root,scene){
  function room(parent){
   const g=group(parent,0,0,0);g.name='room';
   const floor=planeMesh(g,44,44,M.floor,[0,-8.56,0],[-Math.PI/2,0,0]);floor.receiveShadow=true;
-  const back=planeMesh(g,44,25,M.wall,[0,3.0,-15.2],[0,0,0]);back.receiveShadow=true;
-  const left=planeMesh(g,34,25,M.wall,[-15.5,3.0,-2.0],[0,Math.PI/2,0]);left.receiveShadow=true;
-  const right=planeMesh(g,34,25,M.wall,[15.5,3.0,-2.0],[0,-Math.PI/2,0]);right.receiveShadow=true;
+  const back=planeMesh(g,44,46,M.wall,[0,12.5,-15.2],[0,0,0]);back.receiveShadow=true;
+  const left=planeMesh(g,34,46,M.wall,[-15.5,12.5,-2.0],[0,Math.PI/2,0]);left.receiveShadow=true;
+  const right=planeMesh(g,34,46,M.wall,[15.5,12.5,-2.0],[0,-Math.PI/2,0]);right.receiveShadow=true;
   for(let i=-6;i<=6;i++){box(g,i*3.4,3.0,-14.96,.12,24,.14,M.darkSteel);box(g,-15.26,3.0,i*2.6,.14,24,.1,M.darkSteel);}
   box(g,0,-8.38,-14.7,44,.3,.25,M.darkSteel);
   box(g,0,10.9,-15.0,44,.25,.35,M.darkSteel);

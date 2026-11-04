@@ -1,0 +1,25 @@
+/* 用共享补丁层装配单文件产物；科目私有补丁写在 EXTRA 里。 */
+const fs = require('node:fs'), path = require('node:path');
+const { patchApp, assemble } = require('../build/subject-build.cjs');
+let esbuild; for (const p of ['esbuild', '../build/node_modules/esbuild', '../chemistry-rebuild/node_modules/esbuild']) { try { esbuild = require(p); break; } catch { } }
+if (!esbuild) throw new Error('找不到 esbuild：先在 output/build 里 npm install，或参照 output/chemistry-rebuild 的安装位置');
+const base = path.resolve(__dirname, '../build'), dir = __dirname;
+const SPEC = JSON.parse(fs.readFileSync(path.join(dir, 'subject-spec.json'), 'utf8'));
+const read = (f, d = dir) => fs.readFileSync(path.join(d, f), 'utf8');
+const literal = v => (typeof v === 'function' ? '(' + (/^function/.test(v.toString()) ? v.toString() : 'function ' + v.toString()) + ')'
+  : Array.isArray(v) ? '[' + v.map(literal).join(',') + ']'
+    : v && typeof v === 'object' ? '{' + Object.entries(v).map(([k, x]) => JSON.stringify(k) + ':' + literal(x)).join(',') + '}'
+      : JSON.stringify(v));
+const EXTRA = [
+  // ['共享 app 里的原文', '替换后的原文'],  ← 科目专属补丁写在这里，缺失一样会抛错
+  ['l.stage<0||state.stage===0||l.stage===state.stage', "l.stage<0||(state.stage===0?l.variant!=='detail':l.stage===state.stage)"], // 全景段只显示非 detail 标签：共享 app 原本在全景放出所有标签，段一多必然超 10 个上限
+];
+(async () => {
+  const bundle = await esbuild.build({ entryPoints: [path.join(dir, 'render-entry.js')], bundle: true, minify: true, format: 'iife', write: false, target: ['es2020'], legalComments: 'inline' });
+  const lesson = require(path.join(dir, 'lesson-data.cjs'));
+  const app = patchApp(read('app.js', base), SPEC.app, EXTRA);
+  const template = read('template.html', base);
+  const parts = { TITLE: '高中' + SPEC.cn + ' · ' + SPEC.title, CSS: read('app.css', base) + '\n' + read(SPEC.id + '.css'), THREE: 'window.__POST=' + JSON.stringify(SPEC.post) + ';' + bundle.outputFiles[0].text, DATA: literal(lesson), KIT: fs.existsSync(path.join(dir, SPEC.id + '-kit.js')) ? read(SPEC.id + '-kit.js') : '', SCENE: read('scene.js'), APP: app };
+  const r = assemble({ template, parts, out: path.resolve(__dirname, '..', '..', SPEC.cn + '样板', '高中' + SPEC.cn + '.html'), dir, lesson });
+  console.log(r.sha256.slice(0, 16) + ' ' + (r.bytes / 1048576).toFixed(2) + ' MiB');
+})().catch(e => { console.error(e.message || e); process.exitCode = 1; });

@@ -64,6 +64,28 @@ ${layoutLines}
 - 夜景学科的密度不可比：边缘密度按构造只数「相邻灰阶差>18」，暗面上的起伏根本进不了统计。实测语文主光 ×3 让上部近黑 18.6%→3.8%，密度却只 9.5%→10.3%；加 4 艘点灯渔舟加第三道山脊，密度 8.6%→8.8%。所以夜景看近黑占比与目视，不看「占化学百分之几」。
 `;
 }
+/* 真机移动端核验：数字来自 output/android/device-audit.json（adb 实测），
+   没有这台设备时这段整体省略，不留占位符。 */
+let deviceDoc = '';
+const devPath = path.join(SRC_REL, 'output', 'android', 'device-audit.json');
+if (fs.existsSync(devPath)) {
+  const dv = JSON.parse(fs.readFileSync(devPath, 'utf8'));
+  const devRows = dv.rows.map(r => `| ${r.学科} | ${r.归属 === 'ok' ? 'ok' : '**' + r.归属 + '**'} | ${r.页面标题 || '—'} | ${r.帧统计.总帧 ?? '—'} | ${r.帧统计.卡顿帧pct ?? '—'}% | ${r.帧统计.p50ms ?? '—'} / ${r.帧统计.p95ms ?? '—'} ms | ${(r.控制台错误 || []).length} |`).join('\n');
+  deviceDoc = `## 真机移动端核验（adb 实测，非视口模拟）
+
+设备 ${dv.设备}｜${dv.系统}｜${dv.屏幕}。页面由本机 HTTP 经 \`adb reverse\` 提供，服务端强制 \`no-store\`（本地静态服务不发 no-cache 时，改过的课件会显示旧版）。
+
+| 学科 | 前台归属 | 页面身份（标题栏实测） | 合成帧数 | 卡顿帧 | p50/p95 | 控制台报错 |
+|---|---|---|---|---|---|---|
+${devRows}
+
+- 通道口径：这台机器的浏览器**没有 DevTools socket**（\`/proc/net/unix\` 实测无 devtools 条目），所以拿不到 DOM。证据退化为三条：前台归属 + 标题栏文本（两个独立信号）、截图像素、\`dumpsys gfxinfo\` 帧统计；每条结论标记 \`${dv.契约}\`。
+- 指纹闸双向证明：同页连拍差 ${dv.指纹闸.同页连拍}（要小）、异页差 ${dv.指纹闸.异页}（要大），两个方向都跑过。
+- \`gfxinfo\` 是浏览器进程的合成管线耗时，含它自己的 UI，**不是页面 JS 帧时间**；页面帧时间仍以桌面同会话配对实测为准，这里只回答"真机上会不会卡"。
+- 未能在真机覆盖的项（点名，不含糊）：DOM 级横向溢出与有效字号（无 CDP 通道）——这两项只有 390×844 视口模拟证据；触控 orbit/双指缩放未做像素级回归。
+- 环境事实：该浏览器会在页面下方注入"相关搜索"条与右侧活动图标，与课件页脚按钮共存，属宿主 UI，不是课件缺陷。
+`;
+}
 const visualDoc = `## 视觉验收结论（逐科）
 
 判定人分两种：**用户**=你亲眼看后给的结论；**制作方自查**=我按化学参照逐帧看过并量化打分，
@@ -73,21 +95,21 @@ const visualDoc = `## 视觉验收结论（逐科）
 |---|---|---|---|---|---|---|
 ${visualRows}
 
-已判 ${accepted.length + rejected.length}/9：通过 ${accepted.length}、打回 ${rejected.length}；待判 ${pending.length}（${pending.map(p => p.cn).join('、') || '无'}）。
+已判 ${accepted.length + rejected.length}/${ledger.length}：通过 ${accepted.length}、打回 ${rejected.length}；待判 ${pending.length}（${pending.map(p => p.cn).join('、') || '无'}）。
 判据是 \`output/acceptance/<科>/\` 的逐段取景（全景 + 每段 + 移动端），每张都做过 PNG 亮度黑帧校验；
 自查时先看 \`output/acceptance/sheets/<科>.png\`（一科一张拼图，格子里印段号），可疑帧再回到单帧全分辨率复核。
 `;
 
-const readme = `# Subject-Courseware-Studio — 高中九科离线三维课件
+const readme = `# Subject-Courseware-Studio — 高中${ledger.length}科离线三维课件
 
-九科课件按「化学样板」的画质门槛与验证闸门重建后的**完整交付物 + 生产线 + 证据 + 流程技能**。
+${ledger.length}科课件按「化学样板」的画质门槛与验证闸门重建/新建后的**完整交付物 + 生产线 + 证据 + 流程技能**。
 每个课件是一个自包含 HTML：双击即开，无网络、无外部请求、无构建产物依赖。
 
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
-| \`courseware/\` | 九个最终产物（高中化学/语文/数学/英文/物理/生物/历史/地理/政治.html） |
+| \`courseware/\` | ${ledger.length}个最终产物（${ledger.map(x => x.cn.replace('高中', '')).join('/')}.html） |
 | \`archive/first-batch-rejected/\` | 初版九件（已被打回的原版），性能 A/B 与前后对照的基线 |
 | \`toolkit/base/\` | 共享底座：\`app.js\`、\`template.html\`、\`app.css\`、\`lesson-data.cjs\`、\`build.cjs\`、\`scene-*.js\` 与共享测试 |
 | \`subjects/<id>/\` | 每科生产线：\`scene.js\`（化学为 \`plant.js\`/\`industrial.js\`/\`environment.js\`）+ 材质 kit + \`<id>.css\` + \`build.cjs\` + 结构测试 + \`verify.cjs\` + \`perf.cjs\` + 抓取脚本 + 精选证据 |
@@ -106,7 +128,7 @@ ${rows}
 
 ## 视觉验收进度（数据取自各科清单结论，非手填）
 
-已判 ${accepted.length + rejected.length}/9：通过 ${accepted.length}（${accepted.map(a => a.cn).join('、') || '无'}）、打回 ${rejected.length}（${rejected.map(r => r.cn).join('、') || '无'}）；待判 ${pending.length}：${pending.map(p => p.cn).join('、') || '无'}。
+已判 ${accepted.length + rejected.length}/${ledger.length}：通过 ${accepted.length}（${accepted.map(a => a.cn).join('、') || '无'}）、打回 ${rejected.length}（${rejected.map(r => r.cn).join('、') || '无'}）；待判 ${pending.length}：${pending.map(p => p.cn).join('、') || '无'}。
 功能全绿不等于画面达标——初版九件正是因为
 「只看断言与截图数量、画质不达标」被打回（\`docs/教学取舍与已知问题.md\` 记了原因）。
 逐科弱点与逐科结论见 \`docs/验收台账.md\`。
@@ -203,15 +225,16 @@ ${slowList || '无'}
 ${postAuditDoc}
 
 ${densityDoc}
-${visualDoc}
+${deviceDoc}${visualDoc}
 ## 每科自报弱点（原文摘自 knownLimits）
 
 ${limitList}
 
 ## 视觉验收口径
 
-九科均为 \`pending-user-review\`。判定权在用户：需要逐科打开 \`courseware/\` 看画面，
-不接受以「测试通过 / 截图数量」替代观感判定。
+已判 ${accepted.length + rejected.length}/${ledger.length}：通过 ${accepted.length}、打回 ${rejected.length}、待判 ${pending.length}${pending.length ? '（' + pending.map(p => p.cn).join('、') + '）' : ''}。
+判定权在用户：需要逐科打开 \`courseware/\` 看画面，不接受以「测试通过 / 截图数量」替代观感判定；
+制作方自查的「通过」在台账里单独标注判定人，不冒充用户认可。
 `;
 
 const sop = `# 生产流程（一科一遍）
@@ -224,21 +247,23 @@ const sop = `# 生产流程（一科一遍）
 - 只读红线：\`archive/first-batch-rejected/\`（对应源工作区 \`交付/\`）与已验收样板不得改动；
   开工前校验 \`subjects/<id>/baseline.json\` 的 41 个原件哈希，收口时再校验一次。
 
-## 12 道闸门
+## 闸门清单（14 道）
 
 0. 冻结基线（哈希校验在第一次写入之前）
 1. 课题 / 段落 / 控件 / 签名元素先出 2-3 个方案给人选
 2. 内容先行：\`lesson-data.cjs\` 每段标题·正文·公式或原文·点评·教学说明·evaluate 指标
 3. 三维场景重写：\`scene.js\` + 材质 kit，密度对标化学样板
 4. 先定全部机位构图，再打磨局部（面板遮右约 490px、点段后等 ≥1.5s 再判图、移动端单独重排）
-5. 画面异象用射线拾取 + 无光照材质二分，禁止猜参数
+5. 画面异象禁止猜参数，按四件归因：\`acceptance-probe-band\`（包围盒投影，谁占这块屏）→ \`acceptance-probe-lights\`（实时灯值，构造参数常被每帧覆写）→ \`acceptance-probe-bisect\`（分色 / 换无光照 / 换纯白材质二分）→ \`acceptance-probe-blackmap\`（黑像素打射线）
 6. 每次 build 后 grep 产物确认改动真进了文件
 7. 结构测试 \`node --test <id>.test.cjs\`
 8. 离线功能验证 \`node verify.cjs\`（file:// + offline，0 外部请求 0 报错）
 9. 性能 A/B \`node perf.cjs\`（新 vs 初版，同机）
 10. 删除调试后门后重跑 7-9
-11. 证据 + \`review-manifest.json\`
+11. 证据 + \`review-manifest.json\`（由 \`manifest.cjs\` 派生，不手填；测试没绿就不生成）
 12. 停下等视觉验收，不自动开下一科
+13. 实测开工前检查：检测到外来 headless Chrome 就拒绝起跑，失败路径必须关浏览器（否则下一轮绝对值被污染近一倍）
+14. 有真机时跑 \`android-device-audit.cjs\`：归属双信号 + 截图指纹双向闸 + gfxinfo；无 CDP 通道就按退路契约取证，并点名真机未覆盖项
 
 ## 每科入口文件
 
@@ -320,10 +345,12 @@ dir(path.join(DST, 'toolkit', 'pack'));
 dir(path.join(DST, 'toolkit', 'bench'));
 for (const f of ['pack-project.cjs', 'pack-docs.cjs', 'scrub-local-paths.cjs']) fs.copyFileSync(path.join(__dirname, f), path.join(DST, 'toolkit', 'pack', f));
 /* 跨科测量工装与原始实测数据：台账里的帧时间必须能追溯到同一份 JSON，否则数字不可复核。 */
-for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'record-verdict.cjs', 'acceptance-shots.cjs', 'acceptance-sheet.cjs', 'visual-audit.cjs', 'layout-audit.cjs', 'probe-pixel.cjs', 'png-luma.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json', 'acceptance-shot-report.json', 'acceptance-visual-audit.json', 'acceptance-layout-audit.json', 'acceptance-contact-sheet.cjs', 'acceptance-probe-void.cjs', 'acceptance-probe-tex.cjs', 'acceptance-probe-blackmap.cjs', 'acceptance-probe-band.cjs', 'acceptance-probe-lights.cjs', 'acceptance-probe-bisect.cjs', 'refresh-protected.cjs', 'gallery-inline.cjs', 'png-encode.cjs', 'acceptance-blackmap-english.json', 'acceptance-blackmap-chinese.json', 'acceptance-blackmap-math.json', 'acceptance-blackmap-biology.json', 'acceptance-blackmap-physics.json', 'acceptance-blackmap-chemistry.json']) {
+for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'record-verdict.cjs', 'acceptance-shots.cjs', 'acceptance-sheet.cjs', 'visual-audit.cjs', 'layout-audit.cjs', 'probe-pixel.cjs', 'png-luma.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json', 'acceptance-shot-report.json', 'acceptance-visual-audit.json', 'acceptance-layout-audit.json', 'acceptance-contact-sheet.cjs', 'acceptance-probe-void.cjs', 'acceptance-probe-tex.cjs', 'acceptance-probe-blackmap.cjs', 'acceptance-probe-band.cjs', 'acceptance-probe-lights.cjs', 'acceptance-probe-bisect.cjs', 'refresh-protected.cjs', 'gallery-inline.cjs', 'png-encode.cjs', 'android-device-audit.cjs', 'android-serve-device.cjs', 'android-device-audit.json', 'acceptance-blackmap-english.json', 'acceptance-blackmap-chinese.json', 'acceptance-blackmap-math.json', 'acceptance-blackmap-biology.json', 'acceptance-blackmap-physics.json', 'acceptance-blackmap-chemistry.json']) {
   /* 工装脚本在 output/；实测 JSON 有的在会话根目录，取景与画面审计在 output/acceptance/ */
   const ACCEPT = { 'acceptance-shot-report.json': 'shot-report.json', 'acceptance-visual-audit.json': 'visual-audit.json', 'acceptance-layout-audit.json': 'layout-audit.json', 'acceptance-contact-sheet.cjs': 'contact-sheet.cjs', 'acceptance-probe-void.cjs': 'probe-void.cjs', 'acceptance-probe-tex.cjs': 'probe-tex.cjs', 'acceptance-probe-blackmap.cjs': 'probe-blackmap.cjs', 'acceptance-probe-band.cjs': 'probe-band.cjs', 'acceptance-probe-lights.cjs': 'probe-lights.cjs', 'acceptance-probe-bisect.cjs': 'probe-bisect.cjs', 'acceptance-blackmap-english.json': 'blackmap-english.json', 'acceptance-blackmap-chinese.json': 'blackmap-chinese.json', 'acceptance-blackmap-math.json': 'blackmap-math.json', 'acceptance-blackmap-biology.json': 'blackmap-biology.json', 'acceptance-blackmap-physics.json': 'blackmap-physics.json', 'acceptance-blackmap-chemistry.json': 'blackmap-chemistry.json' };
-  const from = ACCEPT[f] ? path.join(__dirname, 'acceptance', ACCEPT[f])
+  const ANDROID = { 'android-device-audit.cjs': 'device-audit.cjs', 'android-serve-device.cjs': 'serve-device.cjs', 'android-device-audit.json': 'device-audit.json' };
+  const from = ANDROID[f] ? path.join(__dirname, 'android', ANDROID[f])
+    : ACCEPT[f] ? path.join(__dirname, 'acceptance', ACCEPT[f])
     : f === 'performance-all-nine-fair.json' ? path.join(__dirname, '..', f)
       : path.join(__dirname, f);
   if (fs.existsSync(from)) fs.copyFileSync(from, path.join(DST, 'toolkit', 'bench', f));

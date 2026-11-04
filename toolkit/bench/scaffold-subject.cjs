@@ -73,6 +73,7 @@ const literal = v => (typeof v === 'function' ? '(' + (/^function/.test(v.toStri
       : JSON.stringify(v));
 const EXTRA = [
   // ['共享 app 里的原文', '替换后的原文'],  ← 科目专属补丁写在这里，缺失一样会抛错
+  ['l.stage<0||state.stage===0||l.stage===state.stage', "l.stage<0||(state.stage===0?l.variant!=='detail':l.stage===state.stage)"], // 默认带上：共享 app 在全景段放出所有标签，段一多就撞破「每段 1–10 个」上限
 ];
 (async () => {
   const bundle = await esbuild.build({ entryPoints: [path.join(dir, 'render-entry.js')], bundle: true, minify: true, format: 'iife', write: false, target: ['es2020'], legalComments: 'inline' });

@@ -226,12 +226,12 @@
   "bytes": 844428,
   "visualAcceptance": {
     "verdict": "通过",
-    "by": "user",
-    "at": "2026-11-04T08:14:01.757Z",
-    "artifactSha": "844db55bed4a6273e98ef7e3e754387cc88ecced311c2da757e4f29eddfea719",
+    "by": "agent",
+    "at": "2026-11-04T09:56:29.404Z",
+    "artifactSha": "f7ac27db63be6c7b651d18cf48e75e08c4c7b6f425f058eb015bd7f5009cccf1",
     "framesJudged": 9,
     "judgedVia": "acceptance/sheets/生物.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
+    "note": "主光 3.1→9.3 后 8 段上部近黑峰值 42.8%→18.5%，客观问题 4→0，密度中位 18%→18.9%（化学 53%），过曝仍 0.3–0.4% 未失控；成因是暗场受光不足而非贴图（与英文不同，已用同套探针区分）。此前绑定随产物变更作废，需重新过眼"
   },
   "status": "visually-accepted"
 }

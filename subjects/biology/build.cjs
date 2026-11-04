@@ -11,7 +11,7 @@ function replace(source,old,next){if(!source.includes(old))throw new Error('Miss
  app=replace(app,'renderer.toneMappingExposure=1.18','renderer.toneMappingExposure=.94');
  app=replace(app,'new T.PerspectiveCamera(43,innerWidth/innerHeight,0.1,350)','new T.PerspectiveCamera(43,innerWidth/innerHeight,0.12,700)');
  app=replace(app,'new T.HemisphereLight(0xeaf6ff,0x5c6460,2.0)','new T.HemisphereLight(0xb9e7d6,0x04100c,.36)');
- app=replace(app,'new T.DirectionalLight(0xfff0d5,3.2)','new T.DirectionalLight(0xffdca0,3.1)');
+ app=replace(app,'new T.DirectionalLight(0xfff0d5,3.2)','new T.DirectionalLight(0xffdca0,9.3)');
  app=replace(app,'sun.position.set(-20,35,18)','sun.position.set(-18,31,15)');
  app=replace(app,'sun.shadow.mapSize.set(2048,2048)','sun.shadow.mapSize.set(2048,2048);renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true');
  app=replace(app,'left:-35,right:35,top:35,bottom:-35','left:-26,right:26,top:26,bottom:-26');

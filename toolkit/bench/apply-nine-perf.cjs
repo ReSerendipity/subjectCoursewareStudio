@@ -17,4 +17,4 @@ for (const l of ledger) {
 }
 fs.writeFileSync(file, JSON.stringify(ledger, null, 2));
 console.log('已写回 ' + ledger.length + ' 科帧时间（口径：' + perf.method + '）');
-console.log(ledger.map(l => `${l.cn} 实况 ${l.perfNew}←${l.perfOld} 冻结 ${l.perfNewFrozen}←${l.perfOldFrozen}`).join('\n'));
+console.log(ledger.map(l => `${l.cn} 实况 ${l.perfNew}←${l.perfOld ?? '—（新学科无配对基线）'} 冻结 ${l.perfNewFrozen}←${l.perfOldFrozen ?? '—'}`).join('\n'));

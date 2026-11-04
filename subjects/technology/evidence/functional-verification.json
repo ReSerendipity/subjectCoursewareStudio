@@ -1,0 +1,31 @@
+{
+  "offline": true,
+  "file": "通用技术样板\\高中通用技术.html",
+  "bytes": 783875,
+  "sha256": "d9eb7e176e689afdf17e93ac0e3d52e3e4a3cba4282618ad7079b238cbd3cf99",
+  "externalRequests": 0,
+  "errors": [],
+  "stages": 7,
+  "labelCountsPerStage": [
+    5,
+    2,
+    2,
+    3,
+    1,
+    3,
+    4
+  ],
+  "controlsChecked": 6,
+  "mobile": {
+    "noSideScroll": true,
+    "metricsInsideViewport": true
+  },
+  "playback": {
+    "toggles": true,
+    "advancedWhilePlaying": true,
+    "frozenWhilePaused": null
+  },
+  "resetRestoresControls": true,
+  "functionalContract": "7/7",
+  "visualAcceptance": "pending-user-review"
+}

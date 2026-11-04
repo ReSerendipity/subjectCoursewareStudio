@@ -1,4 +1,4 @@
-/* 把九科课件产物、工具代码、证据与技能打包成一个独立项目文件夹。可重复执行，只写入目标目录。 */
+/* 把各科课件产物、工具代码、证据与技能打包成一个独立项目文件夹。可重复执行，只写入目标目录。学科清单就是下面的 SUBJECTS——它目前是唯一一份，其它工具各自复制了一份（已记为待办）。 */
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const SRC = '<源工作区>';
 const DST = process.argv[2] || '.';
@@ -11,6 +11,7 @@ const SUBJECTS = [
   ['biology', '高中生物', '光合作用 · 叶绿体里的工厂'],
   ['history', '高中历史', '工业革命 · 蒸汽改变世界'],
   ['geography', '高中地理', '水循环 · 一滴水的旅程'],
+  ['technology', '高中通用技术', '闭环控制系统：恒温水箱如何自己稳住温度'],
   ['politics', '高中政治', '社会再生产 · 经济如何循环'],
 ];
 const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');

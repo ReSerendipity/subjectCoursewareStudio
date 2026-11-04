@@ -1,0 +1,73 @@
+{
+  "deliverable": "通用技术样板/高中通用技术.html",
+  "bytes": 784694,
+  "sha256": "5994ae9b4e76fcefaf6a6bf23fbd18e49643650bf00618b2d5abea7fc3bf7108",
+  "built": "2026-11-04T09:32:13.652Z",
+  "topic": "闭环控制系统：恒温水箱如何自己稳住温度",
+  "stages": 7,
+  "functional": {
+    "offline": true,
+    "file": "通用技术样板\\高中通用技术.html",
+    "bytes": 783875,
+    "sha256": "d9eb7e176e689afdf17e93ac0e3d52e3e4a3cba4282618ad7079b238cbd3cf99",
+    "externalRequests": 0,
+    "errors": [],
+    "stages": 7,
+    "labelCountsPerStage": [
+      5,
+      2,
+      2,
+      3,
+      1,
+      3,
+      4
+    ],
+    "controlsChecked": 6,
+    "mobile": {
+      "noSideScroll": true,
+      "metricsInsideViewport": true
+    },
+    "playback": {
+      "toggles": true,
+      "advancedWhilePlaying": true,
+      "frozenWhilePaused": null
+    },
+    "resetRestoresControls": true,
+    "functionalContract": "7/7",
+    "visualAcceptance": "pending-user-review"
+  },
+  "performance": {
+    "method": "十科同会话配对实测（bench-nine-v2）：实况=rAF 120 帧中位，冻结=动画停止后每帧 gl.finish() 中位；绝对值不可跨会话比较",
+    "old": {},
+    "fresh": {},
+    "buildSha": null
+  },
+  "evidence": [
+    {
+      "file": "functional-verification.json"
+    },
+    {
+      "file": "manifest.json"
+    },
+    {
+      "file": "verified-mobile.png"
+    }
+  ],
+  "tests": "node --test technology.test.cjs (6 passed, 0 failed)",
+  "knownLimits": [
+    "教具是理想化实验台：加热棒螺旋段、固态继电器与散热片按教学可辨识度建模，不对应某型号产品；水温动画取面板同一次仿真的稳态值，不呈现阶跃响应的完整曲线族。",
+    "仿真为一阶集总模型（忽略搅拌流场、加热棒表面沸腾、探头自热与热水分层），因此\"检测滞后\"只做成 12 s 纯滞后，没有分布参数效应。",
+    "控制律只实现位式与纯比例；没有积分与微分作用，所以比例段必然留下稳态误差——这是教学点，不是缺陷，但不能拿来解释 PID 整定。",
+    "画面丰富度以化学样板为参照仍有差距：金属/塑料件靠程序化贴图区分，没有真实器材的照片级材质；场景内器件数量约 150，化学参照约 700+。"
+  ],
+  "visualAcceptance": {
+    "verdict": "打回",
+    "by": "agent",
+    "at": "2026-11-04T09:56:29.484Z",
+    "artifactSha": "5994ae9b4e76fcefaf6a6bf23fbd18e49643650bf00618b2d5abea7fc3bf7108",
+    "framesJudged": 8,
+    "judgedVia": "acceptance/sheets/通用技术.png 逐格看过，可疑帧回到全分辨率复核",
+    "note": "第一版自查结论：无黑场问题（上部近黑峰值 0.1%），但可见区边缘密度中位 11.1%，仅化学的 32%，按语文 25% 被打回的同一口径不能算达标。具体弱点：第 3 段与第 6 段近景大面积落在平整灰墙与灰盒上，器件细节层级不足；执行器/仪表有形态但缺管路、铭牌、线缆端子的中景密度。功能与性能已达标（结构 6/6、功能 7/7、实况 24.9ms 优于化学 29.2ms）"
+  },
+  "status": "rejected-awaiting-rework"
+}

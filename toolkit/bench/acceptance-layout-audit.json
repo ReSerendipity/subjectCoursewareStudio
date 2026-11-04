@@ -72,6 +72,14 @@
       "minFontPx": 12,
       "flags": [],
       "pageErrors": 0
+    },
+    {
+      "cn": "通用技术",
+      "stages": 7,
+      "maxLabels": 5,
+      "minFontPx": 12,
+      "flags": [],
+      "pageErrors": 0
     }
   ]
 }

@@ -103,6 +103,41 @@ Do them in this order; each has a proof, and you must actually run the proof.
 12. **Stop and ask for visual acceptance.** Say what is proven, what is not, and name
     the known visual weaknesses yourself. Do not claim the look is accepted.
 
+## First run of a brand-new subject
+
+The scaffold (`scaffold-subject.cjs`) was validated by building a subject that had never
+existed (通用技术 · 闭环控制). Five things it got wrong the first time, now fixed in the
+template — check them before trusting a skeleton:
+
+1. **The structural test must assemble like the artifact.** It ran `scene.js` alone in a vm,
+   so a subject whose scene calls `window.createXxxKit(T)` died on the first assertion, and
+   `window.LESSON` was missing too. The test now loads `<id>-kit.js` first, stubs
+   `document.createElement('canvas')` (kits generate textures), and injects `window.LESSON`.
+2. **The shared app shows every label at stage 0.** Its rule is
+   `l.stage<0 || state.stage===0 || l.stage===state.stage` — `variant` is not consulted, so a
+   7-stage subject with 21 labels reports 13 visible in the overview and fails the 1–10 gate.
+   The `detail`-hiding patch that the rebuilt subjects carry privately is now part of the
+   scaffold's EXTRA, with the reason in the comment.
+3. **Assert control sensitivity per declared stage**, not "every control at the default stage":
+   a proportional gain genuinely does nothing in a hysteresis stage, and forcing it to matter
+   would mean faking the model. The contract is now: every control changes readouts in every
+   stage that declares it, and every declared control appears in at least one stage.
+4. **Physics floors are the point.** The budget (≥120 meshes, ≥40k triangles, ≥40 textured)
+   cannot be met with filler; the honest way is real parts (terminal blocks, cable ties, chart
+   recorder, helix coil) and higher tessellation. A model that also has to be *right*
+   (open-loop runs away to 92.6 ℃, hysteresis holds 60.0 ℃ with 68 switchings, P control keeps
+   a 1.5 ℃ offset) is what makes the numbers worth showing.
+5. **The scaffold does not emit `evidence/review-manifest.json`.** Without it
+   `record-verdict.cjs` throws and `pack-project` writes a ledger row full of empty fields —
+   the subject silently enters the table with no tests, no limits, no verdict slot. Write a
+   `manifest.cjs` that derives everything (sha/bytes from the artifact, tests by actually
+   running `node --test`, evidence by listing the dir) and refuses to generate when a test
+   fails; `technology-rebuild/manifest.cjs` is the reference copy.
+6. **The subject list is duplicated in six tools** (pack-project, bench, layout-audit,
+   acceptance-shots, visual-audit, record-verdict). Adding a subject means editing all six —
+   a single registry is the open debt, and forgetting one silently drops the subject from that
+   gate instead of failing it.
+
 ## Framing (the hours-saver)
 
 The renderer is full-window but the knowledge panel covers the right ~490px, and the

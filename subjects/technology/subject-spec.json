@@ -1,0 +1,60 @@
+{
+  "id": "technology",
+  "cn": "通用技术",
+  "title": "闭环控制系统：恒温水箱如何自己稳住温度",
+  "stages": 7,
+  "deliverable": "通用技术样板/高中通用技术.html",
+  "app": {
+    "exposure": 1,
+    "fov": 43,
+    "near": 0.1,
+    "far": 900,
+    "hemi": [
+      13624303,
+      5919560,
+      1.6
+    ],
+    "sun": [
+      16772822,
+      2.8
+    ],
+    "sunPos": [
+      -24,
+      34,
+      20
+    ],
+    "fill": [
+      11127008,
+      0.45
+    ],
+    "shadow": 4096,
+    "shadowStatic": true,
+    "fog": [
+      70,
+      220
+    ],
+    "fogColor": "sky",
+    "envBuilder": null
+  },
+  "post": {
+    "aoScale": 0.6,
+    "aoSamples": 12,
+    "bloomScale": 1,
+    "bloomStrength": 0.16,
+    "bloomRadius": 0.32,
+    "bloomThreshold": 1.05
+  },
+  "budget": {
+    "minMeshes": 120,
+    "minTriangles": 40000,
+    "minTextured": 40
+  },
+  "forbiddenProps": [
+    "reactor",
+    "distillation-tower",
+    "cracking-riser",
+    "regenerator"
+  ],
+  "exclusivePairs": [],
+  "visualAcceptance": "pending-user-review"
+}
