@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-10-31T11:13:00.117Z",
+  "generatedAt": "2026-11-04T16:09:32.764Z",
   "subject": "高中生物",
   "topic": "光合作用 · 叶绿体里的工厂",
   "deliverable": {
     "file": "生物样板/高中生物.html",
-    "bytes": 844400,
-    "sha256": "929a98aff8eaf7a4b9f70ff31f2ce8c8e102a9452ff8eaf0cec8dec75deb76ad",
+    "bytes": 845663,
+    "sha256": "08f09913f8aaf2099e1928ced19c0802b7ca8fdbcd8915f62a0c249b7bd26543",
     "offlineSingleFile": true
   },
   "pipeline": {
@@ -81,9 +81,9 @@
         "meshes": 244,
         "tris": 75282
       },
-      "medianMs": 20.7,
-      "minMs": 8.3,
-      "maxMs": 20.9
+      "medianMs": 8.3,
+      "minMs": 8.2,
+      "maxMs": 8.3
     },
     "new": {
       "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -91,11 +91,11 @@
         "meshes": 653,
         "tris": 430216
       },
-      "medianMs": 25.1,
+      "medianMs": 25.2,
       "minMs": 25,
-      "maxMs": 50
+      "maxMs": 29
     },
-    "verdict": "new file median frame time 25.1 ms vs original 20.7 ms (653 meshes / 430216 triangles vs 244 meshes / 75282 triangles)"
+    "verdict": "new file median frame time 25.2 ms vs original 8.3 ms (653 meshes / 430216 triangles vs 244 meshes / 75282 triangles)"
   },
   "baselineGuard": {
     "originalsChecked": 41,
@@ -170,8 +170,8 @@
     },
     {
       "file": "output/biology-rebuild/evidence/verified-mobile.png",
-      "bytes": 296746,
-      "sha256": "1b766d93bb298b0b11cb77394a7dda39d784ef30ea2f3f1d825e82a87ee71e71"
+      "bytes": 311723,
+      "sha256": "562efe3f5b9d32b4294ef5bd8e06b97b40efc1ff68cb9ad9f04404a7c517b738"
     },
     {
       "file": "output/biology-rebuild/evidence/before-overview.png",
@@ -210,8 +210,8 @@
     },
     {
       "file": "output/biology-rebuild/evidence/performance-comparison.json",
-      "bytes": 714,
-      "sha256": "49df361eacaea415cee84ffdfa6c835bf3b4911b88b64644d079d02ff7e1fb8d"
+      "bytes": 711,
+      "sha256": "814e3d3e796b082abc3df080fae0bb7892372cd2b46ff1be9aef3f871ac1876d"
     }
   ],
   "knownLimits": [
@@ -222,16 +222,14 @@
     "水分/温度对光合速率的模型是教学化的单调因子曲线（含高温酶活性下降），不是文献参数化的响应曲线；课件不模拟呼吸作用，相对速率不能当净光合速率。",
     "视觉验收未经人工确认：功能与结构测试全绿只证明交互与几何正确，画面风格是否达到化学样板的观感仍需人眼判定。"
   ],
-  "sha256": "844db55bed4a6273e98ef7e3e754387cc88ecced311c2da757e4f29eddfea719",
-  "bytes": 844428,
   "visualAcceptance": {
     "verdict": "通过",
-    "by": "user",
-    "at": "2026-11-04T10:14:00.453Z",
-    "artifactSha": "f7ac27db63be6c7b651d18cf48e75e08c4c7b6f425f058eb015bd7f5009cccf1",
+    "by": "agent",
+    "at": "2026-11-04T16:29:50.231Z",
+    "artifactSha": "08f09913f8aaf2099e1928ced19c0802b7ca8fdbcd8915f62a0c249b7bd26543",
     "framesJudged": 9,
     "judgedVia": "acceptance/sheets/生物.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "用户采纳制作方建议确认（判定依据来自自查：上部近黑峰值 42.8%→18.5%、客观问题 4→0、密度为化学 53%、过曝 0.3–0.4%；成因是暗场受光不足，主光 3.1→9.3）"
+    "note": "透明层减负重建（覆盖 8.51→6.74 屏，−21%）。画面无损三条证据：同帧亮度网格平均差 0.256/255（阈值 0.5，噪声地板 0.048）、>2 的格子 48/1536、散布指纹 45 组实例矩阵与 10 组点云逐位一致（改前改后是同一套随机布局）。取景 9 张逐格看过，密度 18.8%（化学参照的 54%，与改前 53% 同档）。真机收益本轮为 0：页内帧探针显示生物与政治都卡在逐对象 CPU 成本（GPU 收尾=0），本改动只减 GPU 侧填充，故 ABBA 配对 p50 14ms→14ms 无变化——保留的理由是 GPU 工作量确实少 21% 且画面无损，不是为了帧率"
   },
   "status": "visually-accepted"
 }

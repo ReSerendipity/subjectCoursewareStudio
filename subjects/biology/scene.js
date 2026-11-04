@@ -54,14 +54,19 @@ window.buildScene=function(ctx){
  const lidInner=new T.Mesh(new T.SphereGeometry(1,80,40,0,Math.PI),M.envelopeInner);
  lidInner.position.set(0,6.4,0);lidInner.scale.set(13.5,6.0,8.65);lidInner.visible=false;shell.add(lidInner);
  function xyEllipse(rx,ry,seg=140){const pts=[];for(let i=0;i<=seg;i++){const a=i/seg*TAU;pts.push([Math.cos(a)*rx,6.4+Math.sin(a)*ry,0]);}return K.curve(pts,true);}
- const rimOuter=K.tube(shell,xyEllipse(14,6.3),.085,M.rim,true,120);
- const rimInner=K.tube(shell,xyEllipse(13.5,6.0),.052,M.rim,true,120);
+ const rimOuter=K.tube(shell,xyEllipse(14,6.3),.085,M.rimSolid,true,120);
+ const rimInner=K.tube(shell,xyEllipse(13.5,6.0),.052,M.rimSolid,true,120);
+ /* 换成不透明材质后 mesh() 的默认「不透明就投影」会生效，这里按原行为显式关掉，别多两圈投影者。 */
+ rimOuter.castShadow=rimInner.castShadow=false;
  for(let i=0;i<90;i++){const a=i/90*TAU+.03;const x=Math.cos(a)*14,y=6.4+Math.sin(a)*6.3;K.sphere(shell,x,y,0,.055+rnd()*.045,M.proteinBase,[1,1,.6],8);}
  const stromaGel=new T.Mesh(new T.SphereGeometry(1,64,32,Math.PI,Math.PI),M.stroma);
  stromaGel.position.set(0,6.4,0);stromaGel.scale.set(13.2,5.8,8.4);stromaGel.renderOrder=-2;shell.add(stromaGel);
+ /* 雾团 9→5 层并按比例补回 α（叠加混合对 α 线性可加，总光量不变，每帧少混合 4 个大面积发光面）。
+    循环仍跑满 9 轮、每轮照旧取 5 次 rnd()：rnd 是全场景共享的定序流，
+    少 4 轮就会把下游基粒/核糖体/蛋白的散布整体挪成另一套随机布局——那是画面改动，不是性能改动。 */
  for(let i=0;i<9;i++){
-  const s=K.glowSprite(shell,-9+rnd()*18,4+rnd()*6,-5+rnd()*6,3+rnd()*3,0x8fe8c0,.035+Math.random()*.02);
-  s.material.depthWrite=false;s.userData.hash=rnd();
+  const px=-9+rnd()*18, py=4+rnd()*6, pz=-5+rnd()*6, ps=3+rnd()*3, pa=(.035+Math.random()*.02)*1.8, ph=rnd();
+  if(i<5){const s=K.glowSprite(shell,px,py,pz,ps,0x8fe8c0,pa);s.material.depthWrite=false;s.userData.hash=ph;}
  }
  const granuleGeo=new T.SphereGeometry(1,8,6),granuleMesh=new T.InstancedMesh(granuleGeo,M.stromaGranule,230);
  const d=new T.Object3D();
@@ -123,7 +128,10 @@ window.buildScene=function(ctx){
     for(let k=0;k<64;k++){const a=rnd()*TAU,rr=Math.sqrt(rnd())*o.r*.9;d.position.set(Math.sin(a)*rr,ys[i]+thI+.01,Math.cos(a)*rr);d.scale.setScalar(.026+rnd()*.026);d.updateMatrix();small.setMatrixAt(k,d.matrix);}small.castShadow=false;g.add(small);
    }
   }
-  if(o.hero){for(let i=0;i<5;i++){K.glowSprite(g,0,ys[1]+i*.5,0,o.r*2.1,0x5fefc4,.05).material.depthWrite=false;}K.glowSprite(g,0,ys[o.count-1]+topTh*.5,0,o.r*1.7,0x59f0c4,.18);}
+  if(o.hero){/* 五层同轴叠加（间距 .5、直径 4.2 → 近乎重合）合并成两层并求和 α：叠加混合线性可加，画面亮度剖面不变，少混合三层。 */
+   K.glowSprite(g,0,ys[1]+1,0,o.r*2.1,0x5fefc4,.12).material.depthWrite=false;
+   K.glowSprite(g,0,ys[1]+2,0,o.r*2.1,0x5fefc4,.13).material.depthWrite=false;
+   K.glowSprite(g,0,ys[o.count-1]+topTh*.5,0,o.r*1.7,0x59f0c4,.18);}
   return{g,ys,topY:ys[o.count-1],topTh,r:o.r,th:o.th,count:o.count,hero:!!o.hero};
  }
  const hero=makeGranum({x:-6.4,y:5.35,z:1.5,r:2.0,th:.1,topTh:.5,gap:.18,count:9,hero:true,heroGap:8,extraGap:.8,wedge:1.9,rz:-.09,rx:.05,name:'hero-granum'});

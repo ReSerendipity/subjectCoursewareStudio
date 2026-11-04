@@ -103,6 +103,9 @@ window.BioKit=function(T,root){
   envelope:textured('membrane',0xa9f2dd,{physical:true,transparent:true,opacity:.07,roughness:.08,clearcoat:1,clearcoatRoughness:.03,iridescence:.3,side:T.DoubleSide,depthWrite:false,envMapIntensity:1.7,bumpScale:.006}),
   envelopeInner:textured('membrane',0xc9ffe9,{physical:true,transparent:true,opacity:.042,roughness:.12,clearcoat:1,side:T.DoubleSide,depthWrite:false,envMapIntensity:1.5}),
   rim:textured('membrane',0x63ffd2,{roughness:.3,metalness:.08,emissive:0x16b98e,emissiveIntensity:1.1,transparent:true,opacity:.92}),
+  /* rimSolid：与 rim 同色同发光但不混合。只给最粗的两圈发光环用（每帧整屏 .58 屏的混合面积），
+     α .92→1 视觉差别 8%，却能省下这两圈的读-改-写与它挡住的后级过绘。 */
+  rimSolid:textured('membrane',0x63ffd2,{roughness:.3,metalness:.08,emissive:0x16b98e,emissiveIntensity:1.1}),
   lumen:new T.MeshStandardMaterial({color:0x062e24,emissive:0x12a37f,emissiveIntensity:.32,transparent:true,opacity:.4,depthWrite:false,side:T.DoubleSide}),
   lumenFloor:textured('membrane',0x0c3a30,{physical:true,transparent:true,opacity:.66,roughness:.52,clearcoat:.08,side:T.DoubleSide,depthWrite:false,envMapIntensity:.16,emissive:0x052a1e,emissiveIntensity:.24,bumpScale:.05}),
   rimSoft:textured('membrane',0x4fe0b8,{roughness:.35,metalness:.05,emissive:0x0e7d60,emissiveIntensity:.5,transparent:true,opacity:.38}),
