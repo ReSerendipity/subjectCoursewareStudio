@@ -272,5 +272,15 @@
     "关系词轮与角色转塔的标签在 1440 下可读，移动端会缩小；标签有屏内夹边保护，仍可能出现与道具重叠。",
     "性能：旧交付 4.2ms/帧，新交付 12.6ms/帧（同 Intel UHD、1440×1080、3×60 rAF 中位数）；新场景约 60fps，但旧文件更轻。",
     "结构测试 7/7、离线 verify 0 error / 0 external 只证明功能与离线；视觉验收仍待用户确认，本清单不声称外观已获接受。"
-  ]
+  ],
+  "visualAcceptance": {
+    "verdict": "打回",
+    "by": "agent",
+    "at": "2026-11-04T02:53:36.979Z",
+    "artifactSha": "cd67de6103b0114313f13ca8e676a1bf69d25d6d7148724133e9fea02aef8254",
+    "framesJudged": 8,
+    "judgedVia": "acceptance/sheets/英文.png 逐格看过，可疑帧回到全分辨率复核",
+    "note": "7/7 段可见区上部近黑 52.5–69.3%（化学全景 0%）。黑像素归因（截图取点→实时页面射线）：room 背壁（贴图均亮 51.5、材质色 #2b343c）+ 雾在 d=38–43 吃掉 19–25%，另有一块 PlaneGeometry 贴图均亮仅 24.9。room 写在 subjects/english/syntax-kit.js，与数学各一份、非共享。修复=提亮背壁贴图与底色、雾 near/far 后移，并给上部加可读结构"
+  },
+  "status": "rejected-awaiting-rework"
 }

@@ -28,10 +28,17 @@ function analyze(file) {
     const means = blocks.map((s, i) => bc[i] ? s / bc[i] : NaN).filter(Number.isFinite);
     return { mean: +(sum / n).toFixed(1), darkPct: +(100 * dark / n).toFixed(1), brightPct: +(100 * bright / n).toFixed(1), edgePct: +(100 * edge / eN).toFixed(1), blockSpread: +(Math.max(...means) - Math.min(...means)).toFixed(1) };
   };
-  return { all: region(0, W), visible: region(0, Math.floor(W * PANEL_RIGHT)) };
+  // 上部近黑占比：可见区上方 40% 里 luma<10 的采样点比例。
+  // 阈值 25% 的来由是「已验收的化学这一列是 0」，而画面寡淡最常见的形态就是上半截糊成一片黑；
+  // 25% 以下（数学 19.5、语文 17.1）主体仍在、暗部是氛围，25% 以上（英文 43.3）就是背景缺位。
+  const x1v = Math.floor(W * PANEL_RIGHT);
+  let td = 0, tn = 0;
+  for (let y = 1; y < Math.floor(H * .4); y++) for (let x = 0; x < x1v; x++) { tn++; if (lum[y][x] < 10) td++; }
+  const topDarkPct = +(100 * td / tn).toFixed(1);
+  return { all: region(0, W), visible: region(0, x1v), topDarkPct };
 }
 const rows = [];
-for (const cn of fs.readdirSync(DIR).filter(d => fs.statSync(path.join(DIR, d)).isDirectory())) {
+for (const cn of fs.readdirSync(DIR).filter(d => fs.statSync(path.join(DIR, d)).isDirectory() && d !== 'sheets')) {
   const files = fs.readdirSync(path.join(DIR, cn)).filter(f => f.endsWith('.png'));
   const per = files.map(f => ({ f, ...analyze(path.join(DIR, cn, f)) }));
   const flags = [];
@@ -45,11 +52,12 @@ for (const cn of fs.readdirSync(DIR).filter(d => fs.statSync(path.join(DIR, d)).
     if (p.all.brightPct > 12) flags.push(`${p.f} 过曝（>250 占 ${p.all.brightPct}%）`);
     if (p.visible.edgePct < p.all.edgePct * .45) flags.push(`${p.f} 可见区内容远少于全图（边缘密度 ${p.visible.edgePct}% vs ${p.all.edgePct}%）——主体可能被面板压住或出画`);
     if (p.visible.edgePct < 4) flags.push(`${p.f} 可见区过于寡淡（边缘密度 ${p.visible.edgePct}%）`);
+    if (!mobile && p.topDarkPct > 25) flags.push(`${p.f} 上部大面积近黑（可见区上方 40% 里 ${p.topDarkPct}% 的像素 luma<10；化学为 0%）`);
   }
   const dens = per.filter(p => !p.f.startsWith('移动')).map(p => p.visible.edgePct);
   const spread = +(Math.max(...dens) / Math.max(.1, Math.min(...dens))).toFixed(2);
   if (spread > 4) flags.push(`段间密度极差 ${spread}×（最空段 ${per[dens.indexOf(Math.min(...dens))].f} 边缘密度 ${Math.min(...dens)}%）`);
-  rows.push({ cn, frames: per.length, dens, minEdge: Math.min(...dens), maxEdge: Math.max(...dens), ratio: spread, flags });
+  rows.push({ cn, frames: per.length, dens, minEdge: Math.min(...dens), maxEdge: Math.max(...dens), maxTopDark: Math.max(...per.filter(p => !p.f.startsWith('移动')).map(p => p.topDarkPct)), ratio: spread, flags });
   console.log(`${cn}：${per.length} 张｜可见区边缘密度 ${Math.min(...dens)}–${Math.max(...dens)}%（比 ${spread}×）｜问题 ${flags.length}`);
   for (const f of flags) console.log('   · ' + f);
 }

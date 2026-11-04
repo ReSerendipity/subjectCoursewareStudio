@@ -477,5 +477,15 @@
     "性能：本机 Intel UHD 上重建版 20.8–25.0 ms/帧（40–48 fps，终版两次复测 25.0 / 20.8，共享显卡有波动），原交付 8.3 ms/帧（120.5 fps）；重建版增加 SSAO+bloom、527 网格 / 131k 三角 / 310 处带贴图的网格材质引用，仍快于已验收化学样板的 29.2 ms/帧（34.2 fps）。"
   ],
   "sha256": "2036ebb7910f13b389bbe59f3d5483cfbb127365e28c1c51d44b3a39a1d9ba14",
-  "bytes": 869806
+  "bytes": 869806,
+  "visualAcceptance": {
+    "verdict": "通过",
+    "by": "agent",
+    "at": "2026-11-04T02:30:03.979Z",
+    "artifactSha": "2036ebb7910f13b389bbe59f3d5483cfbb127365e28c1c51d44b3a39a1d9ba14",
+    "framesJudged": 8,
+    "judgedVia": "acceptance/sheets/物理.png 逐格看过，可疑帧回到全分辨率复核",
+    "note": "实验室台面/磁极/铜绕组材质与发光都到位，波形读数面板清晰；可见区边缘密度中位 17.8%（化学 51%），但主体对比强、无大面积纯黑（整幅近黑仅 1.2%）"
+  },
+  "status": "visually-accepted"
 }

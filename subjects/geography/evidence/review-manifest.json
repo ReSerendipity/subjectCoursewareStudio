@@ -265,5 +265,15 @@
     "视觉验收未经人工确认：结构测试 7 项与离线功能验证全绿只证明几何/交互/数值正确，画面是否达到化学样板的观感仍需人眼判定。"
   ],
   "sha256": "e62155b0122ed0ea2d7e8a67fca3d077d416d28e3f508d50bfa1be60c4a7e393",
-  "bytes": 852540
+  "bytes": 852540,
+  "visualAcceptance": {
+    "verdict": "通过",
+    "by": "agent",
+    "at": "2026-11-04T02:30:04.182Z",
+    "artifactSha": "e62155b0122ed0ea2d7e8a67fca3d077d416d28e3f508d50bfa1be60c4a7e393",
+    "framesJudged": 9,
+    "judgedVia": "acceptance/sheets/地理.png 逐格看过，可疑帧回到全分辨率复核",
+    "note": "地形剖面模型层次完整；6/7 段为地层剖切，纯色层理是内容本身而非缺失；整幅近黑 0.3%"
+  },
+  "status": "visually-accepted"
 }

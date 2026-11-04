@@ -12,11 +12,9 @@
     {
       "cn": "语文",
       "stages": 8,
-      "maxLabels": 2,
+      "maxLabels": 4,
       "minFontPx": 12,
-      "flags": [
-        "第 0 段可见标签 0 个"
-      ],
+      "flags": [],
       "pageErrors": 0
     },
     {

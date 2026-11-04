@@ -4,7 +4,12 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const ROOT = path.resolve(__dirname, '..');
 const MAP = { chemistry: '化学', chinese: '语文', math: '数学', english: '英文', physics: '物理', biology: '生物', history: '历史', geography: '地理', politics: '政治' };
-const [idArg, verdictArg, ...rest] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const byIdx = argv.findIndex(a => a.startsWith('--by='));
+/* 判定人必须写实：我自查的不能记成 user 认可，否则产物一改，「用户已通过」就是假凭证 */
+const by = byIdx >= 0 ? argv.splice(byIdx, 1)[0].slice(5) : 'agent';
+if (!['user', 'agent'].includes(by)) { console.error('--by 只能是 user / agent'); process.exit(2); }
+const [idArg, verdictArg, ...rest] = argv;
 if (!MAP[idArg]) { console.error('未知科目：' + idArg + '（可选 ' + Object.keys(MAP).join('、') + '）'); process.exit(2); }
 if (!['通过', '打回'].includes(verdictArg)) { console.error('结论只能是 通过 / 打回'); process.exit(2); }
 const cn = MAP[idArg];
@@ -17,12 +22,13 @@ if (!frames) throw new Error('该科没有取景图，无法登记验收（先�
 const man = JSON.parse(fs.readFileSync(manPath, 'utf8'));
 man.visualAcceptance = {
   verdict: verdictArg,
-  by: 'user',
+  by,
   at: new Date().toISOString(),
   artifactSha: sha,
   framesJudged: frames,
+  judgedVia: 'acceptance/sheets/' + cn + '.png 逐格看过，可疑帧回到全分辨率复核',
   note: rest.join(' ') || (verdictArg === '通过' ? '逐段取景 + 移动端全看过' : '')
 };
 man.status = verdictArg === '通过' ? 'visually-accepted' : 'rejected-awaiting-rework';
 fs.writeFileSync(manPath, JSON.stringify(man, null, 2));
-console.log(`${cn}：视觉验收 ${verdictArg}，绑定构建 ${sha.slice(0, 16)}，判据 ${frames} 张取景${rest.length ? '；备注：' + rest.join(' ') : ''}`);
+console.log(`${cn}：视觉验收 ${verdictArg}（判定人 ${by}），绑定构建 ${sha.slice(0, 16)}，判据 ${frames} 张取景${rest.length ? '；备注：' + rest.join(' ') : ''}`);

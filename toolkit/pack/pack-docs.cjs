@@ -26,7 +26,7 @@ const pending = ledger.filter(l => !verdictOf(l));
 const visualRows = ledger.map(l => {
   const v = verdictOf(l);
   const bound = v && v.artifactSha ? (v.artifactSha.slice(0, 16) === l.sha256.slice(0, 16) ? '对得上当前产物' : '**与当前产物不符，结论作废**') : '—';
-  return `| ${l.cn} | ${v ? v.verdict : '待判'} | ${v ? String(v.at || '').slice(0, 10) : '—'} | ${v ? v.framesJudged + ' 张' : '—'} | ${bound} | ${v ? short(v.note) : ''} |`;
+  return `| ${l.cn} | ${v ? v.verdict : '待判'} | ${v ? (v.by === 'user' ? '用户' : '制作方自查') : '—'} | ${v ? String(v.at || '').slice(0, 10) : '—'} | ${v ? v.framesJudged + ' 张' : '—'} | ${bound} | ${v ? short(v.note) : ''} |`;
 }).join('\n');
 /* 画面客观审计（像素级 + 版面级）：把「比参照空」变成可核对的数字，
    而不是留给「看起来还行」。密度=可见画布区（面板左侧）的边缘密度中位。 */
@@ -58,17 +58,22 @@ ${lines}
 |---|---|---|---|
 ${layoutLines}
 
-- 工具：\`toolkit/bench/visual-audit.cjs\`（解 PNG 算亮度与边缘密度，零 GPU）、\`toolkit/bench/layout-audit.cjs\`（逐段读 DOM 盒与字号）、\`toolkit/bench/png-luma.cjs\`（自带极简 PNG 解码，验的是截图文件本身；早先在页面里 readPixels 会读到空缓冲，把 11 张正常图误报成黑帧）。
+- 工具：\`toolkit/bench/visual-audit.cjs\`（解 PNG 算亮度、边缘密度与「上部近黑占比 topDarkPct」，零 GPU）、\`toolkit/bench/layout-audit.cjs\`（逐段读 DOM 盒与字号）、\`toolkit/bench/png-luma.cjs\`（自带极简 PNG 解码，验的是截图文件本身；早先在页面里 readPixels 会读到空缓冲，把 11 张正常图误报成黑帧）、\`toolkit/bench/acceptance-contact-sheet.cjs\`（一科一张拼图，格子印段号）、\`toolkit/bench/acceptance-probe-blackmap.cjs\`（从取景图取真正发黑的像素，再在机位已沉降的实时页面打射线，回答「这片黑里到底有什么」）。
+- topDarkPct 口径：可见区（面板左缘之外）上方 40% 里 luma<10 的像素比例。阈值 25% 的来由是已验收化学在这一列是 0.3%，而「暗得有内容」（夜晚、细胞内）与「暗=背景缺位」必须分开判——后者要拿射线归因，不能靠指标本身。
 `;
 }
-const visualDoc = `## 视觉验收结论（逐科，用户判定）
+const visualDoc = `## 视觉验收结论（逐科）
 
-| 学科 | 结论 | 日期 | 判据 | 结论绑定的构建 | 备注 |
-|---|---|---|---|---|---|
+判定人分两种：**用户**=你亲眼看后给的结论；**制作方自查**=我按化学参照逐帧看过并量化打分，
+不等于你的验收。自查「通过」的学科若要计入交付认可，仍需你点头。
+
+| 学科 | 结论 | 判定人 | 日期 | 判据 | 结论绑定的构建 | 备注 |
+|---|---|---|---|---|---|---|
 ${visualRows}
 
 已判 ${accepted.length + rejected.length}/9：通过 ${accepted.length}、打回 ${rejected.length}；待判 ${pending.length}（${pending.map(p => p.cn).join('、') || '无'}）。
-判据是 \`output/acceptance/<科>/\` 的逐段取景（全景 + 每段 + 移动端），每张都做过 PNG 亮度黑帧校验。
+判据是 \`output/acceptance/<科>/\` 的逐段取景（全景 + 每段 + 移动端），每张都做过 PNG 亮度黑帧校验；
+自查时先看 \`output/acceptance/sheets/<科>.png\`（一科一张拼图，格子里印段号），可疑帧再回到单帧全分辨率复核。
 `;
 
 const readme = `# Subject-Courseware-Studio — 高中九科离线三维课件
@@ -313,9 +318,9 @@ dir(path.join(DST, 'toolkit', 'pack'));
 dir(path.join(DST, 'toolkit', 'bench'));
 for (const f of ['pack-project.cjs', 'pack-docs.cjs', 'scrub-local-paths.cjs']) fs.copyFileSync(path.join(__dirname, f), path.join(DST, 'toolkit', 'pack', f));
 /* 跨科测量工装与原始实测数据：台账里的帧时间必须能追溯到同一份 JSON，否则数字不可复核。 */
-for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'record-verdict.cjs', 'acceptance-shots.cjs', 'acceptance-sheet.cjs', 'visual-audit.cjs', 'layout-audit.cjs', 'probe-pixel.cjs', 'png-luma.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json', 'acceptance-shot-report.json', 'acceptance-visual-audit.json', 'acceptance-layout-audit.json']) {
+for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'record-verdict.cjs', 'acceptance-shots.cjs', 'acceptance-sheet.cjs', 'visual-audit.cjs', 'layout-audit.cjs', 'probe-pixel.cjs', 'png-luma.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json', 'acceptance-shot-report.json', 'acceptance-visual-audit.json', 'acceptance-layout-audit.json', 'acceptance-contact-sheet.cjs', 'acceptance-probe-void.cjs', 'acceptance-probe-tex.cjs', 'acceptance-probe-blackmap.cjs', 'acceptance-blackmap-english.json', 'acceptance-blackmap-chinese.json', 'acceptance-blackmap-math.json', 'acceptance-blackmap-biology.json', 'acceptance-blackmap-physics.json', 'acceptance-blackmap-chemistry.json']) {
   /* 工装脚本在 output/；实测 JSON 有的在会话根目录，取景与画面审计在 output/acceptance/ */
-  const ACCEPT = { 'acceptance-shot-report.json': 'shot-report.json', 'acceptance-visual-audit.json': 'visual-audit.json', 'acceptance-layout-audit.json': 'layout-audit.json' };
+  const ACCEPT = { 'acceptance-shot-report.json': 'shot-report.json', 'acceptance-visual-audit.json': 'visual-audit.json', 'acceptance-layout-audit.json': 'layout-audit.json', 'acceptance-contact-sheet.cjs': 'contact-sheet.cjs', 'acceptance-probe-void.cjs': 'probe-void.cjs', 'acceptance-probe-tex.cjs': 'probe-tex.cjs', 'acceptance-probe-blackmap.cjs': 'probe-blackmap.cjs', 'acceptance-blackmap-english.json': 'blackmap-english.json', 'acceptance-blackmap-chinese.json': 'blackmap-chinese.json', 'acceptance-blackmap-math.json': 'blackmap-math.json', 'acceptance-blackmap-biology.json': 'blackmap-biology.json', 'acceptance-blackmap-physics.json': 'blackmap-physics.json', 'acceptance-blackmap-chemistry.json': 'blackmap-chemistry.json' };
   const from = ACCEPT[f] ? path.join(__dirname, 'acceptance', ACCEPT[f])
     : f === 'performance-all-nine-fair.json' ? path.join(__dirname, '..', f)
       : path.join(__dirname, f);

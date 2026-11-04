@@ -151,6 +151,34 @@ Three moves, each a throwaway browser or vm experiment, reverted afterwards:
 5. **Keep the before-frames.** The first round overwrote its own "before" screenshots,
    so the comparison had to be rebuilt from aggregates. Copy the capture dir aside
    (`acceptance-before-<科>`) before recapturing.
+6. **Judge a subject from one contact sheet, not 9 files.** `acceptance/contact-sheet.cjs`
+   decodes the PNGs and tiles them with the stage number burned into each cell, so
+   "第 3 段" in a verdict means the same thing to both sides. Cells are contain-fit
+   (a portrait mobile shot otherwise sets the row height and destroys the sheet).
+   Read the sheet for composition, then open single full-res frames only for suspects —
+   at 480px a 12px caption is unreadable, so never conclude "text too small" from a sheet.
+7. **Separate "dark by design" from "dark by absence".** A night scene and a missing
+   backdrop both score as low luma. Two numbers split them: `topDarkPct` — the share of
+   near-black pixels in the upper band of the *visible* region of the acceptance PNG
+   (threshold 25%; the accepted chemistry reference measures 0.3%) — and what is actually
+   behind those pixels. `acceptance/probe-blackmap.cjs` takes the dark pixels from the
+   screenshot and raycasts exactly those coordinates in the live page once the camera has
+   damped, reporting hit name, distance, texture mean luma and fog share. 英文's upper band
+   is `room` walls (texture 23–51/255, base colour `#2b343c`) plus 20–24% fog, and one
+   plane whose texture averages 24.9 — a surface painted black, i.e. absence. A fixed
+   screen grid guessed wrong on both subjects.
+8. **Two silent-hang traps in one-pager probes.** (a) `page.evaluate(fn)` ships only the
+   function *source*; any Node constant it closes over is undefined in the page, and if
+   the throw happens inside a `setTimeout` callback the promise never settles — the probe
+   just stops producing output. Keep evaluated functions self-contained and wrap the body
+   in try/catch that resolves with the error. (b) Do not call `page.screenshot()` right
+   before taking over `requestAnimationFrame`: the screenshot pauses the renderer's frame
+   loop, the takeover never receives a callback, and the following `gl.finish()` wedges.
+9. **A frozen frame is not the user's frame.** The rAF-takeover + `elapsed = 0` freeze is
+   the right instrument for *timing* and for A/B pixel parity, but it measured 71.8%
+   near-black where the same stage's screenshot measured 7.7%. Never derive a visual
+   quality claim from a frozen frame; always recompute the metric on the stored PNG and
+   abort when the two disagree by more than a few points (the probe now does this).
 
 Other confirmed traps: geometry helpers that cache by key must key on real dimensions;
 duplicate `const` names break the bundle; `onBeforeCompile` uniforms must be stored on

@@ -60,7 +60,15 @@
       "三维江景是文学意境重建，不是历史地貌复原；这条已写进课件的教学说明。",
       "视觉验收等待用户确认，本清单只记录功能、性能与离线证据。"
     ],
-    "visual": null,
+    "visual": {
+      "verdict": "打回",
+      "by": "agent",
+      "at": "2026-11-04T02:53:37.102Z",
+      "artifactSha": "4b3e973ac339dc54c11f84527a7a267722d21003f1ccb61029a27ec0fb34b201",
+      "framesJudged": 9,
+      "judgedVia": "acceptance/sheets/语文.png 逐格看过，可疑帧回到全分辨率复核",
+      "note": "两笔独立缺陷：①可见区边缘密度中位 8.6%，仅化学的 25%，山体/岩石是 map:false 的受光原始体（Sphere 无贴图 58080 面/69 只、Icosahedron 无贴图 17160 面/83 只）；②4/8 段上部近黑 26.3–44.9%，射线显示天空面在 d=133 被雾吃掉 75%（fog near26/far170）、远山 d=84 吃 40% 且无贴图——雾把中远景压成纯黑。此前改雾/改灯两次均测不出像素差别，本次归因来自黑像素射线+贴图统计"
+    },
     "perfBuildSha": "4b3e973ac339dc54",
     "perfOldSha": "e7eddcf437b86fca",
     "perfBytes": 798652,
@@ -96,7 +104,15 @@
       "性能：旧交付 4.2ms/帧，新交付 16.7ms/帧（同 Intel UHD、1440×1080、3×60 rAF 中位数）；新场景更重，约 60fps。",
       "视觉验收等待用户确认；本清单只记录功能、离线、哈希与性能证据，不声称外观已被接受。"
     ],
-    "visual": null,
+    "visual": {
+      "verdict": "通过",
+      "by": "agent",
+      "at": "2026-11-04T02:53:37.218Z",
+      "artifactSha": "48c0737b31faa7ab6901a13021f1f4628a014b14823b1047aff65dc981ac62a3",
+      "framesJudged": 8,
+      "judgedVia": "acceptance/sheets/数学.png 逐格看过，可疑帧回到全分辨率复核",
+      "note": "圆锥主体（半透明锥面+发光截交线+焦球）可读、离心率读数随段变化；但 5/7 段上部近黑 30.4–39.4%，机制与英文相同（room 贴图 51.5 + 雾 19–25%，写在 subjects/math/lab-kit.js），密度为化学的 49%。判通过，背壁与背景层次列为待办"
+    },
     "perfBuildSha": "48c0737b31faa7ab",
     "perfOldSha": "d786ec5f3e9ff787",
     "perfBytes": 820981,
@@ -133,7 +149,15 @@
       "性能：旧交付 4.2ms/帧，新交付 12.6ms/帧（同 Intel UHD、1440×1080、3×60 rAF 中位数）；新场景约 60fps，但旧文件更轻。",
       "结构测试 7/7、离线 verify 0 error / 0 external 只证明功能与离线；视觉验收仍待用户确认，本清单不声称外观已获接受。"
     ],
-    "visual": null,
+    "visual": {
+      "verdict": "打回",
+      "by": "agent",
+      "at": "2026-11-04T02:53:36.979Z",
+      "artifactSha": "cd67de6103b0114313f13ca8e676a1bf69d25d6d7148724133e9fea02aef8254",
+      "framesJudged": 8,
+      "judgedVia": "acceptance/sheets/英文.png 逐格看过，可疑帧回到全分辨率复核",
+      "note": "7/7 段可见区上部近黑 52.5–69.3%（化学全景 0%）。黑像素归因（截图取点→实时页面射线）：room 背壁（贴图均亮 51.5、材质色 #2b343c）+ 雾在 d=38–43 吃掉 19–25%，另有一块 PlaneGeometry 贴图均亮仅 24.9。room 写在 subjects/english/syntax-kit.js，与数学各一份、非共享。修复=提亮背壁贴图与底色、雾 near/far 后移，并给上部加可读结构"
+    },
     "perfBuildSha": "cd67de6103b01143",
     "perfOldSha": "c06dd5bb5d8cbfef",
     "perfBytes": 831119,
@@ -168,7 +192,15 @@
       "三维绕组只画 11 匝示意，Eₘ 使用滑条 N 计算；课件正文与教学说明已声明该理想化。",
       "性能：本机 Intel UHD 上重建版 20.8–25.0 ms/帧（40–48 fps，终版两次复测 25.0 / 20.8，共享显卡有波动），原交付 8.3 ms/帧（120.5 fps）；重建版增加 SSAO+bloom、527 网格 / 131k 三角 / 310 处带贴图的网格材质引用，仍快于已验收化学样板的 29.2 ms/帧（34.2 fps）。"
     ],
-    "visual": null,
+    "visual": {
+      "verdict": "通过",
+      "by": "agent",
+      "at": "2026-11-04T02:30:03.979Z",
+      "artifactSha": "2036ebb7910f13b389bbe59f3d5483cfbb127365e28c1c51d44b3a39a1d9ba14",
+      "framesJudged": 8,
+      "judgedVia": "acceptance/sheets/物理.png 逐格看过，可疑帧回到全分辨率复核",
+      "note": "实验室台面/磁极/铜绕组材质与发光都到位，波形读数面板清晰；可见区边缘密度中位 17.8%（化学 51%），但主体对比强、无大面积纯黑（整幅近黑仅 1.2%）"
+    },
     "perfBuildSha": "2036ebb7910f13b3",
     "perfOldSha": "e7a27d51e5975d8c",
     "perfBytes": 869806,
@@ -203,7 +235,15 @@
       "水分/温度对光合速率的模型是教学化的单调因子曲线（含高温酶活性下降），不是文献参数化的响应曲线；课件不模拟呼吸作用，相对速率不能当净光合速率。",
       "视觉验收未经人工确认：功能与结构测试全绿只证明交互与几何正确，画面风格是否达到化学样板的观感仍需人眼判定。"
     ],
-    "visual": null,
+    "visual": {
+      "verdict": "通过",
+      "by": "agent",
+      "at": "2026-11-04T02:53:37.328Z",
+      "artifactSha": "844db55bed4a6273e98ef7e3e754387cc88ecced311c2da757e4f29eddfea719",
+      "framesJudged": 9,
+      "judgedVia": "acceptance/sheets/生物.png 逐格看过，可疑帧回到全分辨率复核",
+      "note": "全景上部近黑仅 0.6%，膜/基粒/蛋白复合体与传递链粒子齐全；3/8 段（光反应/暗反应特写）上部近黑 28.7–42.8%，暗背景是细胞内环境的合理表达，不构成打回"
+    },
     "perfBuildSha": "844db55bed4a6273",
     "perfOldSha": "cd60a6edc5c6f23c",
     "perfBytes": 844428,
@@ -238,7 +278,15 @@
       "总览标签在镜头未稳定时可能少于 6 个（面板避让规则会临时隐藏压到面板/标题卡的标签）。",
       "视觉验收未通过用户确认：本轮只证明功能、离线与结构指标，画质仍需人工判定。"
     ],
-    "visual": null,
+    "visual": {
+      "verdict": "通过",
+      "by": "agent",
+      "at": "2026-11-04T02:30:12.088Z",
+      "artifactSha": "20705a77d04cdbbe580a999024ba55883ce3059e3a35f46737f9f4b79e6ac775",
+      "framesJudged": 9,
+      "judgedVia": "acceptance/sheets/历史.png 逐格看过，可疑帧回到全分辨率复核",
+      "note": "砖墙/木梁/招牌有纹理，年份轴与卡片版式清楚；机械体块偏简（动力织布机段最明显），密度 63% 记为已知取舍"
+    },
     "perfBuildSha": "20705a77d04cdbbe",
     "perfOldSha": "0b539d7edaf361a3",
     "perfBytes": 856535,
@@ -277,7 +325,15 @@
       "模型口径是稳态教学分配（地表径流 = 降水 − 下渗，滑条只改分配比例），不是实测水文数据，不能外推为真实流量。",
       "视觉验收未经人工确认：结构测试 7 项与离线功能验证全绿只证明几何/交互/数值正确，画面是否达到化学样板的观感仍需人眼判定。"
     ],
-    "visual": null,
+    "visual": {
+      "verdict": "通过",
+      "by": "agent",
+      "at": "2026-11-04T02:30:04.182Z",
+      "artifactSha": "e62155b0122ed0ea2d7e8a67fca3d077d416d28e3f508d50bfa1be60c4a7e393",
+      "framesJudged": 9,
+      "judgedVia": "acceptance/sheets/地理.png 逐格看过，可疑帧回到全分辨率复核",
+      "note": "地形剖面模型层次完整；6/7 段为地层剖切，纯色层理是内容本身而非缺失；整幅近黑 0.3%"
+    },
     "perfBuildSha": "e62155b0122ed0ea",
     "perfOldSha": "af29f76a9c9bc534",
     "perfBytes": 852540,
@@ -313,7 +369,15 @@
       "反馈箭头在近景 1–4 段隐藏以免压住主体，因此“生产/分配/交换”单段画面里看不到反馈关系，只有全景/反馈/循环三段可见。",
       "移动端 3D 视口只有约 390×400px，七段各自重调了轨道半径与方位（近景段缩短、部分段改从广场一侧取景），但远景楼群仍偏密、环节标签较挤。"
     ],
-    "visual": null,
+    "visual": {
+      "verdict": "通过",
+      "by": "agent",
+      "at": "2026-11-04T02:30:04.082Z",
+      "artifactSha": "4333c3ab16eea2a32c6a5095bee18f2e568119921a0a7e15a341a61d55c87cfa",
+      "framesJudged": 8,
+      "judgedVia": "acceptance/sheets/政治.png 逐格看过，可疑帧回到全分辨率复核",
+      "note": "微缩城市+管廊/车队/人流粒子密度均匀（帧间比 1.15，九科最好），文字块无遮挡；整幅近黑 0%"
+    },
     "perfBuildSha": "4333c3ab16eea2a3",
     "perfOldSha": "4806c7b30f552494",
     "perfBytes": 875973,

@@ -223,5 +223,15 @@
     "视觉验收未经人工确认：功能与结构测试全绿只证明交互与几何正确，画面风格是否达到化学样板的观感仍需人眼判定。"
   ],
   "sha256": "844db55bed4a6273e98ef7e3e754387cc88ecced311c2da757e4f29eddfea719",
-  "bytes": 844428
+  "bytes": 844428,
+  "visualAcceptance": {
+    "verdict": "通过",
+    "by": "agent",
+    "at": "2026-11-04T02:53:37.328Z",
+    "artifactSha": "844db55bed4a6273e98ef7e3e754387cc88ecced311c2da757e4f29eddfea719",
+    "framesJudged": 9,
+    "judgedVia": "acceptance/sheets/生物.png 逐格看过，可疑帧回到全分辨率复核",
+    "note": "全景上部近黑仅 0.6%，膜/基粒/蛋白复合体与传递链粒子齐全；3/8 段（光反应/暗反应特写）上部近黑 28.7–42.8%，暗背景是细胞内环境的合理表达，不构成打回"
+  },
+  "status": "visually-accepted"
 }

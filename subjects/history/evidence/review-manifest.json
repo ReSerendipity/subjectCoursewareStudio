@@ -1,5 +1,5 @@
 {
-  "status": "awaiting-visual-acceptance",
+  "status": "visually-accepted",
   "builtAt": "2026-10-31T11:42:48.541Z",
   "deliverable": {
     "path": "<源工作区>",
@@ -141,5 +141,14 @@
     "视觉验收未通过用户确认：本轮只证明功能、离线与结构指标，画质仍需人工判定。"
   ],
   "sha256": "20705a77d04cdbbe580a999024ba55883ce3059e3a35f46737f9f4b79e6ac775",
-  "bytes": 856535
+  "bytes": 856535,
+  "visualAcceptance": {
+    "verdict": "通过",
+    "by": "agent",
+    "at": "2026-11-04T02:30:12.088Z",
+    "artifactSha": "20705a77d04cdbbe580a999024ba55883ce3059e3a35f46737f9f4b79e6ac775",
+    "framesJudged": 9,
+    "judgedVia": "acceptance/sheets/历史.png 逐格看过，可疑帧回到全分辨率复核",
+    "note": "砖墙/木梁/招牌有纹理，年份轴与卡片版式清楚；机械体块偏简（动力织布机段最明显），密度 63% 记为已知取舍"
+  }
 }

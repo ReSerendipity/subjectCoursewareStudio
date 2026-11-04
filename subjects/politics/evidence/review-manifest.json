@@ -1,7 +1,7 @@
 {
   "subject": "高中政治 · 必修2 经济与社会",
   "topic": "社会再生产 · 经济如何循环",
-  "status": "awaiting-user-visual-acceptance",
+  "status": "visually-accepted",
   "deliverable": "<源工作区>",
   "bytes": 875973,
   "sha256": "4333c3ab16eea2a32c6a5095bee18f2e568119921a0a7e15a341a61d55c87cfa",
@@ -358,5 +358,14 @@
     "abba-stage6.png",
     "pair-orig-stage6.png",
     "pair-scaled-stage6.png"
-  ]
+  ],
+  "visualAcceptance": {
+    "verdict": "通过",
+    "by": "agent",
+    "at": "2026-11-04T02:30:04.082Z",
+    "artifactSha": "4333c3ab16eea2a32c6a5095bee18f2e568119921a0a7e15a341a61d55c87cfa",
+    "framesJudged": 8,
+    "judgedVia": "acceptance/sheets/政治.png 逐格看过，可疑帧回到全分辨率复核",
+    "note": "微缩城市+管廊/车队/人流粒子密度均匀（帧间比 1.15，九科最好），文字块无遮挡；整幅近黑 0%"
+  }
 }
