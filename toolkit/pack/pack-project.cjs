@@ -15,7 +15,7 @@ const SKIP_FILES = new Set(['app.built.js', 'package-lock.json', 'serve.log', 'v
 const isCode = name => CODE_EXT.has(path.extname(name).toLowerCase()) && !SKIP_FILES.has(name);
 const EV_PATTERN = /^(functional-verification|review-manifest|manifest|performance[-\w]*|acceptance|final-overview|verified-overview|before-overview|.*对照.*|contact-sheet.*|sheet[-\w]*)\.(json|png)$/i;
 const EV_EXTRA = new Set(['final-mobile.png', 'verified-mobile.png']);
-const notes = [];
+const notes = [], verdictLoss = [];
 
 function copyTree(src, dst, allow) {
   let n = 0, bytes = 0;
@@ -102,7 +102,18 @@ function build() {
     if (!fs.existsSync(srcDir)) { notes.push('缺管线目录：' + srcDir); continue; }
     const dstDir = path.join(DST, 'subjects', id);
     copyTree(srcDir, dstDir, isCode);
-    if (fs.existsSync(path.join(srcDir, 'evidence'))) copyTree(path.join(srcDir, 'evidence'), path.join(dstDir, 'evidence'), n => EV_PATTERN.test(n) || EV_EXTRA.has(n));
+    if (fs.existsSync(path.join(srcDir, 'evidence'))) {
+      /* 覆盖前先验判定不会被抹掉：manifest 生成器每次从零构造，会把 record-verdict 写进去的
+         visualAcceptance/status 一起清掉（本轮生物就中了）。这里不静默搬运旧判定——
+         判定绑的是构建 sha，产物变了就必须显式重录；但静默丢失一定要拦下来。 */
+      const srcMan = readJson(path.join(srcDir, 'evidence', 'review-manifest.json')) || {};
+      const dstMan = readJson(path.join(dstDir, 'evidence', 'review-manifest.json')) || {};
+      if (dstMan.visualAcceptance && !srcMan.visualAcceptance) {
+        verdictLoss.push(`${cn}：仓库里有判定（${dstMan.visualAcceptance.verdict}/${dstMan.visualAcceptance.by}，绑 ${String(dstMan.visualAcceptance.artifactSha).slice(0, 12)}），工作区这份没有——先跑 carry-verdict.cjs，产物变了就重跑 record-verdict`);
+      } else {
+        copyTree(path.join(srcDir, 'evidence'), path.join(dstDir, 'evidence'), n => EV_PATTERN.test(n) || EV_EXTRA.has(n));
+      }
+    }
     const merged = Object.assign({}, readJson(path.join(srcDir, 'evidence', 'functional-verification.json')), readJson(path.join(srcDir, 'evidence', 'review-manifest.json')));
     const deliverable = path.join(DST, 'courseware', cn + '.html');
     ledger.push(Object.assign({ id, cn, topic, file: 'courseware/' + cn + '.html', bytes: size(deliverable), sha256: sha(deliverable) }, summarize(merged, path.join(srcDir, 'evidence'))));
@@ -118,4 +129,7 @@ if (require.main === module) {
   const ledger = build();
   console.log(JSON.stringify(ledger.map(l => ({ s: l.cn, kb: Math.round(l.bytes / 1024), sha: l.sha256.slice(0, 10), stages: l.stages, tests: l.testsPass + '/' + l.testsTotal, ext: l.external, err: l.errors, old: l.oldFiles, perf: l.perfNew + 'ms←' + l.perfOld + 'ms' })), null, 1));
   if (notes.length) console.log('NOTES: ' + notes.join(' | '));
+  /* 判定丢失不是「提醒」级别：台账与图集都从 review-manifest 读验收状态，
+     静默少一科的结果是那一科看起来像没验收过，或更糟——被上一份旧判定顶着看起来像过了。 */
+  if (verdictLoss.length) { console.error('拒绝打包（判定会被抹掉）：\n  ' + verdictLoss.join('\n  ')); process.exitCode = 1; }
 }

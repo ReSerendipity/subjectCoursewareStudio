@@ -85,6 +85,34 @@ ${devRows}
 - 未能在真机覆盖的项（点名，不含糊）：DOM 级横向溢出与有效字号（无 CDP 通道）——这两项只有 390×844 视口模拟证据；触控 orbit/双指缩放未做像素级回归。
 - 环境事实：该浏览器会在页面下方注入"相关搜索"条与右侧活动图标，与课件页脚按钮共存，属宿主 UI，不是课件缺陷。
 `;
+  /* 真机帧间隔表：gfxinfo 的 Janky% 与分位数都不能当交付率（120Hz 判卡阈值≈8.3ms；
+     Total frames 会超过面板上限；化学 112fps 配 p50 8ms 与政治 26fps 配 p50 6ms 同行自相矛盾）。
+     台账改用页内 rAF 探针的帧间隔，覆盖几科写几科，不冒充十科。 */
+  const tablePath = path.join(SRC_REL, 'output', 'android', 'device-frame-table.json');
+  if (fs.existsSync(tablePath)) {
+    const ft = JSON.parse(fs.readFileSync(tablePath, 'utf8'));
+    const names = Object.keys(ft.分科 || {});
+    const ftRows = names.map(cn => {
+      const v = ft.分科[cn];
+      return `| ${cn} | ${v.帧间隔中位ms} | ${v.帧间隔p95ms} | ${v.JS加提交中位ms} | ${v.GPU收尾中位ms} | ${v.交付fps} | ${v.帧间隔中位ms <= 16.67 ? '达 60fps 档' : '**超 60fps 预算**'} | ${v.瓶颈} |`;
+    }).join('\n');
+    const over = names.filter(cn => ft.分科[cn].帧间隔中位ms > 16.67);
+    deviceDoc += `### 真机帧间隔表（页内 rAF 探针，覆盖 ${names.length} 科）
+
+${ft.口径}
+${ft.判据}
+
+| 学科 | 帧间隔中位 ms | 帧间隔 p95 ms | JS+提交 ms | GPU 收尾 ms | ≈交付 fps | 判定 | 瓶颈 |
+|---|---|---|---|---|---|---|---|
+${ftRows}
+
+- 为什么换口径（三条实测）：120Hz 面板上 Janky% 阈值≈8.3ms，同一份生物重复实测在 1.6%–7.7% 之间跳；gfxinfo 的 Total frames 会超过面板上限（语文 133fps 而屏幕只有 120Hz）；它的 p50/p95 与交付率不同口径（化学 112fps 配 p50 8ms、政治 26fps 配 p50 6ms）。
+- 协议要点：每科前冷启动浏览器（连跑十个页面会累积状态，同一份生物连跑 58fps、冷启动 77–80fps），并等 HUD 真出现在屏幕上才开测窗（只按秒数静置会把浏览器加载动画当成课件帧率，实测假读过 112fps）。
+- 归因证据链：\`android-make-variants.cjs\` 生成单因子臂（先逐字节复现旧变体），\`android-verify-variants.cjs\` 在桌面证明注入生效，\`android-device-ab-matrix.cjs\` 跑 基线→变体→基线 配对，\`android-device-frame-probe.cjs\` 读变体的成本结构。政治七条臂（DPR、阴影、透明、混合、物理附加项、环境反射、静态矩阵）全不动，只留四分之一网格时帧间隔 38.7→15.4ms —— **瓶颈是逐对象 CPU 成本，不是 GPU 填充**，所以桌面集显与填充类指标都推不出手机结论。
+- 超 60fps 预算的科：${over.length ? over.join('、') : '无'}。
+- 未在本口径下覆盖的科：${10 - names.length > 0 ? '其余 ' + (10 - names.length) + ' 科（旧 jank 口径不可与本表横比）' : '无'}。
+`;
+  }
 }
 const visualDoc = `## 视觉验收结论（逐科）
 
@@ -345,15 +373,19 @@ dir(path.join(DST, 'toolkit', 'pack'));
 dir(path.join(DST, 'toolkit', 'bench'));
 for (const f of ['pack-project.cjs', 'pack-docs.cjs', 'scrub-local-paths.cjs']) fs.copyFileSync(path.join(__dirname, f), path.join(DST, 'toolkit', 'pack', f));
 /* 跨科测量工装与原始实测数据：台账里的帧时间必须能追溯到同一份 JSON，否则数字不可复核。 */
-for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'record-verdict.cjs', 'acceptance-shots.cjs', 'acceptance-sheet.cjs', 'visual-audit.cjs', 'layout-audit.cjs', 'probe-pixel.cjs', 'png-luma.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json', 'acceptance-shot-report.json', 'acceptance-visual-audit.json', 'acceptance-layout-audit.json', 'acceptance-contact-sheet.cjs', 'acceptance-probe-void.cjs', 'acceptance-probe-tex.cjs', 'acceptance-probe-blackmap.cjs', 'acceptance-probe-band.cjs', 'acceptance-probe-lights.cjs', 'acceptance-probe-bisect.cjs', 'refresh-protected.cjs', 'gallery-inline.cjs', 'png-encode.cjs', 'subjects.cjs', 'android-device-audit.cjs', 'android-serve-device.cjs', 'android-device-audit.json', 'android-device-ab-dpr.cjs', 'acceptance-probe-draw.cjs', 'acceptance-blackmap-english.json', 'acceptance-blackmap-chinese.json', 'acceptance-blackmap-math.json', 'acceptance-blackmap-biology.json', 'acceptance-blackmap-physics.json', 'acceptance-blackmap-chemistry.json']) {
+const missing = [];
+for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'record-verdict.cjs', 'acceptance-shots.cjs', 'acceptance-sheet.cjs', 'visual-audit.cjs', 'layout-audit.cjs', 'probe-pixel.cjs', 'probe-transp.cjs', 'shot-pair.cjs', 'look-candidates.cjs', 'bench-pair-two.cjs', 'coverage-transp-ten.json', 'test-png-encode.cjs', 'carry-verdict.cjs', 'probe-scatter-fp.cjs', 'png-luma.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json', 'parity-bio-new.json', 'parity-bio-control.json', 'acceptance-shot-report.json', 'acceptance-visual-audit.json', 'acceptance-layout-audit.json', 'acceptance-contact-sheet.cjs', 'acceptance-probe-void.cjs', 'acceptance-probe-tex.cjs', 'acceptance-probe-blackmap.cjs', 'acceptance-probe-band.cjs', 'acceptance-probe-lights.cjs', 'acceptance-probe-bisect.cjs', 'refresh-protected.cjs', 'gallery-inline.cjs', 'png-encode.cjs', 'subjects.cjs', 'android-device-audit.cjs', 'android-serve-device.cjs', 'android-device-audit.json', 'android-device-ab-dpr.cjs', 'android-make-variants.cjs', 'android-verify-variants.cjs', 'android-device-ab-matrix.cjs', 'android-device-perf-final.cjs', 'android-device-frame-probe.cjs', 'android-frame-probe.json', 'android-device-perf-final.json', 'android-device-perf-table.cjs', 'android-frame-probe-lib.cjs', 'android-device-ready.cjs', 'android-device-frame-table.json', 'android-ab-matrix.json', 'android-ab-matrix-bisect.json', 'android-ab-matrix-diag.json', 'acceptance-probe-draw.cjs', 'acceptance-blackmap-english.json', 'acceptance-blackmap-chinese.json', 'acceptance-blackmap-math.json', 'acceptance-blackmap-biology.json', 'acceptance-blackmap-physics.json', 'acceptance-blackmap-chemistry.json']) {
   /* 工装脚本在 output/；实测 JSON 有的在会话根目录，取景与画面审计在 output/acceptance/ */
   const ACCEPT = { 'acceptance-shot-report.json': 'shot-report.json', 'acceptance-visual-audit.json': 'visual-audit.json', 'acceptance-layout-audit.json': 'layout-audit.json', 'acceptance-contact-sheet.cjs': 'contact-sheet.cjs', 'acceptance-probe-void.cjs': 'probe-void.cjs', 'acceptance-probe-tex.cjs': 'probe-tex.cjs', 'acceptance-probe-blackmap.cjs': 'probe-blackmap.cjs', 'acceptance-probe-band.cjs': 'probe-band.cjs', 'acceptance-probe-lights.cjs': 'probe-lights.cjs', 'acceptance-probe-bisect.cjs': 'probe-bisect.cjs', 'acceptance-probe-draw.cjs': 'probe-draw.cjs', 'acceptance-blackmap-english.json': 'blackmap-english.json', 'acceptance-blackmap-chinese.json': 'blackmap-chinese.json', 'acceptance-blackmap-math.json': 'blackmap-math.json', 'acceptance-blackmap-biology.json': 'blackmap-biology.json', 'acceptance-blackmap-physics.json': 'blackmap-physics.json', 'acceptance-blackmap-chemistry.json': 'blackmap-chemistry.json' };
-  const ANDROID = { 'android-device-audit.cjs': 'device-audit.cjs', 'android-serve-device.cjs': 'serve-device.cjs', 'android-device-audit.json': 'device-audit.json', 'android-device-ab-dpr.cjs': 'device-ab-dpr.cjs' };
+  const ANDROID = { 'android-device-audit.cjs': 'device-audit.cjs', 'android-serve-device.cjs': 'serve-device.cjs', 'android-device-audit.json': 'device-audit.json', 'android-device-ab-dpr.cjs': 'device-ab-dpr.cjs', 'android-make-variants.cjs': 'make-variants.cjs', 'android-verify-variants.cjs': 'verify-variants.cjs', 'android-device-ab-matrix.cjs': 'device-ab-matrix.cjs', 'android-device-perf-final.cjs': 'device-perf-final.cjs', 'android-device-perf-table.cjs': 'device-perf-table.cjs', 'android-frame-probe-lib.cjs': 'frame-probe-lib.cjs', 'android-device-ready.cjs': 'device-ready.cjs', 'android-device-frame-table.json': 'device-frame-table.json', 'android-device-frame-probe.cjs': 'device-frame-probe.cjs', 'android-frame-probe.json': 'frame-probe.json', 'android-ab-politics.log': 'ab-politics.log', 'android-device-perf-final.json': 'device-perf-final.json', 'android-ab-matrix.json': 'ab-matrix.json', 'android-ab-matrix-bisect.json': 'ab-matrix-bisect.json', 'android-ab-matrix-diag.json': 'ab-matrix-diag.json' };
   const from = ANDROID[f] ? path.join(__dirname, 'android', ANDROID[f])
     : ACCEPT[f] ? path.join(__dirname, 'acceptance', ACCEPT[f])
     : f === 'performance-all-nine-fair.json' ? path.join(__dirname, '..', f)
       : path.join(__dirname, f);
-  if (fs.existsSync(from)) fs.copyFileSync(from, path.join(DST, 'toolkit', 'bench', f));
-  else console.log('跳过缺失的工装文件 ' + f);
+  if (!fs.existsSync(from)) missing.push(f + '  ← ' + from);
+  else fs.copyFileSync(from, path.join(DST, 'toolkit', 'bench', f));
 }
+/* 清单是手工维护的，缺文件不能只打一行日志就过：
+   上一轮 ANDROID 少映射一项，链条全绿但工装没入仓，台账引用的脚本在仓库里根本不存在。 */
+if (missing.length) throw new Error('工装清单里有 ' + missing.length + ' 个文件不存在，拒绝出「数字不可追溯」的台账：\n  ' + missing.join('\n  '));
 console.log('docs written: ' + ['README.md', 'docs/验收台账.md', 'docs/生产流程.md', 'docs/教学取舍与已知问题.md', '.gitignore', 'toolkit/pack/*'].join(', '));

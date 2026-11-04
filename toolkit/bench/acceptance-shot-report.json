@@ -1,6 +1,6 @@
 {
   "method": "每科一次加载逐段截图；每张解 PNG 算平均亮度，mean<6 或 darkPct>60% 判黑帧",
-  "generatedAt": "2026-11-04T10:26:34.855Z",
+  "generatedAt": "2026-11-04T16:29:37.950Z",
   "report": [
     {
       "cn": "化学",
@@ -52,7 +52,7 @@
       "ledgerStages": 8,
       "capturedButtons": 8,
       "shots": 9,
-      "minMean": 107.2,
+      "minMean": 107.3,
       "darkFrames": [],
       "pageErrors": 0
     },
