@@ -26,10 +26,10 @@
   "reset": true,
   "oldFilesUnchanged": 41,
   "profile": {
-    "meshes": 486,
-    "textured": 116,
+    "meshes": 554,
+    "textured": 144,
     "instanced": 1,
-    "triangles": 135293,
+    "triangles": 142160,
     "environment": true,
     "water": true,
     "moon": true,

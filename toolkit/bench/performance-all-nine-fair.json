@@ -1,7 +1,7 @@
 {
   "method": "同会话逐科「新→初版」配对 3 轮 · 1440×1080 · 离线 file:// · 实况=rAF 120 帧中位 · 冻结=动画停止后每帧 gl.finish() 40 帧中位 · Intel UHD 集显",
   "reps": 3,
-  "generatedAt": "2026-11-03T12:38:37.101Z",
+  "generatedAt": "2026-11-04T04:08:07.146Z",
   "table": [
     {
       "id": "chemistry",
@@ -14,71 +14,71 @@
       "oldMeshes": 428,
       "oldTris": 134020,
       "via": "composer",
-      "liveMs": 70.8,
-      "oldLiveMs": 25.1,
-      "deltaLiveMs": 45.7,
-      "frozenMs": 54.5,
-      "oldFrozenMs": 9.9,
-      "deltaFrozenMs": 44.6,
-      "fps": 14,
+      "liveMs": 29.2,
+      "oldLiveMs": 8.4,
+      "deltaLiveMs": 20.8,
+      "frozenMs": 21.5,
+      "oldFrozenMs": 5.5,
+      "deltaFrozenMs": 16,
+      "fps": 34,
       "liveRuns": [
-        70.8,
-        75,
-        33.3
+        29.2,
+        33.3,
+        29.2
       ],
       "frozenRuns": [
-        54.5,
-        57.6,
-        32
+        20.8,
+        21.5,
+        21.8
       ],
       "oldLiveRuns": [
-        25.1,
-        29.1,
-        12.4
+        8.4,
+        12.5,
+        8.4
       ],
       "oldFrozenRuns": [
-        9.9,
-        13.1,
-        5.6
+        5.5,
+        5.4,
+        5.5
       ]
     },
     {
       "id": "chinese",
       "cn": "语文",
-      "sha": "4b3e973ac339dc54",
+      "sha": "76e408c4f306eae6",
       "oldSha": "e7eddcf437b86fca",
-      "bytes": 798652,
-      "meshes": 484,
-      "triangles": 135010,
+      "bytes": 799936,
+      "meshes": 552,
+      "triangles": 141877,
       "oldMeshes": 175,
       "oldTris": 26975,
       "via": "composer",
-      "liveMs": 37.4,
-      "oldLiveMs": 24.9,
-      "deltaLiveMs": 12.5,
-      "frozenMs": 21.3,
-      "oldFrozenMs": 2.5,
-      "deltaFrozenMs": 18.8,
-      "fps": 27,
+      "liveMs": 12.5,
+      "oldLiveMs": 8.3,
+      "deltaLiveMs": 4.2,
+      "frozenMs": 9.7,
+      "oldFrozenMs": 1.5,
+      "deltaFrozenMs": 8.2,
+      "fps": 80,
       "liveRuns": [
-        37.4,
-        37.5,
-        12.7
+        12.5,
+        12.5,
+        12.5
       ],
       "frozenRuns": [
-        22.3,
-        21.3,
-        9.8
+        9.9,
+        9.7,
+        9.6
       ],
       "oldLiveRuns": [
-        24.9,
-        25,
-        8.4
+        8.3,
+        8.3,
+        8.3
       ],
       "oldFrozenRuns": [
-        3.8,
-        2.5,
-        1.4
+        1.5,
+        1.6,
+        1.1
       ]
     },
     {
@@ -92,70 +92,70 @@
       "oldMeshes": 37,
       "oldTris": 18262,
       "via": "composer",
-      "liveMs": 41.8,
-      "oldLiveMs": 16.6,
-      "deltaLiveMs": 25.2,
-      "frozenMs": 30,
-      "oldFrozenMs": 0.5,
-      "deltaFrozenMs": 29.5,
-      "fps": 24,
+      "liveMs": 16.6,
+      "oldLiveMs": 4.2,
+      "deltaLiveMs": 12.4,
+      "frozenMs": 12.9,
+      "oldFrozenMs": 0.3,
+      "deltaFrozenMs": 12.6,
+      "fps": 60,
       "liveRuns": [
-        41.8,
-        41.8,
-        16.7
+        16.6,
+        16.6,
+        16.6
       ],
       "frozenRuns": [
-        30,
-        36.7,
-        14
+        12.9,
+        12.6,
+        12.9
       ],
       "oldLiveRuns": [
-        16.6,
-        16.6,
-        8.3
+        4.2,
+        4.2,
+        4.2
       ],
       "oldFrozenRuns": [
-        0.5,
-        0.5,
-        0.5
+        0.3,
+        0.4,
+        0.3
       ]
     },
     {
       "id": "english",
       "cn": "英文",
-      "sha": "cd67de6103b01143",
+      "sha": "ea0989dfe2b129fd",
       "oldSha": "c06dd5bb5d8cbfef",
-      "bytes": 831119,
+      "bytes": 831118,
       "meshes": 989,
       "triangles": 117536,
       "oldMeshes": 166,
       "oldTris": 27032,
       "via": "composer",
-      "liveMs": 37.4,
+      "liveMs": 12.6,
       "oldLiveMs": 4.2,
-      "deltaLiveMs": 33.2,
-      "frozenMs": 14.4,
-      "oldFrozenMs": 0.3,
-      "deltaFrozenMs": 14.1,
-      "fps": 27,
+      "deltaLiveMs": 8.4,
+      "frozenMs": 11.5,
+      "oldFrozenMs": 0.2,
+      "deltaFrozenMs": 11.3,
+      "fps": 79,
       "liveRuns": [
-        37.5,
-        37.4,
-        16.7
+        12.6,
+        12.6,
+        12.7
       ],
       "frozenRuns": [
-        31.7,
-        14.4,
-        12.3
+        11.4,
+        11.5,
+        11.5
       ],
       "oldLiveRuns": [
-        16.6,
+        4.2,
         4.2,
         4.2
       ],
       "oldFrozenRuns": [
-        0.5,
-        0.3,
+        0.2,
+        0.2,
         0.2
       ]
     },
@@ -170,32 +170,32 @@
       "oldMeshes": 78,
       "oldTris": 16508,
       "via": "composer",
-      "liveMs": 25.2,
-      "oldLiveMs": 8.3,
-      "deltaLiveMs": 16.9,
-      "frozenMs": 17.4,
+      "liveMs": 20.9,
+      "oldLiveMs": 5.2,
+      "deltaLiveMs": 15.7,
+      "frozenMs": 15.2,
       "oldFrozenMs": 0.3,
-      "deltaFrozenMs": 17.1,
-      "fps": 40,
+      "deltaFrozenMs": 14.9,
+      "fps": 48,
       "liveRuns": [
-        54.3,
-        25,
-        25.2
+        20.9,
+        20.9,
+        20.9
       ],
       "frozenRuns": [
-        38.6,
-        17.4,
-        16.4
+        15.4,
+        15.2,
+        14.5
       ],
       "oldLiveRuns": [
-        20.7,
         8.3,
-        8.3
+        5.2,
+        4.3
       ],
       "oldFrozenRuns": [
-        0.5,
+        0.2,
         0.3,
-        0.2
+        0.3
       ]
     },
     {
@@ -209,32 +209,32 @@
       "oldMeshes": 244,
       "oldTris": 75282,
       "via": "composer",
-      "liveMs": 33.4,
-      "oldLiveMs": 8.4,
-      "deltaLiveMs": 25,
-      "frozenMs": 25.9,
-      "oldFrozenMs": 2.9,
-      "deltaFrozenMs": 23,
-      "fps": 30,
+      "liveMs": 29,
+      "oldLiveMs": 8.3,
+      "deltaLiveMs": 20.7,
+      "frozenMs": 18.1,
+      "oldFrozenMs": 1.3,
+      "deltaFrozenMs": 16.8,
+      "fps": 34,
       "liveRuns": [
-        70.7,
-        33.4,
-        33.3
+        29,
+        29.1,
+        25.1
       ],
       "frozenRuns": [
-        48.4,
-        25.9,
-        21.5
+        18,
+        18.1,
+        18.2
       ],
       "oldLiveRuns": [
-        20.9,
         8.3,
-        8.4
+        8.3,
+        8.3
       ],
       "oldFrozenRuns": [
-        4.7,
-        1.7,
-        2.9
+        1.3,
+        1.2,
+        2.4
       ]
     },
     {
@@ -248,32 +248,32 @@
       "oldMeshes": 296,
       "oldTris": 55052,
       "via": "composer",
-      "liveMs": 16.8,
-      "oldLiveMs": 12.5,
-      "deltaLiveMs": 4.3,
-      "frozenMs": 15.5,
-      "oldFrozenMs": 5.1,
-      "deltaFrozenMs": 10.4,
+      "liveMs": 16.6,
+      "oldLiveMs": 8.3,
+      "deltaLiveMs": 8.3,
+      "frozenMs": 13.6,
+      "oldFrozenMs": 4.1,
+      "deltaFrozenMs": 9.5,
       "fps": 60,
       "liveRuns": [
-        49.9,
-        16.8,
-        16.7
+        16.6,
+        16.6,
+        16.6
       ],
       "frozenRuns": [
-        39.5,
-        15.5,
-        14.9
+        13.7,
+        13.6,
+        13.2
       ],
       "oldLiveRuns": [
-        25,
-        12.5,
-        12.5
+        8.3,
+        8.3,
+        8.3
       ],
       "oldFrozenRuns": [
-        14.1,
-        5.1,
-        5.1
+        4.1,
+        3.3,
+        4.8
       ]
     },
     {
@@ -287,32 +287,32 @@
       "oldMeshes": 84,
       "oldTris": 41032,
       "via": "composer",
-      "liveMs": 20.8,
-      "oldLiveMs": 8.4,
-      "deltaLiveMs": 12.4,
-      "frozenMs": 13.4,
-      "oldFrozenMs": 0.6,
-      "deltaFrozenMs": 12.8,
-      "fps": 48,
+      "liveMs": 16.7,
+      "oldLiveMs": 8.3,
+      "deltaLiveMs": 8.4,
+      "frozenMs": 12,
+      "oldFrozenMs": 0.4,
+      "deltaFrozenMs": 11.6,
+      "fps": 60,
       "liveRuns": [
-        50,
-        20.8,
-        20.8
+        16.7,
+        16.7,
+        16.7
       ],
       "frozenRuns": [
-        26.1,
-        13.4,
-        13.3
+        11.9,
+        12,
+        12.2
       ],
       "oldLiveRuns": [
-        25,
-        8.4,
-        8.4
+        8.3,
+        8.3,
+        8.3
       ],
       "oldFrozenRuns": [
-        0.7,
-        0.3,
-        0.6
+        0.6,
+        0.4,
+        0.3
       ]
     },
     {
@@ -326,32 +326,32 @@
       "oldMeshes": 286,
       "oldTris": 42947,
       "via": "composer",
-      "liveMs": 33.4,
-      "oldLiveMs": 12.4,
+      "liveMs": 29.3,
+      "oldLiveMs": 8.3,
       "deltaLiveMs": 21,
-      "frozenMs": 22.9,
-      "oldFrozenMs": 4.1,
-      "deltaFrozenMs": 18.8,
-      "fps": 30,
+      "frozenMs": 15.7,
+      "oldFrozenMs": 3.9,
+      "deltaFrozenMs": 11.8,
+      "fps": 34,
       "liveRuns": [
-        79.1,
-        33.4,
-        33.2
+        29.3,
+        29.3,
+        29.2
       ],
       "frozenRuns": [
-        48.3,
-        22.9,
-        18.7
+        15.7,
+        14.8,
+        16.6
       ],
       "oldLiveRuns": [
-        24.9,
-        12.4,
+        8.3,
+        8.3,
         8.3
       ],
       "oldFrozenRuns": [
-        8.7,
-        4.1,
-        3.6
+        3.9,
+        4,
+        3.9
       ]
     }
   ],
@@ -360,21 +360,9 @@
       "cn": "化学",
       "new": [
         {
-          "live": 70.8,
-          "med": 54.5,
-          "p90": 67.8,
-          "via": "composer",
-          "meshes": 733,
-          "triangles": 676858,
-          "understate": false,
-          "sha": "b739a340b40c6785",
-          "bytes": 840952,
-          "errors": 0
-        },
-        {
-          "live": 75,
-          "med": 57.6,
-          "p90": 75.1,
+          "live": 29.2,
+          "med": 20.8,
+          "p90": 26.6,
           "via": "composer",
           "meshes": 733,
           "triangles": 676858,
@@ -385,8 +373,20 @@
         },
         {
           "live": 33.3,
-          "med": 32,
-          "p90": 54.8,
+          "med": 21.5,
+          "p90": 26.6,
+          "via": "composer",
+          "meshes": 733,
+          "triangles": 676858,
+          "understate": false,
+          "sha": "b739a340b40c6785",
+          "bytes": 840952,
+          "errors": 0
+        },
+        {
+          "live": 29.2,
+          "med": 21.8,
+          "p90": 27,
           "via": "composer",
           "meshes": 733,
           "triangles": 676858,
@@ -398,9 +398,9 @@
       ],
       "old": [
         {
-          "live": 25.1,
-          "med": 9.9,
-          "p90": 25.3,
+          "live": 8.4,
+          "med": 5.5,
+          "p90": 6.1,
           "via": "renderer",
           "meshes": 428,
           "triangles": 134020,
@@ -410,9 +410,9 @@
           "errors": 0
         },
         {
-          "live": 29.1,
-          "med": 13.1,
-          "p90": 28.5,
+          "live": 12.5,
+          "med": 5.4,
+          "p90": 6.2,
           "via": "renderer",
           "meshes": 428,
           "triangles": 134020,
@@ -422,9 +422,9 @@
           "errors": 0
         },
         {
-          "live": 12.4,
-          "med": 5.6,
-          "p90": 8.5,
+          "live": 8.4,
+          "med": 5.5,
+          "p90": 6.4,
           "via": "renderer",
           "meshes": 428,
           "triangles": 134020,
@@ -448,47 +448,47 @@
       "cn": "语文",
       "new": [
         {
-          "live": 37.4,
-          "med": 22.3,
-          "p90": 39.3,
+          "live": 12.5,
+          "med": 9.9,
+          "p90": 11.9,
           "via": "composer",
-          "meshes": 484,
-          "triangles": 135010,
+          "meshes": 552,
+          "triangles": 141877,
           "understate": false,
-          "sha": "4b3e973ac339dc54",
-          "bytes": 798652,
+          "sha": "76e408c4f306eae6",
+          "bytes": 799936,
           "errors": 0
         },
         {
-          "live": 37.5,
-          "med": 21.3,
-          "p90": 40.9,
+          "live": 12.5,
+          "med": 9.7,
+          "p90": 11.4,
           "via": "composer",
-          "meshes": 484,
-          "triangles": 135010,
+          "meshes": 552,
+          "triangles": 141877,
           "understate": false,
-          "sha": "4b3e973ac339dc54",
-          "bytes": 798652,
+          "sha": "76e408c4f306eae6",
+          "bytes": 799936,
           "errors": 0
         },
         {
-          "live": 12.7,
-          "med": 9.8,
-          "p90": 21.2,
+          "live": 12.5,
+          "med": 9.6,
+          "p90": 11.3,
           "via": "composer",
-          "meshes": 484,
-          "triangles": 135010,
+          "meshes": 552,
+          "triangles": 141877,
           "understate": false,
-          "sha": "4b3e973ac339dc54",
-          "bytes": 798652,
+          "sha": "76e408c4f306eae6",
+          "bytes": 799936,
           "errors": 0
         }
       ],
       "old": [
         {
-          "live": 24.9,
-          "med": 3.8,
-          "p90": 21.7,
+          "live": 8.3,
+          "med": 1.5,
+          "p90": 5,
           "via": "renderer",
           "meshes": 175,
           "triangles": 26975,
@@ -498,9 +498,9 @@
           "errors": 0
         },
         {
-          "live": 25,
-          "med": 2.5,
-          "p90": 27,
+          "live": 8.3,
+          "med": 1.6,
+          "p90": 7.4,
           "via": "renderer",
           "meshes": 175,
           "triangles": 26975,
@@ -510,9 +510,9 @@
           "errors": 0
         },
         {
-          "live": 8.4,
-          "med": 1.4,
-          "p90": 10.9,
+          "live": 8.3,
+          "med": 1.1,
+          "p90": 7.6,
           "via": "renderer",
           "meshes": 175,
           "triangles": 26975,
@@ -523,22 +523,22 @@
         }
       ],
       "via": "composer",
-      "meshes": 484,
-      "triangles": 135010,
+      "meshes": 552,
+      "triangles": 141877,
       "oldMeshes": 175,
       "oldTris": 26975,
       "oldVia": "renderer",
-      "sha": "4b3e973ac339dc54",
-      "bytes": 798652,
+      "sha": "76e408c4f306eae6",
+      "bytes": 799936,
       "oldSha": "e7eddcf437b86fca"
     },
     "math": {
       "cn": "数学",
       "new": [
         {
-          "live": 41.8,
-          "med": 30,
-          "p90": 44.1,
+          "live": 16.6,
+          "med": 12.9,
+          "p90": 15.5,
           "via": "composer",
           "meshes": 762,
           "triangles": 105590,
@@ -548,9 +548,9 @@
           "errors": 0
         },
         {
-          "live": 41.8,
-          "med": 36.7,
-          "p90": 49.2,
+          "live": 16.6,
+          "med": 12.6,
+          "p90": 14.3,
           "via": "composer",
           "meshes": 762,
           "triangles": 105590,
@@ -560,9 +560,9 @@
           "errors": 0
         },
         {
-          "live": 16.7,
-          "med": 14,
-          "p90": 16.5,
+          "live": 16.6,
+          "med": 12.9,
+          "p90": 15.1,
           "via": "composer",
           "meshes": 762,
           "triangles": 105590,
@@ -574,33 +574,33 @@
       ],
       "old": [
         {
-          "live": 16.6,
-          "med": 0.5,
-          "p90": 0.7,
-          "via": "renderer",
-          "meshes": 37,
-          "triangles": 18262,
-          "understate": false,
-          "sha": "d786ec5f3e9ff787",
-          "bytes": 740237,
-          "errors": 0
-        },
-        {
-          "live": 16.6,
-          "med": 0.5,
-          "p90": 0.7,
-          "via": "renderer",
-          "meshes": 37,
-          "triangles": 18262,
-          "understate": false,
-          "sha": "d786ec5f3e9ff787",
-          "bytes": 740237,
-          "errors": 0
-        },
-        {
-          "live": 8.3,
-          "med": 0.5,
+          "live": 4.2,
+          "med": 0.3,
           "p90": 0.6,
+          "via": "renderer",
+          "meshes": 37,
+          "triangles": 18262,
+          "understate": false,
+          "sha": "d786ec5f3e9ff787",
+          "bytes": 740237,
+          "errors": 0
+        },
+        {
+          "live": 4.2,
+          "med": 0.4,
+          "p90": 0.5,
+          "via": "renderer",
+          "meshes": 37,
+          "triangles": 18262,
+          "understate": false,
+          "sha": "d786ec5f3e9ff787",
+          "bytes": 740237,
+          "errors": 0
+        },
+        {
+          "live": 4.2,
+          "med": 0.3,
+          "p90": 0.3,
           "via": "renderer",
           "meshes": 37,
           "triangles": 18262,
@@ -624,59 +624,47 @@
       "cn": "英文",
       "new": [
         {
-          "live": 37.5,
-          "med": 31.7,
-          "p90": 53.1,
+          "live": 12.6,
+          "med": 11.4,
+          "p90": 13.3,
           "via": "composer",
           "meshes": 989,
           "triangles": 117536,
           "understate": false,
-          "sha": "cd67de6103b01143",
-          "bytes": 831119,
+          "sha": "ea0989dfe2b129fd",
+          "bytes": 831118,
           "errors": 0
         },
         {
-          "live": 37.4,
-          "med": 14.4,
-          "p90": 26.4,
+          "live": 12.6,
+          "med": 11.5,
+          "p90": 19.9,
           "via": "composer",
           "meshes": 989,
           "triangles": 117536,
           "understate": false,
-          "sha": "cd67de6103b01143",
-          "bytes": 831119,
+          "sha": "ea0989dfe2b129fd",
+          "bytes": 831118,
           "errors": 0
         },
         {
-          "live": 16.7,
-          "med": 12.3,
-          "p90": 23.1,
+          "live": 12.7,
+          "med": 11.5,
+          "p90": 21,
           "via": "composer",
           "meshes": 989,
           "triangles": 117536,
           "understate": false,
-          "sha": "cd67de6103b01143",
-          "bytes": 831119,
+          "sha": "ea0989dfe2b129fd",
+          "bytes": 831118,
           "errors": 0
         }
       ],
       "old": [
         {
-          "live": 16.6,
-          "med": 0.5,
-          "p90": 0.7,
-          "via": "renderer",
-          "meshes": 166,
-          "triangles": 27032,
-          "understate": false,
-          "sha": "c06dd5bb5d8cbfef",
-          "bytes": 741857,
-          "errors": 0
-        },
-        {
           "live": 4.2,
-          "med": 0.3,
-          "p90": 0.4,
+          "med": 0.2,
+          "p90": 0.5,
           "via": "renderer",
           "meshes": 166,
           "triangles": 27032,
@@ -689,6 +677,18 @@
           "live": 4.2,
           "med": 0.2,
           "p90": 0.3,
+          "via": "renderer",
+          "meshes": 166,
+          "triangles": 27032,
+          "understate": false,
+          "sha": "c06dd5bb5d8cbfef",
+          "bytes": 741857,
+          "errors": 0
+        },
+        {
+          "live": 4.2,
+          "med": 0.2,
+          "p90": 0.5,
           "via": "renderer",
           "meshes": 166,
           "triangles": 27032,
@@ -704,17 +704,17 @@
       "oldMeshes": 166,
       "oldTris": 27032,
       "oldVia": "renderer",
-      "sha": "cd67de6103b01143",
-      "bytes": 831119,
+      "sha": "ea0989dfe2b129fd",
+      "bytes": 831118,
       "oldSha": "c06dd5bb5d8cbfef"
     },
     "physics": {
       "cn": "物理",
       "new": [
         {
-          "live": 54.3,
-          "med": 38.6,
-          "p90": 53,
+          "live": 20.9,
+          "med": 15.4,
+          "p90": 17.5,
           "via": "composer",
           "meshes": 527,
           "triangles": 131118,
@@ -724,9 +724,9 @@
           "errors": 0
         },
         {
-          "live": 25,
-          "med": 17.4,
-          "p90": 25.6,
+          "live": 20.9,
+          "med": 15.2,
+          "p90": 18.2,
           "via": "composer",
           "meshes": 527,
           "triangles": 131118,
@@ -736,9 +736,9 @@
           "errors": 0
         },
         {
-          "live": 25.2,
-          "med": 16.4,
-          "p90": 22.1,
+          "live": 20.9,
+          "med": 14.5,
+          "p90": 27.8,
           "via": "composer",
           "meshes": 527,
           "triangles": 131118,
@@ -750,9 +750,9 @@
       ],
       "old": [
         {
-          "live": 20.7,
-          "med": 0.5,
-          "p90": 0.7,
+          "live": 8.3,
+          "med": 0.2,
+          "p90": 0.5,
           "via": "renderer",
           "meshes": 78,
           "triangles": 16508,
@@ -762,7 +762,7 @@
           "errors": 0
         },
         {
-          "live": 8.3,
+          "live": 5.2,
           "med": 0.3,
           "p90": 0.4,
           "via": "renderer",
@@ -774,9 +774,9 @@
           "errors": 0
         },
         {
-          "live": 8.3,
-          "med": 0.2,
-          "p90": 0.3,
+          "live": 4.3,
+          "med": 0.3,
+          "p90": 0.5,
           "via": "renderer",
           "meshes": 78,
           "triangles": 16508,
@@ -800,9 +800,9 @@
       "cn": "生物",
       "new": [
         {
-          "live": 70.7,
-          "med": 48.4,
-          "p90": 74,
+          "live": 29,
+          "med": 18,
+          "p90": 23.8,
           "via": "composer",
           "meshes": 653,
           "triangles": 430216,
@@ -812,9 +812,9 @@
           "errors": 0
         },
         {
-          "live": 33.4,
-          "med": 25.9,
-          "p90": 38,
+          "live": 29.1,
+          "med": 18.1,
+          "p90": 21.9,
           "via": "composer",
           "meshes": 653,
           "triangles": 430216,
@@ -824,9 +824,9 @@
           "errors": 0
         },
         {
-          "live": 33.3,
-          "med": 21.5,
-          "p90": 39.3,
+          "live": 25.1,
+          "med": 18.2,
+          "p90": 21.2,
           "via": "composer",
           "meshes": 653,
           "triangles": 430216,
@@ -838,9 +838,9 @@
       ],
       "old": [
         {
-          "live": 20.9,
-          "med": 4.7,
-          "p90": 23.7,
+          "live": 8.3,
+          "med": 1.3,
+          "p90": 5.3,
           "via": "renderer",
           "meshes": 244,
           "triangles": 75282,
@@ -851,8 +851,8 @@
         },
         {
           "live": 8.3,
-          "med": 1.7,
-          "p90": 11.9,
+          "med": 1.2,
+          "p90": 7,
           "via": "renderer",
           "meshes": 244,
           "triangles": 75282,
@@ -862,9 +862,9 @@
           "errors": 0
         },
         {
-          "live": 8.4,
-          "med": 2.9,
-          "p90": 7.1,
+          "live": 8.3,
+          "med": 2.4,
+          "p90": 6.5,
           "via": "renderer",
           "meshes": 244,
           "triangles": 75282,
@@ -888,9 +888,9 @@
       "cn": "历史",
       "new": [
         {
-          "live": 49.9,
-          "med": 39.5,
-          "p90": 61.9,
+          "live": 16.6,
+          "med": 13.7,
+          "p90": 16,
           "via": "composer",
           "meshes": 2102,
           "triangles": 317237,
@@ -900,9 +900,9 @@
           "errors": 0
         },
         {
-          "live": 16.8,
-          "med": 15.5,
-          "p90": 18.9,
+          "live": 16.6,
+          "med": 13.6,
+          "p90": 15.2,
           "via": "composer",
           "meshes": 2102,
           "triangles": 317237,
@@ -912,9 +912,9 @@
           "errors": 0
         },
         {
-          "live": 16.7,
-          "med": 14.9,
-          "p90": 20.2,
+          "live": 16.6,
+          "med": 13.2,
+          "p90": 16.6,
           "via": "composer",
           "meshes": 2102,
           "triangles": 317237,
@@ -926,9 +926,9 @@
       ],
       "old": [
         {
-          "live": 25,
-          "med": 14.1,
-          "p90": 22.7,
+          "live": 8.3,
+          "med": 4.1,
+          "p90": 6,
           "via": "renderer",
           "meshes": 296,
           "triangles": 55052,
@@ -938,9 +938,9 @@
           "errors": 0
         },
         {
-          "live": 12.5,
-          "med": 5.1,
-          "p90": 8,
+          "live": 8.3,
+          "med": 3.3,
+          "p90": 5.4,
           "via": "renderer",
           "meshes": 296,
           "triangles": 55052,
@@ -950,9 +950,9 @@
           "errors": 0
         },
         {
-          "live": 12.5,
-          "med": 5.1,
-          "p90": 8.8,
+          "live": 8.3,
+          "med": 4.8,
+          "p90": 6.5,
           "via": "renderer",
           "meshes": 296,
           "triangles": 55052,
@@ -976,9 +976,9 @@
       "cn": "地理",
       "new": [
         {
-          "live": 50,
-          "med": 26.1,
-          "p90": 44,
+          "live": 16.7,
+          "med": 11.9,
+          "p90": 14,
           "via": "composer",
           "meshes": 251,
           "triangles": 225926,
@@ -988,9 +988,9 @@
           "errors": 0
         },
         {
-          "live": 20.8,
-          "med": 13.4,
-          "p90": 16.3,
+          "live": 16.7,
+          "med": 12,
+          "p90": 14.3,
           "via": "composer",
           "meshes": 251,
           "triangles": 225926,
@@ -1000,9 +1000,9 @@
           "errors": 0
         },
         {
-          "live": 20.8,
-          "med": 13.3,
-          "p90": 16.7,
+          "live": 16.7,
+          "med": 12.2,
+          "p90": 14,
           "via": "composer",
           "meshes": 251,
           "triangles": 225926,
@@ -1014,33 +1014,33 @@
       ],
       "old": [
         {
-          "live": 25,
-          "med": 0.7,
-          "p90": 1,
-          "via": "renderer",
-          "meshes": 84,
-          "triangles": 41032,
-          "understate": false,
-          "sha": "af29f76a9c9bc534",
-          "bytes": 742017,
-          "errors": 0
-        },
-        {
-          "live": 8.4,
-          "med": 0.3,
-          "p90": 0.7,
-          "via": "renderer",
-          "meshes": 84,
-          "triangles": 41032,
-          "understate": false,
-          "sha": "af29f76a9c9bc534",
-          "bytes": 742017,
-          "errors": 0
-        },
-        {
-          "live": 8.4,
+          "live": 8.3,
           "med": 0.6,
           "p90": 0.7,
+          "via": "renderer",
+          "meshes": 84,
+          "triangles": 41032,
+          "understate": false,
+          "sha": "af29f76a9c9bc534",
+          "bytes": 742017,
+          "errors": 0
+        },
+        {
+          "live": 8.3,
+          "med": 0.4,
+          "p90": 1.2,
+          "via": "renderer",
+          "meshes": 84,
+          "triangles": 41032,
+          "understate": false,
+          "sha": "af29f76a9c9bc534",
+          "bytes": 742017,
+          "errors": 0
+        },
+        {
+          "live": 8.3,
+          "med": 0.3,
+          "p90": 0.4,
           "via": "renderer",
           "meshes": 84,
           "triangles": 41032,
@@ -1064,9 +1064,9 @@
       "cn": "政治",
       "new": [
         {
-          "live": 79.1,
-          "med": 48.3,
-          "p90": 66.3,
+          "live": 29.3,
+          "med": 15.7,
+          "p90": 21,
           "via": "composer",
           "meshes": 3885,
           "triangles": 315990,
@@ -1076,9 +1076,9 @@
           "errors": 0
         },
         {
-          "live": 33.4,
-          "med": 22.9,
-          "p90": 38.8,
+          "live": 29.3,
+          "med": 14.8,
+          "p90": 26.7,
           "via": "composer",
           "meshes": 3885,
           "triangles": 315990,
@@ -1088,9 +1088,9 @@
           "errors": 0
         },
         {
-          "live": 33.2,
-          "med": 18.7,
-          "p90": 23.6,
+          "live": 29.2,
+          "med": 16.6,
+          "p90": 19.2,
           "via": "composer",
           "meshes": 3885,
           "triangles": 315990,
@@ -1102,21 +1102,9 @@
       ],
       "old": [
         {
-          "live": 24.9,
-          "med": 8.7,
-          "p90": 19.4,
-          "via": "renderer",
-          "meshes": 286,
-          "triangles": 42947,
-          "understate": false,
-          "sha": "4806c7b30f552494",
-          "bytes": 743071,
-          "errors": 0
-        },
-        {
-          "live": 12.4,
-          "med": 4.1,
-          "p90": 7.5,
+          "live": 8.3,
+          "med": 3.9,
+          "p90": 5.3,
           "via": "renderer",
           "meshes": 286,
           "triangles": 42947,
@@ -1127,8 +1115,20 @@
         },
         {
           "live": 8.3,
-          "med": 3.6,
-          "p90": 6.9,
+          "med": 4,
+          "p90": 4.6,
+          "via": "renderer",
+          "meshes": 286,
+          "triangles": 42947,
+          "understate": false,
+          "sha": "4806c7b30f552494",
+          "bytes": 743071,
+          "errors": 0
+        },
+        {
+          "live": 8.3,
+          "med": 3.9,
+          "p90": 4.9,
           "via": "renderer",
           "meshes": 286,
           "triangles": 42947,

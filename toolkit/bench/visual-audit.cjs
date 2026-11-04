@@ -38,7 +38,10 @@ function analyze(file) {
   return { all: region(0, W), visible: region(0, x1v), topDarkPct };
 }
 const rows = [];
-for (const cn of fs.readdirSync(DIR).filter(d => fs.statSync(path.join(DIR, d)).isDirectory() && d !== 'sheets')) {
+const SUBJECTS = ['化学', '语文', '数学', '英文', '物理', '生物', '历史', '地理', '政治'];
+/* 只认这九个目录：改前留档（acceptance-before-<科>）和拼图目录（sheets）都不是科目，
+   早先按「凡目录皆科目」把它们当成第 10 科算进了统计 */
+for (const cn of fs.readdirSync(DIR).filter(d => fs.statSync(path.join(DIR, d)).isDirectory() && SUBJECTS.includes(d))) {
   const files = fs.readdirSync(path.join(DIR, cn)).filter(f => f.endsWith('.png'));
   const per = files.map(f => ({ f, ...analyze(path.join(DIR, cn, f)) }));
   const flags = [];

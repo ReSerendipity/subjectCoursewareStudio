@@ -4141,7 +4141,7 @@ function create(T,root,scene){
   copper:mat('copper',()=>new T.MeshStandardMaterial({map:TEX.copper,color:0xb46a46,metalness:.9,roughness:.3,envMapIntensity:1.2})),
   floor:mat('floor',()=>new T.MeshStandardMaterial({map:TEX.epoxy,color:0x5b6a74,metalness:.35,roughness:.48,envMapIntensity:.7})),
   concrete:mat('concrete',()=>new T.MeshStandardMaterial({map:TEX.concrete,color:0x59646d,roughness:.9,metalness:.02})),
-  wall:mat('wall',()=>new T.MeshStandardMaterial({map:TEX.darkMetal,color:0x2b343c,metalness:.55,roughness:.55,envMapIntensity:.55})),
+  wall:mat('wall',()=>new T.MeshStandardMaterial({map:TEX.steel,color:0xa8b8c4,metalness:.15,roughness:.78,envMapIntensity:.6})),
   wood:mat('wood',()=>new T.MeshStandardMaterial({map:TEX.wood,color:0xa57a52,roughness:.72,metalness:.03})),
   woodDark:mat('woodDark',()=>new T.MeshStandardMaterial({map:TEX.wood,color:0x6b4a32,roughness:.7,metalness:.04})),
   ply:mat('ply',()=>new T.MeshStandardMaterial({map:TEX.ply,color:0xb58e63,roughness:.78,metalness:.02})),
@@ -4255,9 +4255,9 @@ function create(T,root,scene){
  function room(parent){
   const g=group(parent,0,0,0);g.name='room';
   const floor=planeMesh(g,44,44,M.floor,[0,-8.56,0],[-Math.PI/2,0,0]);floor.receiveShadow=true;
-  const back=planeMesh(g,44,25,M.wall,[0,3.0,-15.2],[0,0,0]);back.receiveShadow=true;
-  const left=planeMesh(g,34,25,M.wall,[-15.5,3.0,-2.0],[0,Math.PI/2,0]);left.receiveShadow=true;
-  const right=planeMesh(g,34,25,M.wall,[15.5,3.0,-2.0],[0,-Math.PI/2,0]);right.receiveShadow=true;
+  const back=planeMesh(g,44,46,M.wall,[0,12.5,-15.2],[0,0,0]);back.receiveShadow=true;
+  const left=planeMesh(g,34,46,M.wall,[-15.5,12.5,-2.0],[0,Math.PI/2,0]);left.receiveShadow=true;
+  const right=planeMesh(g,34,46,M.wall,[15.5,12.5,-2.0],[0,-Math.PI/2,0]);right.receiveShadow=true;
   for(let i=-6;i<=6;i++){box(g,i*3.4,3.0,-14.96,.12,24,.14,M.darkSteel);box(g,-15.26,3.0,i*2.6,.14,24,.1,M.darkSteel);}
   box(g,0,-8.38,-14.7,44,.3,.25,M.darkSteel);
   box(g,0,10.9,-15.0,44,.25,.35,M.darkSteel);
@@ -4829,7 +4829,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.shadowMap.en
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,innerWidth/innerHeight,0.15,900);
 const hemi=new T.HemisphereLight(0x9fc0d8,0x120e0a,.55);scene.add(hemi);
 const sun=new T.DirectionalLight(0xffe4c2,2.4);sun.position.set(-14,20,13);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;Object.assign(sun.shadow.camera,{left:-24,right:24,top:22,bottom:-22,near:1,far:110});sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.025;scene.add(sun);
-const fill=new T.DirectionalLight(0x8fc9ff,.5);fill.position.set(15,12,-20);scene.add(fill);
+const fill=new T.DirectionalLight(0x8fc9ff,1.4);fill.position.set(15,12,-20);scene.add(fill);
 const envTarget=window.createSyntaxEnvironment(T,renderer);const envImages=[];
 for(let i=0;i<6;i++){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'#a9cfe8');g.addColorStop(.45,'#f5f4e8');g.addColorStop(.55,'#bcc4bc');g.addColorStop(1,'#7f8e96');x.fillStyle=g;x.fillRect(0,0,64,64);envImages.push(c);}
 const env=new T.CubeTexture(envImages);env.needsUpdate=true;if(envTarget)scene.environment=envTarget.texture;

@@ -167,6 +167,15 @@ Three moves, each a throwaway browser or vm experiment, reverted afterwards:
    is `room` walls (texture 23–51/255, base colour `#2b343c`) plus 20–24% fog, and one
    plane whose texture averages 24.9 — a surface painted black, i.e. absence. A fixed
    screen grid guessed wrong on both subjects.
+   **But a raycast hit is not a pixel owner.** In 英文 the raycast named the `room` wall,
+   so I brightened that wall 3× and pushed fog 4× back — near-black moved 57.5%→57.3%,
+   i.e. nothing. The instrument that actually answers "who owns this screen region" is a
+   **colour-ID pass**: paint each candidate a distinct `MeshBasicMaterial` colour, screenshot,
+   look. Two follow-up swaps finish the job: swap to unlit basic (bright ⇒ the surface is
+   fine and light never reaches it) and swap to a plain white standard material (bright ⇒
+   the *albedo product* was the culprit — a dark shared texture multiplied by a dark base
+   colour is a painted-black surface, and no light or fog knob will lift it). 英文's real
+   fix was one line: `map: TEX.darkMetal` → `map: TEX.steel`.
 8. **Two silent-hang traps in one-pager probes.** (a) `page.evaluate(fn)` ships only the
    function *source*; any Node constant it closes over is undefined in the page, and if
    the throw happens inside a `setTimeout` callback the promise never settles — the probe
@@ -179,6 +188,22 @@ Three moves, each a throwaway browser or vm experiment, reverted afterwards:
    near-black where the same stage's screenshot measured 7.7%. Never derive a visual
    quality claim from a frozen frame; always recompute the metric on the stored PNG and
    abort when the two disagree by more than a few points (the probe now does this).
+10. **Read the live value before editing a parameter.** `build.cjs` patches the shared
+    app's light constructors, but the subject's `scene.js` re-assigns them — 语文's sun is
+    recomputed every frame (`sun.intensity=2.35+dusk*.5`), so editing the constructor two
+    lines above is inert, and 英文's app.js sun was overridden the same way. Run
+    `acceptance/probe-lights.cjs` first and edit the site that actually wins.
+11. **Edge density is structurally blind to night scenes.** The metric counts adjacent
+    samples differing by >18 luma, so a dark surface cannot register relief no matter how
+    much detail it holds: 语文 with sun ×3 went 18.6%→3.8% near-black while density moved
+    9.5%→10.3%, and adding four lit fishing boats plus a third ridge moved it 8.6%→8.8%.
+    Do not set "x% of chemistry" as an acceptance target for a night subject — use
+    near-black plus the eye, and say plainly that the density column is not comparable.
+12. **Hash guards rot.** `protected.json` recorded the originals at import time; after
+    legitimate, ledger-approved rebuilds it reports them as tampered (英文's verify failed
+    on 化学/语文 for exactly this reason). Refresh only through
+    `output/refresh-protected.cjs`, which refuses any entry whose old hash does not appear
+    in that file's git history, and prove the refusal with a bogus-hash negative control.
 
 Other confirmed traps: geometry helpers that cache by key must key on real dimensions;
 duplicate `const` names break the bundle; `onBeforeCompile` uniforms must be stored on

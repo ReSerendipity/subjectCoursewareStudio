@@ -28,6 +28,26 @@ window.buildScene=function(ctx){
  for(const [ox,oy,oz,osx,osy,seed2] of [[-42,5,-53.8,5,7,41],[-30,12,-53.2,4,6,42],[18,6,-53.6,5.5,7,43],[30,13,-53.9,4,6,44]])K.rockMass(root,ox,oy,oz,osx,osy,1.8,seed2,cliffPalette[seed2%3],2);
  for(let i=0;i<9;i++){const x=-46+rnd()*84,t=3+rnd()*18;K.tube(root,[[x,t,-52.6],[x+.5,t+4,-52.2],[x-.3,t+8,-52.4]],.06,new T.Color(0x171310).getHex(),12);}
  K.rockMass(root,60,6,-86,26,17,16,17.7,[0x2f3a3c,0x46504b,0x232c2d],3);
+ // 夜景的密度不靠调亮参数：暗面上的起伏过不了「相邻灰阶差>18」这道边阈，
+ // 实测把雾、灯、水面浪幅都拉满，密度只从 9.5% 到 10.3%。能造边的只有真光源与轮廓，
+ // 所以这里加的是江上渔舟（灯+水面反光）和第三道山脊。
+ const farBoat=(x,z,s,rot)=>{
+  const g=K.group(root,x,.25,z);g.rotation.y=rot;g.scale.setScalar(s);
+  K.box(g,0,0,0,2.9,.2,.85,M.woodDark);
+  K.box(g,-.35,.34,0,1.1,.5,.72,M.deck);
+  K.cyl(g,1.05,.72,0,.035,.045,1.5,M.woodDark,8);
+  K.lantern(g,1.05,1.05,0,.3);
+  const glow=K.waterGlow(0xff9c58,3.6,2.1,.12);glow.position.set(x,.06,z);
+  return g;
+ };
+ for(const [x,z,s,rot] of [[-24,-36,.8,.5],[-6,-30,.7,-.4],[18,-34,.75,.9],[30,-41,.65,.2]])farBoat(x,z,s,rot);
+ // 左岸一块大暗岩占掉画面近三分之一且没有任何光，加一处岸火把它的面包出层次
+ const bankFire=K.group(root,-26,1.4,-14);
+ K.box(bankFire,0,0,0,.7,.5,.5,M.stone);
+ K.lantern(bankFire,0,.62,0,.42);
+ const bankGlow=K.waterGlow(0xff8c4a,5.2,3.0,.13);bankGlow.position.set(-24,.06,-13);
+ mountain(210,17,8.3,0x14252f,-118);
+ for(const [px,pz,ps] of [[-36,-55,1.7],[-24,-57,1.5],[-4,-55.5,1.6],[16,-56.5,1.5],[38,-55,1.6]])K.pine(root,px,20.2+rnd()*1.6,pz,ps);
  const insc=K.inscription('赤壁');
  if(insc){insc.position.set(-10,11.5,-52.2);insc.rotation.y=.02;insc.scale.setScalar(.62);}
  const inscGlow=new T.Sprite(new T.SpriteMaterial({map:K.textures.glowTex,color:0xff6a3c,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,fog:false}));
@@ -155,7 +175,7 @@ window.buildScene=function(ctx){
  if(sun.shadow){sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-30;sun.shadow.camera.right=30;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;sun.shadow.camera.near=10;sun.shadow.camera.far=220;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;}
  sun.target.position.set(-2,1,0);root.add(sun.target);
  hemi.color.set(0x47657e);hemi.groundColor.set(0x0a1214);hemi.intensity=.85;
- const rim=new T.DirectionalLight(0x8fb6cf,.5);rim.position.set(24,16,34);root.add(rim);
+ const rim=new T.DirectionalLight(0x8fb6cf,1.5);rim.position.set(24,16,34);root.add(rim);
  const fill=new T.DirectionalLight(0xffc994,.32);fill.position.set(-2,5,20);root.add(fill);
  if(scene&&scene.fog){scene.fog.color.set(0x0a161e);scene.fog.near=26;scene.fog.far=170;}
  const targets=[{target:[-1,4.5,-8],distance:30,azimuth:.06,polar:1.52},{target:[-.9,1.5,3],distance:10,azimuth:.5,polar:1.43},{target:[0,8,-40],distance:75,azimuth:.1,polar:1.54},{target:[-.5,1.3,2.9],distance:8.4,azimuth:.02,polar:1.5},{target:[1.2,1.3,2.9],distance:8.0,azimuth:.5,polar:1.5},{target:[-8,13,-52],distance:70,azimuth:.14,polar:1.46},{target:[0,2,-22],distance:30,azimuth:.15,polar:1.54},{target:[-1,3,-2],distance:24,azimuth:.3,polar:1.42}];

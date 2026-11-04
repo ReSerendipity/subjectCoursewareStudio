@@ -16,7 +16,7 @@ function replace(source,old,next){if(!source.includes(old))throw new Error('Miss
  app=replace(app,'sun.position.set(-20,35,18)','sun.position.set(-14,20,13)');
  app=replace(app,'sun.shadow.mapSize.set(2048,2048)','sun.shadow.mapSize.set(2048,2048);renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true');
  app=replace(app,'left:-35,right:35,top:35,bottom:-35','left:-24,right:24,top:22,bottom:-22');
- app=replace(app,'new T.DirectionalLight(0xc0dbff,0.7)','new T.DirectionalLight(0x8fc9ff,.5)');
+ app=replace(app,'new T.DirectionalLight(0xc0dbff,0.7)','new T.DirectionalLight(0x8fc9ff,1.4)');
  app=replace(app,"const envImages=[];","const envTarget=window.createSyntaxEnvironment(T,renderer);const envImages=[];");
  app=replace(app,"const pmrem=new T.PMREMGenerator(renderer);const envTarget=pmrem.fromCubemap(env);scene.environment=envTarget.texture;pmrem.dispose();env.dispose();","if(envTarget)scene.environment=envTarget.texture;");
  app=replace(app,'const desired={target:','const post=window.createPost(renderer,scene,camera);\nconst desired={target:');
