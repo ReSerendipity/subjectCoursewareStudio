@@ -56,8 +56,9 @@ function sheetOf(dir, cell, quant) {
 }
 
 const items = rows.map(l => {
-  const cn = ID[l.cn.replace('高中', '')] ? l.cn.replace('高中', '') : l.cn;
-  const key = cn;
+  /* 目录名与图片名都从台账字段派生：原先靠中文名硬映射表，加一科就漏一次，
+     漏了不报错，只是那一科静默消失（和学科清单分散六个工具是同一个病根） */
+  const key = l.cn.replace('高中', '');
   const v = l.visual || {}, vr = va.rows.find(r => r.cn === key) || {}, lr = la.rows.find(r => r.cn === key) || {};
   const d = med(vr.dens || [0]);
   return {

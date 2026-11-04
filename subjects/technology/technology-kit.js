@@ -16,16 +16,16 @@ window.createTechKit = function (T) {
     return t;
   }
   const TEX = {};
-  TEX.bench = tex(512, (x, s) => { x.fillStyle = '#8b95a1'; x.fillRect(0, 0, s, s); for (let i = 0; i < 2600; i++) { x.fillStyle = 'rgba(' + (190 + rnd() * 60 | 0) + ',' + (200 + rnd() * 55 | 0) + ',210,' + (.02 + rnd() * .05) + ')'; x.fillRect(rnd() * s, rnd() * s, 1 + rnd() * 3, 1); } for (let i = 0; i < 40; i++) { x.strokeStyle = 'rgba(120,140,155,.16)'; x.lineWidth = .6; x.beginPath(); x.moveTo(0, i * 13 + rnd() * 3); x.lineTo(s, i * 13 + rnd() * 3); x.stroke(); } }, 2, 2);
-  TEX.steel = tex(512, (x, s) => { x.fillStyle = '#7c8893'; x.fillRect(0, 0, s, s); for (let i = 0; i < 900; i++) { const y = rnd() * s; x.strokeStyle = 'rgba(' + (205 + rnd() * 50 | 0) + ',' + (215 + rnd() * 40 | 0) + ',230,' + (.03 + rnd() * .07) + ')'; x.lineWidth = .8; x.beginPath(); x.moveTo(0, y); x.lineTo(s, y + (rnd() - .5) * 6); x.stroke(); } for (let i = 0; i < 26; i++) { x.fillStyle = 'rgba(60,72,82,.22)'; x.fillRect(rnd() * s, 0, 2, s); } }, 3, 3);
+  TEX.bench = tex(512, (x, s) => { x.fillStyle = '#98a2ad'; x.fillRect(0, 0, s, s); for (let i = 0; i < 5; i++) { x.fillStyle = 'rgba(58,68,78,.35)'; x.fillRect(0, i * 104, s, 4); } for (let i = 0; i < 2600; i++) { x.fillStyle = 'rgba(' + (190 + rnd() * 60 | 0) + ',' + (200 + rnd() * 55 | 0) + ',210,' + (.02 + rnd() * .05) + ')'; x.fillRect(rnd() * s, rnd() * s, 1 + rnd() * 3, 1); } for (let i = 0; i < 40; i++) { x.strokeStyle = 'rgba(120,140,155,.16)'; x.lineWidth = .6; x.beginPath(); x.moveTo(0, i * 13 + rnd() * 3); x.lineTo(s, i * 13 + rnd() * 3); x.stroke(); } }, 2, 2);
+  TEX.steel = tex(512, (x, s) => { x.fillStyle = '#7c8893'; x.fillRect(0, 0, s, s); for (let i = 0; i < 1500; i++) { const y = rnd() * s; x.strokeStyle = 'rgba(' + (215 + rnd() * 40 | 0) + ',' + (225 + rnd() * 30 | 0) + ',240,' + (.05 + rnd() * .1) + ')'; x.lineWidth = .9; x.beginPath(); x.moveTo(0, y); x.lineTo(s, y + (rnd() - .5) * 6); x.stroke(); } x.strokeStyle = '#4b5661'; x.lineWidth = 3; for (let i = 0; i < 26; i++) { const xx = rnd() * s; x.beginPath(); x.moveTo(xx, 0); x.lineTo(xx, s); x.stroke(); } x.fillStyle = '#39434d'; for (let i = 0; i < 18; i++) { x.beginPath(); x.arc((i % 6) * 88 + 40, (i / 6 | 0) * 176 + 40, 5, 0, 7); x.fill(); } }, 3, 3);
   TEX.dark = tex(512, (x, s) => { x.fillStyle = '#39434c'; x.fillRect(0, 0, s, s); for (let i = 0; i < 1800; i++) { x.fillStyle = 'rgba(' + (90 + rnd() * 70 | 0) + ',' + (100 + rnd() * 70 | 0) + ',' + (115 + rnd() * 70 | 0) + ',' + (.03 + rnd() * .06) + ')'; x.fillRect(rnd() * s, rnd() * s, 1 + rnd() * 4, 1 + rnd() * 2); } }, 3, 3);
-  TEX.wall = tex(512, (x, s) => { x.fillStyle = '#7f8b96'; x.fillRect(0, 0, s, s); for (let i = 0; i < 8; i++) { x.fillStyle = 'rgba(50,60,70,.16)'; x.fillRect(0, i * 64, s, 3); } for (let i = 0; i < 1400; i++) { x.fillStyle = 'rgba(210,225,235,' + (.02 + rnd() * .04) + ')'; x.fillRect(rnd() * s, rnd() * s, 2, 1); } }, 3, 2);
+  TEX.wall = tex(512, (x, s) => { x.fillStyle = '#8895a0'; x.fillRect(0, 0, s, s); for (let i = 0; i < 4; i++) { x.fillStyle = i % 2 ? '#7e8b96' : '#8d9aa5'; x.fillRect(0, i * 128, s, 128); } x.strokeStyle = '#414d57'; x.lineWidth = 5; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(0, i * 128); x.lineTo(s, i * 128); x.stroke(); } for (let i = 0; i < 4; i++) { const yy = i * 128 + 64; x.beginPath(); x.moveTo(i % 2 ? 0 : s / 2, yy - 64); x.lineTo(i % 2 ? 0 : s / 2, yy + 64); x.stroke(); } x.fillStyle = '#3f4a54'; for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { x.beginPath(); x.arc(64 + j * 384, i * 128 + 22, 5, 0, 7); x.fill(); } for (let i = 0; i < 2200; i++) { x.fillStyle = 'rgba(215,228,238,' + (.03 + rnd() * .06) + ')'; x.fillRect(rnd() * s, rnd() * s, 2, 1); } for (let i = 0; i < 26; i++) { x.fillStyle = 'rgba(46,54,60,' + (.05 + rnd() * .09) + ')'; x.fillRect(rnd() * s, rnd() * s, 1 + rnd() * 3, 20 + rnd() * 60); } }, 3, 2);
   TEX.water = tex(512, (x, s) => { const g = x.createLinearGradient(0, 0, 0, s); g.addColorStop(0, '#9fd4e8'); g.addColorStop(1, '#2b6d86'); x.fillStyle = g; x.fillRect(0, 0, s, s); for (let i = 0; i < 90; i++) { x.strokeStyle = 'rgba(230,250,255,' + (.05 + rnd() * .12) + ')'; x.lineWidth = .6 + rnd() * 1.6; x.beginPath(); const y = rnd() * s; x.moveTo(0, y); for (let px = 0; px <= s; px += 16) x.lineTo(px, y + Math.sin(px * .05 + i) * 4); x.stroke(); } }, 1, 1);
   TEX.panel = tex(512, (x, s) => { x.fillStyle = '#1d2630'; x.fillRect(0, 0, s, s); x.fillStyle = '#0a1014'; x.fillRect(28, 34, s - 56, 150); x.strokeStyle = '#5d7488'; x.lineWidth = 4; x.strokeRect(28, 34, s - 56, 150); x.fillStyle = '#7ef0c8'; x.font = 'bold 92px monospace'; x.fillText(' 60.0', 46, 140); x.fillStyle = '#c8d6e2'; x.font = 'bold 34px sans-serif'; x.fillText('PV / SV  ℃', 46, 178); for (let i = 0; i < 4; i++) { x.fillStyle = i === 0 ? '#e8a13c' : '#33414f'; x.beginPath(); x.arc(90 + i * 92, 250, 26, 0, 7); x.fill(); } x.fillStyle = '#8fa6ba'; x.font = '22px sans-serif'; ['SET', '▲', '▼', 'RUN'].forEach((t, i) => x.fillText(t, 68 + i * 92, 300)); x.strokeStyle = '#46566a'; x.lineWidth = 3; x.strokeRect(14, 14, s - 28, s - 28); }, 1, 1);
   TEX.scale = tex(512, (x, s) => { x.fillStyle = '#eef4f8'; x.fillRect(0, 0, s, s); x.strokeStyle = '#2b4256'; x.fillStyle = '#2b4256'; x.font = 'bold 26px sans-serif'; for (let i = 0; i <= 10; i++) { const y = 24 + i * (s - 48) / 10; const long = i % 2 === 0; x.lineWidth = long ? 4 : 2; x.beginPath(); x.moveTo(long ? 60 : 92, y); x.lineTo(s - 40, y); x.stroke(); if (long) x.fillText(String(100 - i * 10), 8, y + 9); } x.lineWidth = 5; x.strokeRect(6, 6, s - 12, s - 12); }, 1, 1);
   TEX.dial = tex(256, (x, s) => { x.fillStyle = '#f4f7f9'; x.fillRect(0, 0, s, s); x.strokeStyle = '#28404f'; x.lineWidth = 3; x.beginPath(); x.arc(s / 2, s / 2, s / 2 - 14, 0, 7); x.stroke(); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; x.lineWidth = i % 3 === 0 ? 5 : 2; x.beginPath(); x.moveTo(s / 2 + Math.cos(a) * (s / 2 - 20), s / 2 + Math.sin(a) * (s / 2 - 20)); x.lineTo(s / 2 + Math.cos(a) * (s / 2 - 34), s / 2 + Math.sin(a) * (s / 2 - 34)); x.stroke(); } x.fillStyle = '#c2564f'; x.beginPath(); x.moveTo(s / 2 - 6, s / 2 + 8); x.lineTo(s / 2 + 6, s / 2 + 8); x.lineTo(s / 2, 34); x.fill(); }, 1, 1);
   TEX.hazard = tex(256, (x, s) => { x.fillStyle = '#f5d049'; x.fillRect(0, 0, s, s); x.fillStyle = '#1b1b1b'; x.beginPath(); x.moveTo(s / 2, 40); x.lineTo(s - 44, s - 56); x.lineTo(44, s - 56); x.closePath(); x.fill(); x.fillStyle = '#f5d049'; x.font = 'bold 96px sans-serif'; x.fillText('!', s / 2 - 17, s - 78); x.strokeStyle = '#2b2b2b'; x.lineWidth = 8; x.strokeRect(6, 6, s - 12, s - 12); }, 1, 1);
-  TEX.grain = tex(256, (x, s) => { x.fillStyle = '#4a545e'; x.fillRect(0, 0, s, s); for (let i = 0; i < 1600; i++) { x.fillStyle = 'rgba(' + (120 + rnd() * 70 | 0) + ',' + (130 + rnd() * 70 | 0) + ',' + (140 + rnd() * 70 | 0) + ',' + (.03 + rnd() * .05) + ')'; x.fillRect(rnd() * s, rnd() * s, 1 + rnd() * 2, 1 + rnd() * 2); } x.strokeStyle = 'rgba(30,38,44,.5)'; x.lineWidth = 3; x.beginPath(); x.moveTo(0, s / 2); x.lineTo(s, s / 2); x.moveTo(s / 2, 0); x.lineTo(s / 2, s); x.stroke(); }, 6, 6);
+  TEX.grain = tex(256, (x, s) => { x.fillStyle = '#525d67'; x.fillRect(0, 0, s, s); for (let i = 0; i < 2600; i++) { x.fillStyle = 'rgba(' + (120 + rnd() * 70 | 0) + ',' + (130 + rnd() * 70 | 0) + ',' + (140 + rnd() * 70 | 0) + ',' + (.03 + rnd() * .05) + ')'; x.fillRect(rnd() * s, rnd() * s, 1 + rnd() * 2, 1 + rnd() * 2); } x.strokeStyle = 'rgba(24,30,36,.72)'; x.lineWidth = 5; x.beginPath(); x.moveTo(0, s / 2); x.lineTo(s, s / 2); x.moveTo(s / 2, 0); x.lineTo(s / 2, s); x.stroke(); }, 6, 6);
   TEX.label = tex(512, (x, s) => { x.fillStyle = '#f7fbfd'; x.fillRect(0, 0, s, s); x.strokeStyle = '#2b4256'; x.lineWidth = 6; x.strokeRect(10, 10, s - 20, s - 20); x.fillStyle = '#12242f'; x.font = 'bold 44px sans-serif'; x.fillText('闭环控制', 60, 120); x.font = '30px sans-serif'; x.fillText('给定 → 比较 → 执行', 46, 190); x.fillText('→ 被控对象 → 检测', 46, 240); x.fillText('→ 反馈', 46, 290); x.fillStyle = '#c2564f'; x.fillRect(46, 330, s - 92, 8); }, 1, 1);
 
   const M = {
@@ -65,6 +65,34 @@ window.createTechKit = function (T) {
   const bolt = (p, x, y, z, r = .06) => { const m = cyl(p, x, y, z, r, r, r * 2.4, M.brass, 6, 0); return m; };
   const strut = (p, a, b, r = .04, mat = M.dark) => { const d = new T.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const len = d.length(); const m = mesh(p, cached('cyl|10', () => new T.CylinderGeometry(1, 1, 1, 10)), mat, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]); m.scale.set(r, len, r); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); return m; };
 
+  /* 器材铭牌：真实实验台每样器件都挂牌，教学上它顺带解决"这是谁"的问题，
+     像素上它给暗色金属面提供高频边缘——这是本轮密度补上去的主力之一 */
+  const plateCache = new Map();
+  function nameplate(p, text, sub, x, y, z, ry = 0) {
+    const key = text + '|' + (sub || '');
+    if (!plateCache.has(key)) {
+      plateCache.set(key, tex(256, (x2, s) => {
+        x2.fillStyle = '#dfe7ec'; x2.fillRect(0, 0, s, s);
+        x2.strokeStyle = '#37505f'; x2.lineWidth = 6; x2.strokeRect(8, 8, s - 16, s - 16);
+        x2.fillStyle = '#12242f'; x2.font = 'bold 40px sans-serif'; x2.fillText(text, 22, 66);
+        if (sub) { x2.font = '26px sans-serif'; x2.fillStyle = '#3d5566'; x2.fillText(sub, 22, 112); }
+        x2.fillStyle = '#8a9aa6'; for (let i = 0; i < 4; i++) { x2.beginPath(); x2.arc(20 + (i % 2) * (s - 40), 20 + (i > 1 ? s - 40 : 0), 5, 0, 7); x2.fill(); }
+        x2.fillStyle = '#5c6d78'; x2.fillRect(22, s - 52, s - 44, 6);
+      }, 1, 1));
+    }
+    const mat = new T.MeshStandardMaterial({ map: plateCache.get(key), color: 0xffffff, roughness: .72, metalness: .1 });
+    const m = plate(p, .5, .34, mat, [x, y, z], [0, ry, 0]);
+    m.castShadow = false; return m;
+  }
+  function pipeRun(p, y, z, from, to, r, mat) {
+    const g = group(p, 0, 0, 0);
+    tube(g, [[from, y, z], [(from + to) / 2, y + .12, z], [to, y, z]], r, mat, 28);
+    for (let x = from + 1; x < to; x += 1.6) {
+      box(g, x, y - .02, z, .1, .3, .34, M.dark);
+      bolt(g, x, y + .13, z + .18, .028);
+    }
+    return g;
+  }
   function build(root) {
     rootRef = root;
     const g = new T.Group(); g.name = 'tech-apparatus'; root.add(g);
@@ -184,6 +212,73 @@ window.createTechKit = function (T) {
     sph(th, 0, .04, 0, .09, M.copper);
     cyl(th, 0, .5, 0, .014, .014, .9, M.hazard, 12);
     box(th, 0, 1.06, 0, .3, .1, .06, M.dark);
+    /* 中景密度：墙上的管线排与桥架、每台器件一块铭牌、备件架与落地支架。
+       上一版第 3/6 段的近景基本落在平整灰墙与灰盒上，就是缺这一层。 */
+    pipeRun(g, 6.6, -8.4, -6.4, 5.4, .1, M.copper);
+    pipeRun(g, 7.2, -8.4, -6.4, 5.4, .08, M.steel);
+    pipeRun(g, 7.8, -8.4, -6.4, 5.4, .12, M.rubber);
+    const tray = group(g, 0, 5.9, -7.9);
+    box(tray, 0, 0, 0, 11.2, .1, .5, M.dark);
+    box(tray, 0, .18, -.24, 11.2, .28, .06, M.steel);
+    box(tray, 0, .18, .24, 11.2, .28, .06, M.steel);
+    for (let i = -5; i <= 5; i++) { box(tray, i * 1.02, .06, 0, .08, .06, .42, M.rubber); }
+    tube(tray, [[-5.2, .1, 0], [-2.4, .1, .06], [.6, .1, -.05], [3.4, .1, .04], [5.4, .1, 0]], .05, M.rubber, 48);
+    tube(tray, [[-5.2, .2, .1], [-1.8, .2, -.04], [1.4, .2, .08], [5.2, .2, -.02]], .04, M.plastic, 48);
+    nameplate(g, '被控对象', '恒温水槽 2 L · PT100', -1.6, 4.62, 1.3, 0);
+    nameplate(g, '执行器', '加热棒 1200 W', .4, 5.02, 1.24, 0);
+    nameplate(g, '检测装置', '铂电阻三线制', -2.62, 4.9, 1.28, 0);
+    nameplate(g, '控制器', 'PID 仪表 · 回差可调', 3.0, 4.42, .06, 0);
+    nameplate(g, '固态继电器', 'SSR 40 A · 带散热片', 3.0, 4.1, -2.32, 0);
+    nameplate(g, '干扰入口', '冷水补给 · 阀门开度', -3.62, 4.62, -1.44, .3);
+    const shelf = group(g, -5.6, 3.16, -2.2); shelf.name = 'spare-shelf';
+    for (let i = 0; i < 3; i++) box(shelf, 0, .3 + i * .62, 0, 1.7, .07, 1.0, M.steel);
+    for (const x of [-.78, .78]) for (let i = 0; i < 4; i++) box(shelf, x, .3 + i * .62 - .3, 0, .07, 2.1, .07, M.dark);
+    for (let i = 0; i < 4; i++) cyl(shelf, -.5 + i * .34, .52, .1, .09, .09, .3, M.glass, 20);
+    for (let i = 0; i < 3; i++) box(shelf, -.45 + i * .45, 1.14, -.1, .3, .14, .3, M.plastic);
+    sph(shelf, .5, 1.2, .2, .1, M.copper);
+    box(shelf, -.3, 1.76, 0, .8, .12, .5, M.brass);
+    const stand = group(g, 5.4, 0, 1.2); stand.name = 'floor-stand';
+    cyl(stand, 0, .05, 0, .5, .6, .1, M.dark, 24, 0);
+    cyl(stand, 0, 1.5, 0, .07, .07, 2.9, M.steel, 16, 0);
+    box(stand, 0, 3.0, 0, .9, .08, .6, M.dark);
+    cyl(stand, 0, 3.2, 0, .22, .22, .3, M.glass, 22, 0);
+    cyl(stand, 0, 3.06, 0, .18, .18, .06, M.water, 22, 0);
+    for (let i = 0; i < 3; i++) strut(stand, [0, .3, 0], [Math.cos(i * 2.09) * .45, .1, Math.sin(i * 2.09) * .45], .03);
+    const board = group(g, 0, 6.9, -8.45); board.name = 'wall-board';
+    plate(board, 4.6, 2.2, M.label, [0, 0, .02], [0, 0, 0]).castShadow = false;
+    box(board, 0, 0, -.04, 4.8, 2.4, .08, M.dark);
+    for (let i = 0; i < 4; i++) bolt(board, -2.2 + i * 1.47, 1.05, .02, .04);
+    /* 第二层中景：上一轮加了铭牌与管排，密度只从 32% 到 37%——因为画面里最大的三块
+       平面（水槽侧板、背墙、台面）仍是整片纯色。这一轮专门打这三块。 */
+    const shell = group(g, -1.6, 3.16, -1); shell.name = 'tank-detail';
+    for (let i = 0; i < 5; i++) box(shell, -1.66, .5 + i * .3, -.6 + i * .3, .06, .22, 2.2, M.steel);
+    for (let i = 0; i < 6; i++) bolt(shell, -1.66, .2 + i * .32, -1.1 + i * .02, .035);
+    for (const x of [-.9, 0, .9]) box(shell, x, 1.9, .0, .5, .06, 2.2, M.dark);
+    cyl(shell, 1.4, .3, 1.1, .07, .07, .5, M.brass, 12);
+    box(shell, 1.4, .58, 1.28, .3, .06, .06, M.hazard);
+    tube(shell, [[1.4, .3, 1.34], [1.9, .3, 1.6], [2.4, .18, 1.8]], .06, M.copper, 24);
+    const wall = group(g, 0, 0, -8.5); wall.name = 'wall-detail';
+    for (const x of [-4.2, 4.2]) box(wall, x, 5.2, .12, .3, 6.4, .12, M.dark);
+    box(wall, 0, 2.0, .1, 11.6, .16, .14, M.steel);
+    for (let i = -5; i <= 5; i++) box(wall, i * 1.05, 2.0, .18, .06, .2, .06, M.brass);
+    for (const x of [-2.6, 2.6]) {
+      box(wall, x, 3.4, .14, .5, .62, .16, M.plastic);
+      plate(wall, .34, .44, M.scale, [x, 3.4, .24], [0, 0, 0]).castShadow = false;
+      for (let i = 0; i < 2; i++) cyl(wall, x - .1 + i * .2, 3.28, .26, .035, .035, .06, M.brass, 10);
+    }
+    box(wall, -5.0, 3.0, .2, .28, .9, .22, M.hazard);
+    cyl(wall, -5.0, 3.6, .3, .09, .09, .5, M.dark, 12);
+    strut(wall, [-5.0, 3.9, .3], [-5.0, 4.3, .12], .03, M.steel);
+    const top2 = group(g, 0, 3.16, -1); top2.name = 'bench-top';
+    plate(top2, 5.4, 2.2, M.grain, [-2.9, .02, .9], [-Math.PI / 2, 0, 0]).castShadow = false;
+    for (let i = 0; i < 9; i++) box(top2, -4.6 + i * .34, .04, 1.5, .26, .02, .26, M.steel);
+    tube(top2, [[3.4, .12, 1.3], [3.9, .16, 1.1], [4.4, .12, .9]], .05, M.steel, 20);
+    box(top2, 4.0, .1, .4, .5, .06, .34, M.plastic);
+    for (let i = 0; i < 3; i++) box(top2, 3.86 + i * .14, .16, .4, .1, .06, .28, M.brass);
+    cyl(top2, 4.9, .26, -1.6, .18, .14, .44, M.glass, 22);
+    cyl(top2, 4.9, .12, -1.6, .16, .16, .16, M.water, 22);
+    box(top2, -4.9, .09, 1.2, .9, .05, .64, M.plastic);
+    for (let i = 0; i < 5; i++) box(top2, -5.2 + i * .16, .14, 1.2, .12, .02, .5, M.steel);
     return { group: g, M, TEX, tank, water, heater, rod, ssr, probe, ctrl, led, stir, rotor, inlet, wheel, loop, pulse, pulse2, back, sideL, sideR, floor, top };
   }
   return { build, T, M, TEX, rnd, group, box, cyl, sph, torus, tube, plate, bolt, strut };

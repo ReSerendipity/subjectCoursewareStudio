@@ -234,6 +234,12 @@ Three moves, each a throwaway browser or vm experiment, reverted afterwards:
     9.5%→10.3%, and adding four lit fishing boats plus a third ridge moved it 8.6%→8.8%.
     Do not set "x% of chemistry" as an acceptance target for a night subject — use
     near-black plus the eye, and say plainly that the density column is not comparable.
+    **And on a bright subject, adding objects is the weak lever.** For 通用技术 the first
+    enrichment pass (nameplates, pipe runs, cable tray, spare shelf, reframed stages) moved
+    density 11.1%→13.5%; the *second* pass, which only drew seams, rivet rows and grime into
+    the wall and bench textures, took it to 17.1% — 49% of chemistry. Density is paid for by
+    the largest flat surfaces, so find them first (the band scan shows who occupies the
+    screen) and give those materials local contrast, before modelling anything new.
 12. **Hash guards rot.** `protected.json` recorded the originals at import time; after
     legitimate, ledger-approved rebuilds it reports them as tampered (英文's verify failed
     on 化学/语文 for exactly this reason). Refresh only through

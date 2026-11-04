@@ -11,10 +11,12 @@ window.buildScene = function ({ THREE: T, root, label, scene, sun, hemi }) {
   const targets = [
     { target: [0, 3.6, -1], distance: 12.4, azimuth: .42, polar: 1.32 },
     { target: [-1.6, 4.0, -1], distance: 9.2, azimuth: .18, polar: 1.24 },
-    { target: [-2.6, 4.2, -.6], distance: 5.6, azimuth: -.5, polar: 1.16 },
+    /* 第 3、6 段原先贴着墙拍，画面里只有灰墙与灰盒——机位后拉并侧移，
+       让器件、铭牌、管线与墙上板报同时进框 */
+    { target: [-2.2, 4.0, -.2], distance: 7.4, azimuth: -.72, polar: 1.24 },
     { target: [3.0, 4.4, -.4], distance: 5.4, azimuth: .3, polar: 1.28 },
     { target: [.6, 4.6, -.6], distance: 7.6, azimuth: .72, polar: 1.18 },
-    { target: [-3.4, 4.2, -1.2], distance: 6.8, azimuth: -.86, polar: 1.3 },
+    { target: [-3.2, 3.9, -.8], distance: 8.6, azimuth: -.92, polar: 1.26 },
     { target: [0, 4.2, -1], distance: 11.2, azimuth: .1, polar: 1.06 }
   ];
 

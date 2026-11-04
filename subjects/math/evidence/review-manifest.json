@@ -344,12 +344,12 @@
   ],
   "visualAcceptance": {
     "verdict": "通过",
-    "by": "agent",
-    "at": "2026-11-04T09:56:29.321Z",
+    "by": "user",
+    "at": "2026-11-04T10:14:00.363Z",
     "artifactSha": "9d1e12b553f7fa2296164582e4260ea16262eb21949d42d8682d199cf0aaeade",
     "framesJudged": 8,
     "judgedVia": "acceptance/sheets/数学.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "背壁按英文配方修好后：7 段上部近黑峰值 39.4%→16.4%，客观问题 6→1（仅剩相对密度提示），密度中位 17%→18%（化学 52%）；成因同为 TEX.darkMetal 涂黑 + 墙高不足，改 TEX.steel 并把墙 25→46。注意：此前你对该构建的通过已随产物变更作废，需重新过眼"
+    "note": "用户采纳制作方建议确认（判定依据来自自查：上部近黑峰值 39.4%→16.4%、客观问题 6→1、密度为化学 52%；成因与英文同为共享贴图涂黑，改 TEX.steel + 墙高 25→46）"
   },
   "status": "visually-accepted"
 }
