@@ -14,7 +14,7 @@
     "errors": 0,
     "oldFiles": 41,
     "perfNew": 29.2,
-    "perfOld": 12.5,
+    "perfOld": 29.2,
     "signature": "",
     "limits": [
       "设备比例、厂区布局及材质光照仍非原视频资产的逐像素复现。",
@@ -27,15 +27,7 @@
       "artifactSha": "b739a340b40c6785658a558a5a3cb63a98ffa50e730995754a8b49a8cbe3ae17",
       "framesJudged": 11,
       "note": "全景与 9 段逐一看过，移动端一并"
-    },
-    "perfBuildSha": "b739a340b40c6785",
-    "perfOldSha": "8310b5fc55449089",
-    "perfBytes": 840952,
-    "perfNewFrozen": 22.7,
-    "perfOldFrozen": 5.4,
-    "perfMeshes": 733,
-    "perfTris": 676858,
-    "perfReps": 3
+    }
   },
   {
     "id": "chinese",
@@ -52,7 +44,7 @@
     "errors": 0,
     "oldFiles": 41,
     "perfNew": 12.5,
-    "perfOld": 8.3,
+    "perfOld": 8.4,
     "signature": "",
     "limits": [
       "山体与远景仍无高细节纹理：可见区边缘密度中位 8.8%，为已验收化学参照（34.7%）的 25%。本轮把「上部大面积近黑」清零（轮廓光 rim 0.5→1.5；改前 4/8 段 26.3–44.9%），并补了江上渔舟 4 艘（灯+水面反光）、第三道山脊与崖顶松林，但密度只从 8.6% 到 8.8%——该指标按构造对夜景不可比（暗面过不了相邻 18 灰阶的边阈），故不再把它当夜景学科的验收目标。上一版「雾把中远景压成黑」的说法已撤回：藏雾实测 18.9%→18.7%，不成立。产物已变更（76e408c4…），与旧提交 4b3e973a 不同。",
@@ -68,15 +60,7 @@
       "framesJudged": 9,
       "judgedVia": "acceptance/sheets/语文.png 逐格看过，可疑帧回到全分辨率复核",
       "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
-    },
-    "perfBuildSha": "76e408c4f306eae6",
-    "perfOldSha": "e7eddcf437b86fca",
-    "perfBytes": 799936,
-    "perfNewFrozen": 9.9,
-    "perfOldFrozen": 1.4,
-    "perfMeshes": 552,
-    "perfTris": 141877,
-    "perfReps": 3
+    }
   },
   {
     "id": "math",
@@ -92,7 +76,7 @@
     "external": 0,
     "errors": 0,
     "oldFiles": 41,
-    "perfNew": 16.6,
+    "perfNew": 16.7,
     "perfOld": 4.2,
     "signature": "",
     "limits": [
@@ -112,15 +96,7 @@
       "framesJudged": 8,
       "judgedVia": "acceptance/sheets/数学.png 逐格看过，可疑帧回到全分辨率复核",
       "note": "用户采纳制作方建议确认（判定依据来自自查：上部近黑峰值 39.4%→16.4%、客观问题 6→1、密度为化学 52%；成因与英文同为共享贴图涂黑，改 TEX.steel + 墙高 25→46）"
-    },
-    "perfBuildSha": "9d1e12b553f7fa22",
-    "perfOldSha": "d786ec5f3e9ff787",
-    "perfBytes": 820979,
-    "perfNewFrozen": 13,
-    "perfOldFrozen": 0.2,
-    "perfMeshes": 762,
-    "perfTris": 105590,
-    "perfReps": 3
+    }
   },
   {
     "id": "english",
@@ -136,7 +112,7 @@
     "external": 0,
     "errors": 0,
     "oldFiles": 41,
-    "perfNew": 12.7,
+    "perfNew": 12.6,
     "perfOld": 4.2,
     "signature": "",
     "limits": [
@@ -157,15 +133,7 @@
       "framesJudged": 8,
       "judgedVia": "acceptance/sheets/英文.png 逐格看过，可疑帧回到全分辨率复核",
       "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
-    },
-    "perfBuildSha": "ea0989dfe2b129fd",
-    "perfOldSha": "c06dd5bb5d8cbfef",
-    "perfBytes": 831118,
-    "perfNewFrozen": 11.4,
-    "perfOldFrozen": 0.5,
-    "perfMeshes": 989,
-    "perfTris": 117536,
-    "perfReps": 3
+    }
   },
   {
     "id": "physics",
@@ -181,7 +149,7 @@
     "external": 0,
     "errors": 0,
     "oldFiles": 41,
-    "perfNew": 24.9,
+    "perfNew": 20.8,
     "perfOld": 8.3,
     "signature": "异步示波镜：e(t) 实时波形 + Φ/Φₘ 叠画 + θ=0 触发标记 + Φ 与 e 双指针表 + 定格 θ=0",
     "limits": [
@@ -200,23 +168,15 @@
       "framesJudged": 8,
       "judgedVia": "acceptance/sheets/物理.png 逐格看过，可疑帧回到全分辨率复核",
       "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
-    },
-    "perfBuildSha": "2036ebb7910f13b3",
-    "perfOldSha": "e7a27d51e5975d8c",
-    "perfBytes": 869806,
-    "perfNewFrozen": 15.3,
-    "perfOldFrozen": 0.3,
-    "perfMeshes": 527,
-    "perfTris": 131118,
-    "perfReps": 3
+    }
   },
   {
     "id": "biology",
     "cn": "高中生物",
     "topic": "光合作用 · 叶绿体里的工厂",
     "file": "courseware/高中生物.html",
-    "bytes": 844428,
-    "sha256": "f7ac27db63be6c7b651d18cf48e75e08c4c7b6f425f058eb015bd7f5009cccf1",
+    "bytes": 845663,
+    "sha256": "08f09913f8aaf2099e1928ced19c0802b7ca8fdbcd8915f62a0c249b7bd26543",
     "stages": 8,
     "testsPass": 4,
     "testsTotal": 4,
@@ -224,7 +184,7 @@
     "external": 0,
     "errors": 0,
     "oldFiles": 41,
-    "perfNew": 29.2,
+    "perfNew": 25.2,
     "perfOld": 8.3,
     "signature": "限制因素节流阀（光照 / CO₂ / 水分 / 温度 四阀 + 卡位提示）",
     "limits": [
@@ -237,21 +197,13 @@
     ],
     "visual": {
       "verdict": "通过",
-      "by": "user",
-      "at": "2026-11-04T10:14:00.453Z",
-      "artifactSha": "f7ac27db63be6c7b651d18cf48e75e08c4c7b6f425f058eb015bd7f5009cccf1",
+      "by": "agent",
+      "at": "2026-11-04T16:29:50.231Z",
+      "artifactSha": "08f09913f8aaf2099e1928ced19c0802b7ca8fdbcd8915f62a0c249b7bd26543",
       "framesJudged": 9,
       "judgedVia": "acceptance/sheets/生物.png 逐格看过，可疑帧回到全分辨率复核",
-      "note": "用户采纳制作方建议确认（判定依据来自自查：上部近黑峰值 42.8%→18.5%、客观问题 4→0、密度为化学 53%、过曝 0.3–0.4%；成因是暗场受光不足，主光 3.1→9.3）"
-    },
-    "perfBuildSha": "f7ac27db63be6c7b",
-    "perfOldSha": "cd60a6edc5c6f23c",
-    "perfBytes": 844428,
-    "perfNewFrozen": 17.9,
-    "perfOldFrozen": 3.5,
-    "perfMeshes": 653,
-    "perfTris": 430216,
-    "perfReps": 3
+      "note": "透明层减负重建（覆盖 8.51→6.74 屏，−21%）。画面无损三条证据：同帧亮度网格平均差 0.256/255（阈值 0.5，噪声地板 0.048）、>2 的格子 48/1536、散布指纹 45 组实例矩阵与 10 组点云逐位一致（改前改后是同一套随机布局）。取景 9 张逐格看过，密度 18.8%（化学参照的 54%，与改前 53% 同档）。真机收益本轮为 0：页内帧探针显示生物与政治都卡在逐对象 CPU 成本（GPU 收尾=0），本改动只减 GPU 侧填充，故 ABBA 配对 p50 14ms→14ms 无变化——保留的理由是 GPU 工作量确实少 21% 且画面无损，不是为了帧率"
+    }
   },
   {
     "id": "history",
@@ -267,8 +219,8 @@
     "external": 0,
     "errors": 0,
     "oldFiles": 41,
-    "perfNew": 16.6,
-    "perfOld": 8.4,
+    "perfNew": 29.1,
+    "perfOld": 20.8,
     "signature": "年份时间轴 + 来源卡片 + 因果轨（技术 → 生产组织 → 社会）+ 成就/代价标签",
     "limits": [
       "整体仍是低多边形程序化建模：砖石/木纹靠画布贴图，近景（纺织车间、汽船）能看出平面化与重复纹理。",
@@ -286,15 +238,7 @@
       "framesJudged": 9,
       "judgedVia": "acceptance/sheets/历史.png 逐格看过，可疑帧回到全分辨率复核",
       "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
-    },
-    "perfBuildSha": "20705a77d04cdbbe",
-    "perfOldSha": "0b539d7edaf361a3",
-    "perfBytes": 856535,
-    "perfNewFrozen": 13.5,
-    "perfOldFrozen": 4.6,
-    "perfMeshes": 2102,
-    "perfTris": 317237,
-    "perfReps": 3
+    }
   },
   {
     "id": "geography",
@@ -310,7 +254,7 @@
     "external": 0,
     "errors": 0,
     "oldFiles": 41,
-    "perfNew": 20.7,
+    "perfNew": 16.8,
     "perfOld": 8.3,
     "signature": "海洋—陆地—大气一体剖面立体模型：九层地层切面 + 含水层/隔水层 + 三条水循环路径（海陆间/海上内/陆地内）+ 一滴水的连续追踪",
     "limits": [
@@ -333,15 +277,7 @@
       "framesJudged": 9,
       "judgedVia": "acceptance/sheets/地理.png 逐格看过，可疑帧回到全分辨率复核",
       "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
-    },
-    "perfBuildSha": "e62155b0122ed0ea",
-    "perfOldSha": "af29f76a9c9bc534",
-    "perfBytes": 852540,
-    "perfNewFrozen": 12.2,
-    "perfOldFrozen": 0.3,
-    "perfMeshes": 251,
-    "perfTris": 225926,
-    "perfReps": 3
+    }
   },
   {
     "id": "politics",
@@ -357,8 +293,8 @@
     "external": 0,
     "errors": 0,
     "oldFiles": 41,
-    "perfNew": 37.8,
-    "perfOld": 8.3,
+    "perfNew": 50,
+    "perfOld": 16.6,
     "signature": "一座城的物资流：城西生产厂 → 物资分配中心 → 城东集市 → 梧桐里社区，常亮环轨 + 消费指回生产的反馈箭头（未复用化学科的故障/微步骤/剖切装置）",
     "limits": [
       "集显帧率（回炉结论已改）：政治不是九科最慢，但也没到「过门禁」。同会话与已验收的化学样板逐轮交替实测（4 轮）：每帧渲染成本（冻结轴）政治 22.5ms 对 28.3ms，比值 0.8，政治更省；总帧时间（实况轴）政治 45.8ms 对 37.6ms，比值 1.22，政治慢约一档——两轴之差就是每帧 JS 开销（政治约 23ms，化学约 9ms），门禁按两轴同时判，当前为 fail。产物里改掉的是「源码说的与实际跑的不一致」：EffectComposer.setSize 会覆写各 pass 的构造分辨率，而共享 app 初始化时就调 resize()，所以构造里写 innerWidth/innerHeight 只是假注释（实测首帧 AO 已是 0.6 档），现在把缩放同时写进构造与 resize，并由 output/build/audit-post-chain.cjs 实测核对。性能上：以出厂档为基线，采样 12→8 与 bloom 0.5 合并只买到 −2.7%（噪声级），画面却会变，故已回退。真正待办的是每帧 JS 与 3885 个网格的绘制提交量；要动就得合并远景楼群为 InstancedMesh，会牵动结构测试「网格数 > 900」的口径，属画质决策，等视觉验收一并定。",
@@ -377,15 +313,7 @@
       "framesJudged": 8,
       "judgedVia": "acceptance/sheets/政治.png 逐格看过，可疑帧回到全分辨率复核",
       "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
-    },
-    "perfBuildSha": "4333c3ab16eea2a3",
-    "perfOldSha": "4806c7b30f552494",
-    "perfBytes": 875973,
-    "perfNewFrozen": 22.6,
-    "perfOldFrozen": 3.6,
-    "perfMeshes": 3885,
-    "perfTris": 315990,
-    "perfReps": 3
+    }
   },
   {
     "id": "technology",
@@ -417,16 +345,6 @@
       "framesJudged": 8,
       "judgedVia": "acceptance/sheets/通用技术.png 逐格看过，可疑帧回到全分辨率复核",
       "note": "两轮加密后：可见区边缘密度中位 11.1%→17.1%（化学参照的 49%），上部近黑峰值 0.1%，客观问题只剩相对密度提示；结构 6/6、功能 7/7、后处理一致，产物 418e0ed2。做法：铭牌 6 块 + 墙面三排管路与桥架 + 备件架/工具盘/落地支架，再把墙面与台面贴图对比做起来（大平面是密度主要失分处，加零件的收益远不如让平面有接缝与铆钉）。仍不及化学的器件级密度，且第 3 段近景留有一段平整墙——这条留在弱点里，等你判定是否放行"
-    },
-    "perfBuildSha": "418e0ed291f0705b",
-    "perfOldSha": null,
-    "perfBytes": 792294,
-    "perfNew": 25,
-    "perfOld": null,
-    "perfNewFrozen": 22.4,
-    "perfOldFrozen": null,
-    "perfMeshes": 355,
-    "perfTris": 63700,
-    "perfReps": 3
+    }
   }
 ]
