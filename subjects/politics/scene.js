@@ -851,5 +851,15 @@ function update(time,dt,state){
  if(renderer&&renderer.shadowMap)renderer.shadowMap.needsUpdate=false;
 }
 setStage(0);update(0,0,{values:{production:80,demand:80,income:70,saving:20},playing:false});
+const V0={production:80,demand:80,income:70,saving:20},V1={production:40,demand:92,income:35,saving:62},V2={production:100,demand:10,income:20,saving:80};
+const steps=[];
+for(let st=0;st<targets.length;st++){
+ steps.push(()=>{setStage(st);update(st*2.7+0.9,0.016,{values:st%3===0?V1:st%3===1?V2:V0,playing:true});});
+ steps.push(()=>{setStage(st);update(st*2.7+2.4,0.016,{values:st%3===0?V2:st%3===1?V0:V1,playing:true});});
+}
+const batch=K.mergeStatic(scene,root,steps,3);
+setStage(0);update(0,0,{values:V0,playing:false});
+console.log('静态合并：',JSON.stringify(batch));
+ console.log('静态合并：',JSON.stringify(batch));
 return {targets,update,setStage,kind:'reproduction-city'};
 };

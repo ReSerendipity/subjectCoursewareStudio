@@ -40,6 +40,12 @@ const VARIANTS = {
     kind: 'inject',
     body: "<script>setTimeout(()=>{const a=window.lessonApp;if(!a||!a.scene)return setTimeout(arguments.callee,300);let n=0;a.scene.traverse(o=>{if(o.isMesh||o.isSprite||o.isPoints){o.matrixAutoUpdate=false;o.updateMatrix();n++;}});document.title='静态矩阵 '+n+' 对象';},3500);</script>",
   },
+  /* 诊断臂：阴影贴图只烘一次（静态场景的标准做法）。移动件的影子会留在原位，所以画面会变，
+     这里先只读成本，能不能采用要回到画面判定。 */
+  shadowonce: { kind: 'inject', body: "<script>setTimeout(()=>{const r=window.lessonApp&&window.lessonApp.renderer;if(!r)return setTimeout(arguments.callee,300);r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=true;document.title='阴影只烘一次';},4000);</script>" },
+  /* 诊断臂：全部不投影（把阴影 pass 整个去掉，读它的上限） */
+  nocasters: { kind: 'inject', body: "<script>setTimeout(()=>{const a=window.lessonApp;if(!a||!a.scene)return setTimeout(arguments.callee,300);let n=0;a.scene.traverse(o=>{if(o.isMesh&&o.castShadow){o.castShadow=false;n++;}});document.title='投影者清零 '+n+' 个';},3500);</script>" },
+
   /* 诊断臂（不给交付用）：关掉渲染器的逐帧透明排序，验「排序本身」的成本。
      排序关掉会改变透明体的叠画顺序，画面会变，只用来读成本。 */
   nosort: { kind: 'inject', body: "<script>setTimeout(()=>{const r=window.lessonApp&&window.lessonApp.renderer;if(!r)return setTimeout(arguments.callee,300);r.sortObjects=false;document.title='排序已关';},3500);</script>" },

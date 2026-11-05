@@ -1,8 +1,8 @@
 {
   "offline": true,
   "file": "政治样板\\高中政治.html",
-  "bytes": 875973,
-  "sha256": "4333c3ab16eea2a32c6a5095bee18f2e568119921a0a7e15a341a61d55c87cfa",
+  "bytes": 881391,
+  "sha256": "b4bda4e9c4ecb75a5bc38c1537f17c2fbe63412776e3e52cbc65584065e81594",
   "externalRequests": 0,
   "errors": [],
   "labelCountsPerStage": [
@@ -132,9 +132,9 @@
   },
   "oldFilesUnchanged": 41,
   "profile": {
-    "textured": 1467,
+    "textured": 840,
     "triangles": 315990,
-    "meshes": 3885,
+    "meshes": 1729,
     "instances": 138,
     "labels": 19
   },

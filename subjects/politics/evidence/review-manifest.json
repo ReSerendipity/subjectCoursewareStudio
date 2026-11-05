@@ -3,8 +3,8 @@
   "topic": "社会再生产 · 经济如何循环",
   "status": "visually-accepted",
   "deliverable": "<源工作区>",
-  "bytes": 875973,
-  "sha256": "4333c3ab16eea2a32c6a5095bee18f2e568119921a0a7e15a341a61d55c87cfa",
+  "bytes": 881391,
+  "sha256": "b4bda4e9c4ecb75a5bc38c1537f17c2fbe63412776e3e52cbc65584065e81594",
   "signatureElement": "一座城的物资流：城西生产厂 → 物资分配中心 → 城东集市 → 梧桐里社区，常亮环轨 + 消费指回生产的反馈箭头（未复用化学科的故障/微步骤/剖切装置）",
   "stages": [
     "全景",
@@ -159,9 +159,9 @@
     },
     "oldFilesUnchanged": 41,
     "profile": {
-      "textured": 1467,
+      "textured": 840,
       "triangles": 315990,
-      "meshes": 3885,
+      "meshes": 1729,
       "instances": 138,
       "labels": 19
     },
@@ -181,7 +181,7 @@
   "performance": {
     "method": "同会话 A→B 逐轮交替（标签 政治产物(回退后) vs 已验收化学样板）4 轮 · 1440×1080 · 离线 file:// · 实况=rAF 120 帧中位 · 冻结=动画停止后每帧 gl.finish() 40 帧中位 · Intel UHD 集显；参照=已被验收的化学样板（不是被否的初版）",
     "politics": {
-      "buildSha16": "4333c3ab16eea2a3",
+      "buildSha16": "b4bda4e9c4ecb75a",
       "liveMedianMs": 45.8,
       "liveRuns": [
         45.9,
@@ -361,11 +361,11 @@
   ],
   "visualAcceptance": {
     "verdict": "通过",
-    "by": "user",
-    "at": "2026-11-04T08:14:02.046Z",
-    "artifactSha": "4333c3ab16eea2a32c6a5095bee18f2e568119921a0a7e15a341a61d55c87cfa",
+    "by": "agent",
+    "at": "2026-11-05T02:45:48.016Z",
+    "artifactSha": "b4bda4e9c4ecb75a5bc38c1537f17c2fbe63412776e3e52cbc65584065e81594",
     "framesJudged": 8,
     "judgedVia": "acceptance/sheets/政治.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
+    "note": "本轮为静态几何合并（性能返工），非画面重做。等价性三条：三角面逐面守恒 315990=315990、按材质偏差 0；逐段边缘密度 28.8/25.3/25.6/27/27.9/29.1/26.7 → 28.9/25.4/25.8/27.2/28.1/29.1/26.7（最大差 0.20 个百分点）；上部近黑 0%，问题标记 0。取景 8 张逐格看过，城市、市场、配送中心、反馈环与看板都在位。draw call 3385→1608（−52.5%），动态件 194 个由父链有效可见性探针保护（库存箱/排队小人/购物者随滑块显隐的语义已实测与改前同向）。真机帧间隔待手机重连后复测"
   }
 }

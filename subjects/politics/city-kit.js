@@ -527,7 +527,102 @@ function create(T,root,scene){
   for(let i=0;i<7;i++)box(g,-w/2+.08+i*(w-.16)/6,.26,-.48,.035,.5,.035,M.darkSteel);
   return g;
  }
- return {T,root,scene,M,TEX,tex,rectTex,dynamicTex,group,mesh,box,cyl,cone,sphere,torus,plane,sign,line,lineLoop,strut,bolt,instanced,wrapText,signTex,verticalSign,boardTex,tree,person,pallet,crate,lamp,bench,bin,bollard,car,truck,bike,acUnit,balcony,hasCanvas};
+
+ /* 静态合并：把同一父级、同一材质、且探针证明不会动不会隐藏的网格，合成一个 BufferGeometry。
+    合并前先跑 probe（切遍段落 + 推进时间），凡矩阵或可见性变过的都当动态件保留 —— 这比按名字猜安全，
+    因为「谁会被动」写在 update() 里，改名或加动画时按名字的清单一定会漏。 */
+ function mergeStatic(scene,root,probe,min){
+  const cand=[];
+  root.traverse(o=>{
+   if(!o.isMesh||o.isInstancedMesh||!o.visible)return;
+   const m=o.material;
+   /* 不能用 onBeforeCompile/onBeforeRender 判自定义：three.js 在原型上就给了空函数，所有材质都「有」，
+       上一版这样写直接把 3885 个候选全过滤成 0（合并统计里候选=0 就是这么来的）。 */
+   if(!m||Array.isArray(m)||m.transparent)return;
+   const g=o.geometry;
+   if(!g||!g.attributes||!g.attributes.position||!g.attributes.normal||!g.attributes.uv)return;
+   /* group 只在材质是数组时才决定 draw call 数；BoxGeometry 自带 6 组、Cylinder 自带 3 组，
+       上一版按 groups.length>1 过滤，把 3127 个单材质网格全挡在门外（候选只剩 518）。
+       单材质就整份合并，合并后的几何不再带 group。 */
+   cand.push(o);
+  });
+  scene.updateMatrixWorld(true);
+  /* 沿父链算有效可见性与祖先 visible 指纹：任何一级翻过，这个网格就是「被数值控制的件」，不许合并 */
+  const effVis=o=>{let q=o;while(q&&q!==scene){if(!q.visible)return false;q=q.parent;}return true;};
+  const chain=o=>{let q=o,a='';while(q&&q!==scene){a+=(q.visible?'1':'0');q=q.parent;}return a;};
+  const snap=new Map();
+  for(const o of cand)snap.set(o,{m:o.matrixWorld.elements.join(','),v:effVis(o),c:chain(o),p:o.parent});
+  const moved=new Set();
+  /* 逐步骤比对：每个步骤把场景推到另一种配置（不同段落、不同时间、不同数值），
+     跑完立刻比对，谁动过、谁被隐藏过就从此不参与合并。 */
+  for(const step of probe){
+   step();
+   scene.updateMatrixWorld(true);
+   for(const o of cand){
+    if(moved.has(o))continue;
+    const s0=snap.get(o);
+    if(!o.parent||o.parent!==s0.p||effVis(o)!==s0.v||chain(o)!==s0.c||o.matrixWorld.elements.join(',')!==s0.m)moved.add(o);
+   }
+  }
+  const buckets=new Map();
+  const dyn=moved.size;
+  for(const o of cand){
+   if(moved.has(o))continue;
+   const key=[o.parent.uuid,o.material.uuid,o.castShadow?1:0,o.receiveShadow?1:0].join('|');
+   let b=buckets.get(key);
+   if(!b){b={meshes:[],parent:o.parent,material:o.material};buckets.set(key,b);}
+   b.meshes.push(o);
+  }
+  /* 保留索引的拼接：顶点按部件顺序拷贝，索引加顶点偏移。
+     非索引几何不参与（混装会逼回去索引，又把顶点撑回去）。 */
+  const concat=parts=>{
+   let vn=0,in2=0;
+   for(const g of parts){vn+=g.attributes.position.count;in2+=g.index.count;}
+   const pos=new Float32Array(vn*3),nor=new Float32Array(vn*3),uv=new Float32Array(vn*2),idx=vn>65535?new Uint32Array(in2):new Uint16Array(in2);
+   let vo=0,io=0;
+   for(const g of parts){
+    const gp=g.attributes.position,gn=g.attributes.normal,gu=g.attributes.uv,gi=g.index;
+    for(let v=0;v<gp.count;v++){
+     pos[(vo+v)*3]=gp.getX(v);pos[(vo+v)*3+1]=gp.getY(v);pos[(vo+v)*3+2]=gp.getZ(v);
+     nor[(vo+v)*3]=gn.getX(v);nor[(vo+v)*3+1]=gn.getY(v);nor[(vo+v)*3+2]=gn.getZ(v);
+     if(gu){uv[(vo+v)*2]=gu.getX(v);uv[(vo+v)*2+1]=gu.getY(v);}
+    }
+    for(let i=0;i<gi.count;i++)idx[io+i]=gi.getX(i)+vo;
+    vo+=gp.count;io+=gi.count;
+    g.dispose();
+   }
+   const out=new T.BufferGeometry();
+   out.setAttribute('position',new T.BufferAttribute(pos,3));
+   out.setAttribute('normal',new T.BufferAttribute(nor,3));
+   out.setAttribute('uv',new T.BufferAttribute(uv,2));
+   out.setIndex(new T.BufferAttribute(idx,1));
+   out.computeBoundingSphere();out.computeBoundingBox();
+   return out;
+  };
+  let groups=0,removed=0,verts=0;
+  for(const b of buckets.values()){
+   if(b.meshes.length<(min||3))continue;
+   const inv=new T.Matrix4().copy(b.parent.matrixWorld).invert();
+   const parts=[];
+   for(const o of b.meshes){
+    const rel=new T.Matrix4().copy(inv).multiply(o.matrixWorld);
+    const g=o.geometry.clone();
+    g.applyMatrix4(rel);
+    parts.push(g);
+   }
+   const geo=concat(parts);
+   verts+=geo.attributes.position.count;
+   const mesh=new T.Mesh(geo,b.material);
+   mesh.castShadow=b.meshes[0].castShadow;mesh.receiveShadow=b.meshes[0].receiveShadow;
+   mesh.name=(b.meshes[0].name||'static')+'-merged';
+   b.parent.add(mesh);
+   for(const o of b.meshes)o.parent.remove(o);
+   groups++;removed+=b.meshes.length;
+  }
+  return {候选:cand.length,动态:dyn,合并组:groups,移除网格:removed,合并顶点:verts};
+ }
+
+ return {T,root,scene,M,TEX,tex,rectTex,dynamicTex,group,mesh,box,mergeStatic,cyl,cone,sphere,torus,plane,sign,line,lineLoop,strut,bolt,instanced,wrapText,signTex,verticalSign,boardTex,tree,person,pallet,crate,lamp,bench,bin,bollard,car,truck,bike,acUnit,balcony,hasCanvas};
 }
 window.createCityEnvironment=function(T,renderer){
  if(typeof document==='undefined'||!renderer)return null;
