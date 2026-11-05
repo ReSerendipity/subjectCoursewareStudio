@@ -1,0 +1,11 @@
+[
+  {
+    "verdict": "通过",
+    "by": "user",
+    "at": "2026-11-04T08:14:01.950Z",
+    "artifactSha": "e62155b0122ed0ea2d7e8a67fca3d077d416d28e3f508d50bfa1be60c4a7e393",
+    "framesJudged": 9,
+    "judgedVia": "acceptance/sheets/地理.png 逐格看过，可疑帧回到全分辨率复核",
+    "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
+  }
+]

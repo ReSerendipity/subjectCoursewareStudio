@@ -1,0 +1,11 @@
+[
+  {
+    "verdict": "通过",
+    "by": "user",
+    "at": "2026-11-04T08:14:01.656Z",
+    "artifactSha": "2036ebb7910f13b389bbe59f3d5483cfbb127365e28c1c51d44b3a39a1d9ba14",
+    "framesJudged": 8,
+    "judgedVia": "acceptance/sheets/物理.png 逐格看过，可疑帧回到全分辨率复核",
+    "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
+  }
+]

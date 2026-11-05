@@ -14,7 +14,7 @@ const SKIP_DIRS = new Set(['node_modules', 'browsers', 'chrome-profile-open', 'e
 const SKIP_FILES = new Set(['app.built.js', 'package-lock.json', 'serve.log', 'verify.out']);
 const isCode = name => CODE_EXT.has(path.extname(name).toLowerCase()) && !SKIP_FILES.has(name);
 const EV_PATTERN = /^(functional-verification|review-manifest|manifest|performance[-\w]*|acceptance|final-overview|verified-overview|before-overview|.*对照.*|contact-sheet.*|sheet[-\w]*)\.(json|png)$/i;
-const EV_EXTRA = new Set(['final-mobile.png', 'verified-mobile.png']);
+const EV_EXTRA = new Set(['final-mobile.png', 'verified-mobile.png', 'verdict-log.json']);
 const notes = [], verdictLoss = [];
 
 function copyTree(src, dst, allow) {
@@ -108,8 +108,12 @@ function build() {
          判定绑的是构建 sha，产物变了就必须显式重录；但静默丢失一定要拦下来。 */
       const srcMan = readJson(path.join(srcDir, 'evidence', 'review-manifest.json')) || {};
       const dstMan = readJson(path.join(dstDir, 'evidence', 'review-manifest.json')) || {};
-      if (dstMan.visualAcceptance && !srcMan.visualAcceptance) {
-        verdictLoss.push(`${cn}：仓库里有判定（${dstMan.visualAcceptance.verdict}/${dstMan.visualAcceptance.by}，绑 ${String(dstMan.visualAcceptance.artifactSha).slice(0, 12)}），工作区这份没有——先跑 carry-verdict.cjs，产物变了就重跑 record-verdict`);
+      /* 判定必须是对象才算「有」：新学科清单里的 'pending-user-review' 是字符串占位，
+         按真假判断会放过一条没有判定的证据，台账那一科就成了「未验收却已入库」。 */
+      const vOf = m => (m.visualAcceptance && typeof m.visualAcceptance === 'object') ? m.visualAcceptance : null;
+      if (vOf(dstMan) && !vOf(srcMan)) {
+        const d = vOf(dstMan);
+        verdictLoss.push(`${cn}：仓库里有判定（${d.verdict}/${d.by}，绑 ${String(d.artifactSha).slice(0, 12)}），工作区这份没有——先跑 carry-verdict.cjs，产物变了就重跑 record-verdict`);
       } else {
         copyTree(path.join(srcDir, 'evidence'), path.join(dstDir, 'evidence'), n => EV_PATTERN.test(n) || EV_EXTRA.has(n));
       }

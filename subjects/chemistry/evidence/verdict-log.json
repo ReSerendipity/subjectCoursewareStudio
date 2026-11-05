@@ -1,0 +1,10 @@
+[
+  {
+    "verdict": "通过",
+    "by": "user",
+    "at": "2026-11-03T12:06:35.203Z",
+    "artifactSha": "b739a340b40c6785658a558a5a3cb63a98ffa50e730995754a8b49a8cbe3ae17",
+    "framesJudged": 11,
+    "note": "全景与 9 段逐一看过，移动端一并"
+  }
+]

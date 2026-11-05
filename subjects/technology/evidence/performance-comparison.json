@@ -1,0 +1,36 @@
+{
+  "method": "同会话配对 rAF 帧间隔中位，3×60 帧 ×2 轮，1440×1080，全景段",
+  "参照角色": "化学样板（本科无第一轮初版，参照它）",
+  "newCost": {
+    "meshes": 355,
+    "tris": 63700,
+    "calls": 691
+  },
+  "oldCost": {
+    "meshes": 733,
+    "tris": 676858,
+    "calls": 682
+  },
+  "sha256": "418e0ed291f0705ba3833e7dd4dbdaa23f0dfbe9b5ebe185ae9e1a43c0ab2f6d",
+  "new": {
+    "medianMs": 25,
+    "minMs": 25,
+    "maxMs": 25,
+    "cost": {
+      "meshes": 355,
+      "tris": 63700,
+      "calls": 691
+    }
+  },
+  "old": {
+    "medianMs": 29.2,
+    "minMs": 29.2,
+    "maxMs": 33.2,
+    "cost": {
+      "meshes": 733,
+      "tris": 676858,
+      "calls": 682
+    }
+  },
+  "verdict": "新构建中位帧时间 25ms vs 化学样板（本科无第一轮初版，参照它） 29.2ms；draw call 691 vs 682，网格 355 vs 733"
+}

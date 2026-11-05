@@ -26,16 +26,32 @@ for (const s of only.length ? REG.filter(x => only.includes(x.id)) : REG) {
   /* 各科 manifest 的 schema 不一样：生物走 deliverable.sha256，化学/语文等走顶层 sha256。
      只读一种会把「读不到」当成「sha 变了」，九科一起误报要重录（第一版就中了这条）。 */
   const cur = artifactSha(s.cn) || (fresh.deliverable && fresh.deliverable.sha256) || fresh.sha256 || null;
-  if (fresh.visualAcceptance) {
+  const logP = path.join(OUT, s.id + '-rebuild', 'evidence', 'verdict-log.json');
+  const readLog = () => (fs.existsSync(logP) ? JSON.parse(fs.readFileSync(logP, 'utf8')) : []);
+  const addLog = e => { const l = readLog(); if (!l.some(x => x.artifactSha === e.artifactSha && x.at === e.at)) fs.writeFileSync(logP, JSON.stringify(l.concat([e]), null, 2) + '\n'); };
+  if (fresh.visualAcceptance && typeof fresh.visualAcceptance === 'object') {
     const bound = fresh.visualAcceptance.artifactSha === cur;
-    results.push([s.id, bound ? '判定已在且 sha 一致'
+    if (bound) addLog(fresh.visualAcceptance);
+    results.push([s.id, bound ? '判定已在且 sha 一致（已登记进 verdict-log）'
       : '★工作区判定绑的是旧产物（' + String(fresh.visualAcceptance.artifactSha).slice(0, 12) + ' ≠ ' + String(cur).slice(0, 12) + '），需重录',
     bound ? 'ok' : 'STALE']);
     continue;
   }
-  if (!fs.existsSync(authP)) { results.push([s.id, '仓库无权威判定，工作区判定保持原样', fresh.visualAcceptance ? 'keep' : 'none']); continue; }
+  /* 被生成器抹掉时先问追加日志，再问仓库：日志里最新那条才是这一版产物上真正发生过的判定，
+     仓库那份可能是抹掉之前的旧判定人（本轮通用技术就是 user 被降回 agent）。 */
+  const fromLog = readLog().filter(e => e && e.artifactSha === cur).sort((a, b) => String(a.at).localeCompare(String(b.at))).pop();
+  if (fromLog) {
+    fresh.visualAcceptance = fromLog;
+    fresh.status = fromLog.verdict === '通过' ? 'visually-accepted' : 'rejected-awaiting-rework';
+    fs.writeFileSync(freshP, JSON.stringify(fresh, null, 2));
+    results.push([s.id, '判定随未变的产物从 verdict-log 回填（' + fromLog.verdict + '/' + fromLog.by + '，' + fromLog.at + '）', 'carried']);
+    continue;
+  }
+  if (!fs.existsSync(authP)) { results.push([s.id, '仓库无权威判定，工作区判定保持原样', 'none']); continue; }
   const auth = JSON.parse(fs.readFileSync(authP, 'utf8'));
-  const av = auth.visualAcceptance;
+  /* 仓库那份也可能是生成器写的字符串占位（'pending-user-review'），它没有 artifactSha，
+     当成判定去比 sha 会报一条「产物已变需重录」的假信号。 */
+  const av = (auth.visualAcceptance && typeof auth.visualAcceptance === 'object') ? auth.visualAcceptance : null;
   if (!av) { results.push([s.id, '仓库这份也没有判定（该科从未录过）', 'none']); continue; }
   if (av.artifactSha === cur) {
     fresh.visualAcceptance = av; fresh.status = auth.status;

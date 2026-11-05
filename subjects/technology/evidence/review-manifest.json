@@ -37,10 +37,29 @@
     "visualAcceptance": "pending-user-review"
   },
   "performance": {
-    "method": "十科同会话配对实测（bench-nine-v2）：实况=rAF 120 帧中位，冻结=动画停止后每帧 gl.finish() 中位；绝对值不可跨会话比较",
-    "old": {},
-    "fresh": {},
-    "buildSha": null
+    "method": "同会话配对 rAF 帧间隔中位，3×60 帧 ×2 轮，1440×1080，全景段",
+    "参照角色": "化学样板（本科无第一轮初版，参照它）",
+    "old": {
+      "medianMs": 29.2,
+      "minMs": 29.2,
+      "maxMs": 33.2,
+      "cost": {
+        "meshes": 733,
+        "tris": 676858,
+        "calls": 682
+      }
+    },
+    "new": {
+      "medianMs": 25,
+      "minMs": 25,
+      "maxMs": 25,
+      "cost": {
+        "meshes": 355,
+        "tris": 63700,
+        "calls": 691
+      }
+    },
+    "buildSha": "418e0ed291f0705ba3833e7dd4dbdaa23f0dfbe9b5ebe185ae9e1a43c0ab2f6d"
   },
   "evidence": [
     {
@@ -48,6 +67,12 @@
     },
     {
       "file": "manifest.json"
+    },
+    {
+      "file": "performance-comparison.json"
+    },
+    {
+      "file": "verdict-log.json"
     },
     {
       "file": "verified-mobile.png"
@@ -63,12 +88,12 @@
   ],
   "visualAcceptance": {
     "verdict": "通过",
-    "by": "agent",
-    "at": "2026-11-04T10:27:57.719Z",
+    "by": "user",
+    "at": "2026-11-05T04:33:45.333Z",
     "artifactSha": "418e0ed291f0705ba3833e7dd4dbdaa23f0dfbe9b5ebe185ae9e1a43c0ab2f6d",
     "framesJudged": 8,
     "judgedVia": "acceptance/sheets/通用技术.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "两轮加密后：可见区边缘密度中位 11.1%→17.1%（化学参照的 49%），上部近黑峰值 0.1%，客观问题只剩相对密度提示；结构 6/6、功能 7/7、后处理一致，产物 418e0ed2。做法：铭牌 6 块 + 墙面三排管路与桥架 + 备件架/工具盘/落地支架，再把墙面与台面贴图对比做起来（大平面是密度主要失分处，加零件的收益远不如让平面有接缝与铆钉）。仍不及化学的器件级密度，且第 3 段近景留有一段平整墙——这条留在弱点里，等你判定是否放行"
+    "note": "用户确认（同意）：第 10 科实跑产线的自查结论按用户认可记录，判定对象是 418e0ed2 这个构建，产物未变则不重录。画面口径如实保留：两轮加密后可见区边缘密度中位 11.1%→17.1%，为化学参照（34.7%）的 49%，仍不及化学的器件级密度（本场景约 260 网格 vs 化学约 730）；取景图集逐格看过，第 3 段（检测）近景仍有一段平整墙面入镜，这条留在已知弱点里而不是改口说已解决。功能与结构测试 6/6 通过、七段内容逐段对齐。"
   },
   "status": "visually-accepted"
 }

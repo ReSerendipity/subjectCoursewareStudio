@@ -21,6 +21,10 @@ try {
   tests = `node --test ${SPEC.id}.test.cjs (${pass} passed, ${fail} failed)`;
   if (fail) throw new Error('结构测试有失败项，不生成清单：' + fail + ' 条');
 } catch (e) { if (String(e.message).includes('结构测试')) throw e; }
+/* 帧时间从本科自己的 perf.cjs 证据读，不写空对象——空对象会让清单看着像「没测」，
+   而台账里的同名数字其实来自十科同台实测，两份口径必须各自有名有姓。 */
+const perfPath = path.join(evDir, 'performance-comparison.json');
+const perf = fs.existsSync(perfPath) ? JSON.parse(fs.readFileSync(perfPath, 'utf8')) : null;
 const man = {
   deliverable: SPEC.cn + '样板/高中' + SPEC.cn + '.html',
   bytes: buf.length,
@@ -29,7 +33,9 @@ const man = {
   topic: SPEC.title,
   stages: lesson.stages.length,
   functional: fv,
-  performance: { method: '十科同会话配对实测（bench-nine-v2）：实况=rAF 120 帧中位，冻结=动画停止后每帧 gl.finish() 中位；绝对值不可跨会话比较', old: {}, fresh: {}, buildSha: null },
+  /* pack-project 认的是 performance.new / performance.old；写 fresh 会被当没测而回退去扫证据目录 */
+  performance: perf ? { method: perf.method, 参照角色: perf.参照角色, old: perf.old, new: perf.new, buildSha: perf.sha256 }
+    : { method: '未测：先跑 node ' + SPEC.id + '-rebuild/perf.cjs', old: {}, new: {}, buildSha: null },
   evidence,
   tests,
   knownLimits: [

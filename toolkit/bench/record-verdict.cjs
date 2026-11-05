@@ -31,4 +31,11 @@ man.visualAcceptance = {
 };
 man.status = verdictArg === '通过' ? 'visually-accepted' : 'rejected-awaiting-rework';
 fs.writeFileSync(manPath, JSON.stringify(man, null, 2));
+/* 判定同时追加进 verdict-log.json：review-manifest.json 每次由生成器从零构造，
+   重跑一次就会把这里的判定抹掉，而工作区一旦被抹掉，搬运工只能去仓库取旧的那份——
+   本轮通用技术的 user 认可就是这样被静默降回 agent 的。日志只追加，抹不掉。 */
+const logPath = path.join(path.dirname(manPath), 'verdict-log.json');
+const log = fs.existsSync(logPath) ? JSON.parse(fs.readFileSync(logPath, 'utf8')) : [];
+if (!log.some(e => e.artifactSha === sha && e.at === man.visualAcceptance.at)) log.push(man.visualAcceptance);
+fs.writeFileSync(logPath, JSON.stringify(log, null, 2) + '\n');
 console.log(`${cn}：视觉验收 ${verdictArg}（判定人 ${by}），绑定构建 ${sha.slice(0, 16)}，判据 ${frames} 张取景${rest.length ? '；备注：' + rest.join(' ') : ''}`);
