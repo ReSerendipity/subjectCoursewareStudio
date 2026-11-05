@@ -61,8 +61,21 @@ Do them in this order; each has a proof, and you must actually run the proof.
    needs a hero material (metal/glass/water/silk), tune it as its own step.
 5. **Frame each stage before polishing anything in it.** See "Framing" below — this is
    where hours are lost if skipped.
-6. **Diagnose visual artifacts, don't guess.** See "Diagnosis" below.
-7. **Structural tests** (`<subject>.test.cjs`, `node --test`): run `scene.js` in a `vm`
+6. **Two enrichment passes, in this order — a gate, not a tip.** Once every
+   stage is framed, run `acceptance/probe-band.cjs` to answer "who occupies the
+   screen". Then pass 1 = objects (nameplates, pipe runs, cable tray, spare
+   shelf, re-framed stages); pass 2 = surface treatment of the largest flat areas
+   (seams, rivet rows and grime drawn into the wall and bench textures). Re-run
+   `visual-audit.cjs` after each pass and put both numbers into the manifest
+   `knownLimits`, phrased as a fraction of chemistry. Measured on 通用技术: 11.1%
+   from the first build, 13.5% after objects, 17.1% after surface work — 49% of
+   chemistry. Objects alone are the weak lever: density is paid for by the
+   largest flat surfaces, so find those before modelling anything new. Skipping
+   this is what left eight of the nine delivered subjects between 28% and 84% of
+   chemistry while every other gate stayed green. Night subjects are exempt from
+   the number (Diagnosis item 11) but not from the two passes.
+7. **Diagnose visual artifacts, don't guess.** See "Diagnosis" below.
+8. **Structural tests** (`<subject>.test.cjs`, `node --test`): run `scene.js` in a `vm`
    with real three.js and a stub `label()`. The structural contract is six counted
    assertions — a new subject may not ship with fewer, and "fixing" a failure by
    weakening the assertion is forbidden:
@@ -75,7 +88,7 @@ Do them in this order; each has a proof, and you must actually run the proof.
      framing check — it catches "prop exists but is never visible" without screenshots);
    6 no node name from another subject's signature instrument (chemistry's reactor etc.).
    Report `pass/total` into the manifest; `scaffold-subject.cjs` emits this file.
-8. **Offline functional verify** (`verify.cjs`, `file://`, `offline:true` context). Seven
+9. **Offline functional verify** (`verify.cjs`, `file://`, `offline:true` context). Seven
    counted assertions: h1 == `LESSON.title` and stage-button count == stage count; each
    stage activates and shows real teaching text; visible labels per stage stay 1–10 and
    belong to that stage; each control changes the metric DOM; `#run` actually toggles
@@ -86,7 +99,7 @@ Do them in this order; each has a proof, and you must actually run the proof.
    Any assertion that "skips itself" when a selector is missing is a fake assertion —
    make the missing control a failure (the first template did `if (paused) {...}` and
    silently reported green). Write `evidence/functional-verification.json`.
-9. **Pass-scale audit, then perf A/B.** First
+10. **Pass-scale audit, then perf A/B.** First
    `node output/build/audit-post-chain.cjs <产物路径>` — it loads the built artifact, reads
    every composer pass's *actual* resolution (SSAO from `width/height`, bloom from
    `renderTargetsHorizontal[0] × 2`, "can't measure" is a failure, not a pass), compares it
@@ -94,13 +107,13 @@ Do them in this order; each has a proof, and you must actually run the proof.
    claims. Then `perf.cjs`: new file vs the same subject's `交付/` original, same GPU,
    paired in one process; report the rAF median *and* the frozen `gl.finish()` cost
    (see "Performance numbers").
-10. **Strip debug hooks.** Delete any `window.__model/__view/__state` exposure from
-    `build.cjs`, then rebuild and re-run 7–9.
-11. **Evidence + manifest**: `final-*` screenshots for every stage and mobile,
+11. **Strip debug hooks.** Delete any `window.__model/__view/__state` exposure from
+    `build.cjs`, then rebuild and re-run 8–10.
+12. **Evidence + manifest**: `final-*` screenshots for every stage and mobile,
     `verified-mobile.png`, `before-*` of the old file, one PIL contact sheet
     `改造前后对照.png`, `evidence/review-manifest.json` (deliverable path, bytes, sha256,
     functional result, perf, evidence list, `knownLimits`).
-12. **Stop and ask for visual acceptance.** Say what is proven, what is not, and name
+13. **Stop and ask for visual acceptance.** Say what is proven, what is not, and name
     the known visual weaknesses yourself. Do not claim the look is accepted.
 
 ## First run of a brand-new subject
@@ -390,7 +403,7 @@ any other live WebGL tab). So:
 | Subject cut off at the frame edge | Panel width — account for the view offset, then re-shoot |
 | Foreground props never visible | Project to pixels; they were outside the horizontal FOV |
 | Close-up exposes crude model | Pull to a medium shot; fix pose staging instead |
-| "Done" message without visual caveat | Gate 12 wording; name your own weaknesses |
+| "Done" message without visual caveat | Gate 13 wording; name your own weaknesses |
 | Contract green on a scene that renders nothing | Test stub drifted from the real API (`label(text,x,y,z,stage,variant)` is positional); stubs must mirror production signatures |
 | Config A/B flips sign between runs | Cross-page load order dominated; switch configs in one page (`bench-abba.cjs`) |
 | `gl.finish()` hangs with no error | Forced `document.hidden` + render-target realloc; freeze with a constant-timestamp rAF driver instead |
