@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const EV = path.join(__dirname, 'evidence');
 const read = n => JSON.parse(fs.readFileSync(path.join(EV, n), 'utf8'));
-const DELIVERABLE = path.resolve(__dirname, '../../政治样板/高中政治.html');
+const DELIVERABLE = path.resolve(__dirname, '../../课件/高中-政治-社会再生产.html');
 const man = read('review-manifest.json'), fv = read('functional-verification.json');
 const gate = read('performance-politics-vs-chemistry.json').table[0];
 const abba = read('performance-post-abba.json');

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const dir=__dirname,ev=path.join(dir,'evidence');
-const deliverable=path.resolve(dir,'../../生物样板/高中生物.html');
+const deliverable=path.resolve(dir,'../../课件/高中-生物-光合作用.html');
 const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const functional=JSON.parse(fs.readFileSync(path.join(ev,'functional-verification.json'),'utf8'));
 const perf=JSON.parse(fs.readFileSync(path.join(ev,'performance-comparison.json'),'utf8'));
@@ -15,7 +15,7 @@ const evidence=wanted.map(f=>{const p=path.join(ev,f);if(!fs.existsSync(p))throw
 const manifest={
  generatedAt:new Date().toISOString(),
  subject:'高中生物',topic:'光合作用 · 叶绿体里的工厂',
- deliverable:{file:'生物样板/高中生物.html',bytes:fs.statSync(deliverable).size,sha256:sha(deliverable),offlineSingleFile:true},
+ deliverable:{file:'课件/高中-生物-光合作用.html',bytes:fs.statSync(deliverable).size,sha256:sha(deliverable),offlineSingleFile:true},
  pipeline:{build:'output/biology-rebuild/build.cjs',scene:'output/biology-rebuild/scene.js + bio-kit.js',content:'output/biology-rebuild/lesson-data.cjs'},
  signatureElement:functional.signatureElement,
  lessonStages:functional.stages,

@@ -1,5 +1,5 @@
 const {chromium}=require('../build/node_modules/playwright');const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');const {pathToFileURL}=require('node:url');
-const output=path.join(__dirname,'evidence'),file=path.resolve(__dirname,'../../数学样板/高中数学.html');
+const output=path.join(__dirname,'evidence'),file=path.resolve(__dirname,'../../课件/高中-数学-一刀切出圆锥曲线.html');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function input(page,key,value){const el=page.locator('[data-control="'+key+'"]');await el.fill(String(value));await el.dispatchEvent('input');await page.waitForTimeout(380);}
 async function labelsNow(page){return page.evaluate(()=>[...document.querySelectorAll('.scene-label')].filter(e=>e.style.display!=='none'&&e.textContent.trim()).map(e=>({stage:e.dataset.stage,text:e.textContent.trim()})));}

@@ -4,10 +4,11 @@
    用法：node look-candidates.cjs [科目=生物] [段=0] */
 const { chromium } = require('./build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
+const REG = require('./subjects.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const cn = process.argv[2] || '生物';
 const STAGE = +(process.argv[3] || 0);
-const SRC = path.join(ROOT, `${cn}样板`, `高中${cn}.html`);
+const SRC = path.join(ROOT, REG.ARTIFACT(cn));
 const OUTDIR = path.join(__dirname, 'look');
 const VARDIR = path.join(__dirname, 'android', 'variant-root', 'courseware');
 const W = 1280, H = 800;

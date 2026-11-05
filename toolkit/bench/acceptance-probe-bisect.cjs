@@ -4,6 +4,7 @@
    做法不冻结帧：直接改可见性/pass.enabled，等一帧再截图，用同一套 PNG 指标判定。 */
 const { chromium } = require('../build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
+const REG = require('../subjects.cjs');
 const { readPng } = require('../png-luma.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const cn = process.argv[2] || '英文';
@@ -69,7 +70,7 @@ const VARIANTS = [
   /* 第 4 个参数按名字子串筛变体，基线始终跑（没有基线就没有对照） */
   const filter = (process.argv[4] || '').split(',').filter(Boolean);
   const SET = VARIANTS.filter(v => v[0] === '基线' || !filter.length || filter.some(f => v[0].includes(f)));
-  const src = path.join(ROOT, cn + '样板', '高中' + cn + '.html');
+  const src = path.join(ROOT, REG.ARTIFACT(cn));
   /* composer 实例是模块内 const，页外拿不到。这里做一个「只加一句暴露」的临时副本，
      产物本身不动（skill 里的 throwaway experiment），否则后处理这一类变体根本没证据。 */
   const tmpFile = path.join(__dirname, 'bisect-probe-' + cn + '.html');

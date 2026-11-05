@@ -1,7 +1,7 @@
 const { chromium } = require('../build/node_modules/playwright');
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const { pathToFileURL } = require('node:url');
-const output = path.join(__dirname, 'evidence'), file = path.resolve(__dirname, '../../物理样板/高中物理.html');
+const output = path.join(__dirname, 'evidence'), file = path.resolve(__dirname, '../../课件/高中-物理-电磁感应.html');
 const hud = 'document.getElementById("phys-hud").dataset';
 (async () => {
   assert.ok(fs.existsSync(file), 'Physics deliverable has not been built');

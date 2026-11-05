@@ -2,7 +2,7 @@
 const { chromium } = require('../build/node_modules/playwright');
 const path = require('node:path'), { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '../..');
-const TARGETS = (process.argv[2] || '政治样板/高中政治.html,化学样板/高中化学.html').split(',');
+const TARGETS = (process.argv[2] || '课件/高中-政治-社会再生产.html,化学样板/高中化学.html').split(',');
 const REPS = +(process.argv[3] || 3);
 const measure = () => new Promise(res => {
   const t = []; let last = performance.now(), n = 0;

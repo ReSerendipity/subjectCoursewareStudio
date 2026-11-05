@@ -6,8 +6,9 @@
    5 移动端：读数条是否在视口内、有无横向溢出 */
 const { chromium } = require('./build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
+const REG = require('./subjects.cjs');
 const ROOT = path.resolve(__dirname, '..');
-const SUBS = require('./subjects.cjs').LIST.map(s => [s.cn, s.id]);
+const SUBS = REG.LIST.map(s => [s.shotDir, s]);
 const probe = () => {
   const panel = document.getElementById('panel') || document.querySelector('.panel') || [...document.querySelectorAll('aside,section,div')].find(e => e.getBoundingClientRect().width > 300 && e.getBoundingClientRect().left > innerWidth * .5);
   const pr = panel ? panel.getBoundingClientRect() : { left: innerWidth, right: innerWidth, top: 0, bottom: 0 };
@@ -25,8 +26,8 @@ const ONLY = process.argv.slice(2);
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-background-timer-throttling'] });
   const out = [];
-  for (const [cn] of SUBS.filter(([c]) => !ONLY.length || ONLY.includes(c))) {
-    const file = path.join(ROOT, cn + '样板', `高中${cn}.html`);
+  for (const [cn, ent] of SUBS.filter(([c]) => !ONLY.length || ONLY.includes(c))) {
+    const file = path.join(ROOT, REG.ARTIFACT(ent));
     if (!fs.existsSync(file)) { out.push({ cn, skip: '产物缺失' }); continue; }
     const page = await browser.newPage({ viewport: { width: 1440, height: 1080 }, deviceScaleFactor: 1 });
     const errs = []; page.on('pageerror', e => errs.push('' + e));

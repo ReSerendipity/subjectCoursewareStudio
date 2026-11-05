@@ -1,5 +1,5 @@
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
-const root = path.resolve(__dirname, '../../物理样板');
+const root = path.resolve(__dirname, '../../课件');
 http.createServer((req, res) => {
   let p; try { p = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch { res.writeHead(400); return res.end(); }
   const name = p === '/' ? '高中物理.html' : path.basename(p), file = path.join(root, name);

@@ -5,6 +5,7 @@
    对这些坐标打射线。截图与射线之间不再有任何改状态的动作，机位是静的。 */
 const { chromium } = require('../build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
+const REG = require('../subjects.cjs');
 const { readPng } = require('../png-luma.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const MAP = { 英文: 'english', 语文: 'chinese', 数学: 'math', 生物: 'biology', 物理: 'physics', 化学: 'chemistry' };
@@ -61,7 +62,7 @@ const raycast = (pts) => {
 };
 
 (async () => {
-  const file = path.join(ROOT, cn + '样板', '高中' + cn + '.html');
+  const file = path.join(ROOT, REG.ARTIFACT(cn));
   const LOG = path.join(__dirname, 'blackmap-' + MAP[cn] + '.log');
   const say = m => fs.appendFileSync(LOG, new Date().toISOString().slice(11, 19) + ' ' + m + '\n');
   fs.writeFileSync(LOG, '');

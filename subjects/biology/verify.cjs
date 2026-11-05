@@ -1,5 +1,5 @@
 const {chromium}=require('../build/node_modules/playwright');const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');const {pathToFileURL}=require('node:url');
-const output=path.join(__dirname,'evidence'),file=path.resolve(__dirname,'../../生物样板/高中生物.html');
+const output=path.join(__dirname,'evidence'),file=path.resolve(__dirname,'../../课件/高中-生物-光合作用.html');
 const num=s=>parseFloat(String(s).replace(/[^\d.\-]/g,''));
 (async()=>{
  assert.ok(fs.existsSync(file),'Biology sample has not been built');
@@ -76,7 +76,7 @@ const num=s=>parseFloat(String(s).replace(/[^\d.\-]/g,''));
   assert.deepEqual(errors,[],'console/page errors');assert.deepEqual(external,[],'external requests');
   const baseline=JSON.parse(fs.readFileSync(path.join(__dirname,'baseline.json'),'utf8'));const root=path.resolve(__dirname,'../..');
   for(const [f,hash]of Object.entries(baseline))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex'),hash,'Original changed: '+f);
-  const result={subject:'高中生物',deliverable:'生物样板/高中生物.html',offline:true,externalRequests:external.length,errors,stages:stageCount,profile,signatureElement:'限制因素节流阀（光照 / CO₂ / 水分 / 温度 四阀 + 卡位提示）',throttleUi:{rows:4,limitLight:true,limitWater:true,limitCo2:true,limitTemp:true},sceneResponses:{photonsStopWithLight:true,waterAndO2StopWithoutWater:true,co2FlowStopsAtZero:true,thermometerTracksTemp:true,carbonDropsAt50C:true,sugarStopsWithoutCo2:true,lightKeepsRunningWithoutCo2:true},pauseFreezesClock:true,labelsStageScoped:true,mobile:true,mobileOverflow:false,orbit:true,wheel:true,reset:true,oldFilesUnchanged:Object.keys(baseline).length,visualAcceptance:'pending-user-review'};
+  const result={subject:'高中生物',deliverable:'课件/高中-生物-光合作用.html',offline:true,externalRequests:external.length,errors,stages:stageCount,profile,signatureElement:'限制因素节流阀（光照 / CO₂ / 水分 / 温度 四阀 + 卡位提示）',throttleUi:{rows:4,limitLight:true,limitWater:true,limitCo2:true,limitTemp:true},sceneResponses:{photonsStopWithLight:true,waterAndO2StopWithoutWater:true,co2FlowStopsAtZero:true,thermometerTracksTemp:true,carbonDropsAt50C:true,sugarStopsWithoutCo2:true,lightKeepsRunningWithoutCo2:true},pauseFreezesClock:true,labelsStageScoped:true,mobile:true,mobileOverflow:false,orbit:true,wheel:true,reset:true,oldFilesUnchanged:Object.keys(baseline).length,visualAcceptance:'pending-user-review'};
   fs.writeFileSync(path.join(output,'functional-verification.json'),JSON.stringify(result,null,2));
   console.log(JSON.stringify(result));await context.close();
  }finally{await browser.close();}

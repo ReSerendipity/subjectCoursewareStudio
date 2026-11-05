@@ -1,5 +1,5 @@
 const {chromium}=require('../build/node_modules/playwright');const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{pathToFileURL}=require('node:url');
-const out=path.join(__dirname,'evidence'),repo=path.resolve(__dirname,'../..'),file=path.join(repo,'英文样板/高中英文.html');
+const out=path.join(__dirname,'evidence'),repo=path.resolve(__dirname,'../..'),file=path.join(repo,'课件/高中-英语-定语从句.html');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function pageFor(browser,w,h){
  const page=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1});const errors=[],external=[];
@@ -14,7 +14,7 @@ const stageFacts=[];
   const {page,errors,external}=await pageFor(browser,1440,1080);
   assert.match(await page.locator('h1').innerText(),/定语从句/);
   assert.equal(await page.locator('#steps button').count(),7);
-  assert.equal(await page.locator('#subject').innerText(),'高中英文');
+  assert.equal(await page.locator('#subject').innerText(),'高中英语');
   assert.equal(await page.locator('#formula-title').innerText(),'句法与规则');
   assert.equal(await page.locator('#cutaway').isVisible(),false);
   for(let i=0;i<7;i++){

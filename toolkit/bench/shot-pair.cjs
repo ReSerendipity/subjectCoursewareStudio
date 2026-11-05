@@ -3,6 +3,7 @@
    用法：node shot-pair.cjs 生物 0,2,5   （改前=仓库产物，改后=工作区新构建） */
 const { chromium } = require('./build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
+const REG = require('./subjects.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const REPO = process.env.COURSEWARE_REPO || '.';
 const { readPng } = require('./png-luma.cjs');
@@ -10,8 +11,8 @@ const { writePng } = require('./png-encode.cjs');
 
 const cn = process.argv[2] || '生物';
 const stages = (process.argv[3] || '0').split(',').map(Number);
-const before = path.join(REPO, 'courseware', `高中${cn}.html`);
-const after = path.join(ROOT, `${cn}样板`, `高中${cn}.html`);
+const before = path.join(REPO, 'courseware', REG.ARTIFACT_NAME(cn));
+const after = path.join(ROOT, REG.ARTIFACT(cn));
 const OUT = path.join(__dirname, 'pair');
 const VW = 1280, VH = 800;
 

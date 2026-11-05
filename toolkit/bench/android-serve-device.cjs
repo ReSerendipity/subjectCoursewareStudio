@@ -3,8 +3,9 @@
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
 const ROOT = process.argv[2] || path.resolve(__dirname, '..', '..');
 const PORT = +(process.argv[3] || 8778);
-const MAP = { chemistry: '化学', chinese: '语文', math: '数学', english: '英文', physics: '物理', biology: '生物', history: '历史', geography: '地理', politics: '政治' };
-const INDEX = Object.entries(MAP).map(([id, cn]) => `<li><a href="/${encodeURIComponent('高中' + cn + '.html')}">${cn}（${id}）</a></li>`).join('');
+const REG = require('../subjects.cjs');
+const ENTRIES = REG.LIST;
+const INDEX = ENTRIES.map(ent => `<li><a href="/${encodeURIComponent(REG.ARTIFACT_NAME(ent))}">${REG.label(ent)}（${ent.id}）</a></li>`).join('');
 http.createServer((req, res) => {
   const u = decodeURIComponent(req.url.split('?')[0]);
   res.setHeader('Cache-Control', 'no-store, must-revalidate');

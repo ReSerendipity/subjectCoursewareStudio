@@ -1,6 +1,6 @@
 const {chromium}=require('../build/node_modules/playwright');const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');const {pathToFileURL}=require('node:url');
 const lesson=require('./lesson-data.cjs');
-const output=path.join(__dirname,'evidence'),file=path.resolve(__dirname,'../../历史样板/高中历史.html');
+const output=path.join(__dirname,'evidence'),file=path.resolve(__dirname,'../../课件/高中-历史-工业革命.html');
 const setYear=async(page,v)=>{await page.locator('[data-control="year"]').fill(String(v));await page.locator('[data-control="year"]').dispatchEvent('input');};
 const setSpeed=async(page,v)=>{await page.locator('[data-control="speed"]').fill(String(v));await page.locator('[data-control="speed"]').dispatchEvent('input');};
 (async()=>{assert.ok(fs.existsSync(file),'History deliverable has not been built');

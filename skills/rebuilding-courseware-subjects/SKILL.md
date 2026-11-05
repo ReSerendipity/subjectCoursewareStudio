@@ -35,7 +35,9 @@ reduce fidelity. Every gate below exists to prevent one of those findings.
 |---|---|
 | `交付/高中X.html` | the 9 rejected originals — **read-only**, hash-guarded |
 | `化学样板/高中化学.html` | accepted quality bar — **read-only** |
-| `<学科>样板/高中X.html` | this subject's deliverable (new folder per subject) |
+| `<学科>样板/高中X.html` | **旧口径，已废**：交付物现在统一落在 `课件/<学段>-<学科>-<课题>.html` |
+| `课件/高中-<学科>-<课题>.html` | this subject's deliverable; a subject may hold several lessons (化学 has 合成氨 and 银镜反应), so the topic is part of the file name |
+| `output/subjects.cjs` | 唯一清单：`ARTIFACT()` / `ARTIFACT_NAME()` / `ORIGINAL()` 在此派生路径，工具不许自己拼 `高中<学科>` |
 | `output/build/` | shared base app: `app.js`, `template.html`, `app.css`, `lesson-data.cjs`, `build.cjs`, three.js + playwright in `node_modules` |
 | `output/chemistry-rebuild/` | machinery to copy: `build.cjs`, `render-entry.js`, `capture.cjs`, `serve.cjs`, `verify.cjs`, `perf.cjs`, `*.test.cjs`, `baseline.json`, `refine.css` |
 | `output/<subject>-rebuild/` | your working dir (scene, kit, css, evidence) |
@@ -49,6 +51,8 @@ Do them in this order; each has a proof, and you must actually run the proof.
 1. **Freeze the baseline first.** Copy `chemistry-rebuild/baseline.json` (41 originals),
    then verify all 41 sha256 *before your first write* and again in the final verify.
    Also never write into `化学样板/` or another subject's already-delivered `样板/`.
+   文件名一致性由 `node output/check-naming.cjs` 把每份产物的 `<title>` 与文件名互相核验，
+   它已是打包链的一步（`finalize-repo.cjs` 第 2 步）——改了课题或学科名而不改文件名，那一步会红。
 2. **Pick the topic and the stage list with the user** (title, 6–8 stages, which
    controls, which signature element). A topic chosen silently is a re-rejection risk.
 3. **Content before pixels.** Write `lesson-data.cjs` stages: real textbook content,

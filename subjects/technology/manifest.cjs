@@ -4,7 +4,7 @@ const fs = require('node:fs'), path = require('node:path'), crypto = require('no
 const dir = __dirname;
 const SPEC = JSON.parse(fs.readFileSync(path.join(dir, 'subject-spec.json'), 'utf8'));
 const lesson = require(path.join(dir, 'lesson-data.cjs'));
-const art = path.resolve(dir, '..', '..', SPEC.cn + '样板', '高中' + SPEC.cn + '.html');
+const art = path.resolve(dir, '..', '..', SPEC.deliverable);
 if (!fs.existsSync(art)) throw new Error('产物尚未构建：' + art);
 const buf = fs.readFileSync(art);
 const fvPath = path.join(dir, 'evidence', 'functional-verification.json');
@@ -26,7 +26,7 @@ try {
 const perfPath = path.join(evDir, 'performance-comparison.json');
 const perf = fs.existsSync(perfPath) ? JSON.parse(fs.readFileSync(perfPath, 'utf8')) : null;
 const man = {
-  deliverable: SPEC.cn + '样板/高中' + SPEC.cn + '.html',
+  deliverable: SPEC.deliverable,
   bytes: buf.length,
   sha256: crypto.createHash('sha256').update(buf).digest('hex'),
   built: fs.statSync(art).mtime.toISOString(),

@@ -7,7 +7,8 @@ of `output/chemistry-rebuild/`. Copy names, not pedagogy.
 
 - `交付/高中{化学,历史,地理,政治,数学,物理,生物,英文,语文}.html` — the 9 rejected originals
   (read-only; also the perf A/B "old" side and the source of `before-*.png`).
-- `化学样板/高中化学.html`, `<other>样板/*.html` — accepted/other samples.
+- `化学样板/高中化学.html` — 只读质量基准（多科护栏按这个路径登记它，不参与改名）。
+- 交付物在 `课件/<学段>-<学科>-<课题>.html`；路径只由 `output/subjects.cjs` 的 ARTIFACT()/ARTIFACT_NAME() 派生。
 - `output/build/*` shared app files — patched **through** `build.cjs` string replacements,
   never edited in place (other subjects read them).
 
@@ -21,7 +22,7 @@ of `output/chemistry-rebuild/`. Copy names, not pedagogy.
 | `scene.js` | none (write fresh) | `window.buildScene({THREE,root,label,scenario,scene,sun,hemi})` → `{targets,setStage,update}` |
 | kit module (`river-kit.js`, `industrial.js`, …) | none | procedural canvas textures, material set, reusable props, sky/water/environment builders |
 | `<subject>.css` | `refine.css` + own | subject signature UI, vignette, serif/formula styling, responsive tweaks |
-| `serve.cjs` | chemistry | own port, `Cache-Control: no-store`, points at `<学科>样板/高中X.html` |
+| `serve.cjs` | chemistry | own port, `Cache-Control: no-store`, points at `课件/<新名>.html` |
 | `capture.cjs` | chemistry | stage count, tag, viewport 1440×1080 + 390×844, waits ≥1.5s per stage |
 | `capture-old.cjs` | new (5 lines) | file:// screenshots of `交付/高中X.html` for the contact sheet |
 | `<subject>.test.cjs` | chemistry `sample.test.cjs` | vm-run scene; assert targets==stages, finite matrices/vertices, mesh count, control→uniform effects, per-stage prop visibility |
@@ -57,7 +58,7 @@ stops matching, and after a successful build grep the produced HTML for the new 
 ```bash
 cd output/<subject>-rebuild
 node -e "…verify 41 baseline hashes…"        # before first write
-node build.cjs                                # emits <学科>样板/高中X.html
+node build.cjs                                # emits 课件/<学段>-<学科>-<课题>.html
 node serve.cjs &                              # background, own port, no-store
 node capture.cjs v1
 node --test <subject>.test.cjs

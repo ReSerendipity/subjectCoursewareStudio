@@ -4,7 +4,7 @@ const readJson=f=>JSON.parse(fs.readFileSync(path.join(ev,f),'utf8'));
 const manifest=readJson('manifest.json');
 const fn=readJson('functional-verification.json');
 const perf=readJson('performance-english.json');
-const file=path.resolve(dir,'../../英文样板/高中英文.html');
+const file=path.resolve(dir,'../../课件/高中-英语-定语从句.html');
 const bytes=fs.statSync(file).size;
 const sha256=crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 if(bytes!==manifest.bytes||sha256!==manifest.sha256)throw new Error('manifest mismatch');
@@ -12,11 +12,11 @@ const built=fs.statSync(file).mtime.toISOString();
 const evidenceFiles=['final-overview.png','final-stage-1.png','final-stage-2.png','final-stage-3.png','final-stage-4.png','final-stage-5.png','final-stage-6.png','final-mobile.png','verified-mobile.png','verified-signature.png','opened-window.png','before-overview.png','before-stage-5.png','改造前后对照.png','ui-atlas.png','functional-verification.json','performance-english.json','manifest.json','ledger.md'];
 const evidence=evidenceFiles.map(f=>({file:f,bytes:fs.statSync(path.join(ev,f)).size}));
 const review={
-  deliverable:'英文样板/高中英文.html',
+  deliverable:'课件/高中-英语-定语从句.html',
   bytes,
   sha256,
   built,
-  topic:'高中英文 · 定语从句 · 句子如何连接（七段句法铸造车间）',
+  topic:'高中英语 · 定语从句 · 句子如何连接（七段句法铸造车间）',
   stages:7,
   tests:{command:'node --test english.test.cjs',passed:7,total:7},
   design:{

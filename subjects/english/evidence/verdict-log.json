@@ -7,5 +7,23 @@
     "framesJudged": 8,
     "judgedVia": "acceptance/sheets/英文.png 逐格看过，可疑帧回到全分辨率复核",
     "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
+  },
+  {
+    "verdict": "通过",
+    "by": "user",
+    "at": "2026-11-05T11:40:16.360Z",
+    "artifactSha": "a45fbf197b8a908a60ddf263fa3377a315f96bd9182d0e2bec1e024a11d5a641",
+    "framesJudged": 8,
+    "judgedVia": "acceptance/sheets/英语.png 逐格看过，可疑帧回到全分辨率复核",
+    "note": "用户批准正名「英文→英语」。产物与被验收版本只差两行、字节数同为 825550：第 7 行 <title> 与第 3948 行 window.LESSON.subject 里的学科名，场景/材质/灯光/后处理一个字节没动（逐行 diff 计数 2，词频 英文 2→0、英语 0→2）。取景 8 张重截：按钮 7 个与台账 7 段一致，最暗均值 111/255，黑帧 0，页面报错 0。"
+  },
+  {
+    "verdict": "通过",
+    "by": "user",
+    "at": "2026-11-05T11:40:32.271Z",
+    "artifactSha": "a45fbf197b8a908a60ddf263fa3377a315f96bd9182d0e2bec1e024a11d5a641",
+    "framesJudged": 8,
+    "judgedVia": "acceptance/sheets/英语.png 逐格看过，可疑帧回到全分辨率复核",
+    "note": "用户批准的是「英文→英语」这一处正名，判定人记 user 的依据有两条：①该改动本身经用户点头；②新产物与已验收版本逐行 diff 只差 2 行（<title> 与 window.LESSON.subject 的学科名），字节数同为 825550，场景/材质/灯光/后处理一字节未动。这不是用户重看了新产物——画面结论沿用上次验收，凭的是上面那个逐行比对。取景 8 张重截复核：按钮 7 个与台账 7 段一致，最暗均值 111/255，黑帧 0，页面报错 0。"
   }
 ]

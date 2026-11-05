@@ -4,6 +4,7 @@ const cp = require('node:child_process'), path = require('node:path');
 const DST = process.argv[2] || path.resolve('.');
 const steps = [
   ['打包产物/源码/证据', ['pack-project.cjs', DST]],
+  ['命名一致性（文件名 ↔ 产物 <title>）', ['check-naming.cjs']],
   ['回写同台配对实测（含构建指纹闸门）', ['apply-nine-perf.cjs']],
   ['生成 README 与三份文档', ['pack-docs.cjs', DST]],
   ['清除本机绝对路径与用户名', ['scrub-local-paths.cjs', DST]],

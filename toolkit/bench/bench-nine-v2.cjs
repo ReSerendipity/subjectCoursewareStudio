@@ -6,7 +6,8 @@
 const { chromium } = require('./build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), crypto = require('node:crypto'), { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '..');
-const SUBS = require('./subjects.cjs').LIST.map(s => [s.id, s.cn]);
+const REG = require('./subjects.cjs');
+const SUBS = REG.LIST.map(s => [s.id, s]);
 const REPS = +(process.argv[2] || 3);
 const FRAMES = +(process.argv[3] || 40);
 const ONLY = (process.argv[4] || '').split(',').filter(Boolean);
@@ -81,12 +82,13 @@ async function one(browser, rel) {
   const rows = {};
   const med = a => a.length ? +a.slice().sort((x, y) => x - y)[a.length >> 1] : null;
   for (let rep = 0; rep < REPS; rep++) {
-    for (const [id, cn] of list) {
-      const nw = await one(browser, `${cn}样板/高中${cn}.html`);
+    for (const [id, ent] of list) {
+      const cn = require('./subjects.cjs').label(ent);
+      const nw = await one(browser, REG.ARTIFACT(ent));
       /* 新学科没有「第一轮初版」可配对——这是常态而不是异常。缺文件就只测新产物，
          并把 old 记为 null，让下游（apply-nine-perf / 台账）显式处理，而不是假装配上了。 */
-      const oldRel = `交付/高中${cn}.html`;
-      const old = fs.existsSync(path.join(ROOT, oldRel)) ? await one(browser, oldRel) : null;
+      const oldRel = REG.ORIGINAL(ent);
+      const old = oldRel && fs.existsSync(path.join(ROOT, oldRel)) ? await one(browser, oldRel) : null;
       (rows[id] = rows[id] || { cn, new: [], old: [], ...Object.fromEntries(Object.entries(nw).filter(([k]) => ['meshes', 'triangles', 'via'].includes(k))), oldMeshes: old && old.meshes, oldTris: old && old.triangles, oldVia: old && old.via, sha: nw.sha, bytes: nw.bytes, oldSha: old && old.sha });
       rows[id].new.push(nw); if (old) rows[id].old.push(old);
       console.log(`rep${rep + 1} ${cn}: 新 实况${nw.live}/冻结${nw.med}(${nw.via})  ` + (old ? `初版 实况${old.live}/冻结${old.med}(${old.via})  Δ实况${(nw.live - old.live).toFixed(1)} Δ冻结${(nw.med - old.med).toFixed(1)}` : '初版 无（新学科，无配对基线）') + `  网格${nw.meshes} 面${nw.triangles}`);

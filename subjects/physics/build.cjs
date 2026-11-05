@@ -1,7 +1,7 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 let esbuild;
 try { esbuild = require('esbuild'); } catch { esbuild = require('../chemistry-rebuild/node_modules/esbuild'); }
-const base = path.resolve(__dirname, '../build'), out = path.resolve(__dirname, '../../物理样板/高中物理.html');
+const base = path.resolve(__dirname, '../build'), out = path.resolve(__dirname, '../../课件/高中-物理-电磁感应.html');
 const read = (file, dir = __dirname) => fs.readFileSync(path.join(dir, file), 'utf8');
 function literal(v) {
   if (typeof v === 'function') { const t = v.toString(); return '(' + (/^function/.test(t) ? t : 'function ' + t) + ')'; }

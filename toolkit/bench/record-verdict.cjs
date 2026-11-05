@@ -2,8 +2,9 @@
    否则产物后来变了，旧的「通过」会被当成对新产物的认可（性能数字我已经踩过这个坑，
    画面判定同理）。 */
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+const REG = require('./subjects.cjs');
 const ROOT = path.resolve(__dirname, '..');
-const MAP = Object.fromEntries(require('./subjects.cjs').LIST.map(s => [s.id, s.cn]));
+const MAP = Object.fromEntries(REG.LIST.map(s => [s.id, s]));
 const argv = process.argv.slice(2);
 const byIdx = argv.findIndex(a => a.startsWith('--by='));
 /* 判定人必须写实：我自查的不能记成 user 认可，否则产物一改，「用户已通过」就是假凭证 */
@@ -12,11 +13,12 @@ if (!['user', 'agent'].includes(by)) { console.error('--by 只能是 user / agen
 const [idArg, verdictArg, ...rest] = argv;
 if (!MAP[idArg]) { console.error('未知科目：' + idArg + '（可选 ' + Object.keys(MAP).join('、') + '）'); process.exit(2); }
 if (!['通过', '打回'].includes(verdictArg)) { console.error('结论只能是 通过 / 打回'); process.exit(2); }
-const cn = MAP[idArg];
-const art = path.join(ROOT, cn + '样板', '高中' + cn + '.html');
+const ent = MAP[idArg];
+const cn = REG.label(ent);
+const art = path.join(ROOT, REG.ARTIFACT(ent));
 const sha = crypto.createHash('sha256').update(fs.readFileSync(art)).digest('hex');
 const manPath = path.join(__dirname, idArg + '-rebuild', 'evidence', 'review-manifest.json');
-const shotsDir = path.join(__dirname, 'acceptance', cn);
+const shotsDir = path.join(__dirname, 'acceptance', ent.shotDir);
 const frames = fs.existsSync(shotsDir) ? fs.readdirSync(shotsDir).filter(f => f.endsWith('.png')).length : 0;
 if (!frames) throw new Error('该科没有取景图，无法登记验收（先跑 acceptance-shots.cjs）');
 const man = JSON.parse(fs.readFileSync(manPath, 'utf8'));

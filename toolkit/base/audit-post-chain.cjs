@@ -9,12 +9,10 @@
    退出码：0=全部一致；1=有不一致；2=跑不起来（页面报错/取不到合成链）。 */
 const { chromium } = require('../build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
+const REG = require('../subjects.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const usedArgs = process.argv.slice(2).length > 0;
-const FILES = usedArgs ? process.argv.slice(2) : [
-  ['chemistry', '化学'], ['chinese', '语文'], ['math', '数学'], ['english', '英文'], ['physics', '物理'],
-  ['biology', '生物'], ['history', '历史'], ['geography', '地理'], ['politics', '政治']
-].map(([, cn]) => path.join(ROOT, cn + '样板', '高中' + cn + '.html'));
+const FILES = usedArgs ? process.argv.slice(2) : REG.LIST.map(ent => path.join(ROOT, REG.ARTIFACT(ent)));
 /* 八科的 createPost 返回对象被 app 闭包拿住，页面上取不到 composer——看不见不等于合格，
    所以先用 getter/setter 劫持 window.createPost，把返回对象里的 composer 抄到 window.__post。 */
 const TRAP = () => {

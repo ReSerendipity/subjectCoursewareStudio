@@ -5,7 +5,8 @@
    所以不在生成器里插代码，改在「写回之后」统一搬运一次，判定以仓库里那份为权威。
    规则：只有产物 sha 一致才跟随；sha 变了就不跟随并点名要重录——绝不把旧判定挂到新产物上。 */
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
-const REG = require('./subjects.cjs').LIST;
+const REG = require('./subjects.cjs');
+const LIST = REG.LIST;
 const REPO = process.env.COURSEWARE_REPO || '.';
 const ROOT = path.resolve(__dirname, '..');
 const OUT = __dirname;
@@ -13,12 +14,12 @@ const only = (process.argv[2] || '').split(',').filter(Boolean);
 /* 判定的锚是「产物文件的哈希」，与 record-verdict 的取法一致。
    manifest 里的 sha256 字段各科含义不同（有的指产物、有的指证据），拿它当锚会误报五科「需重录」。 */
 const artifactSha = cn => {
-  const p = path.join(ROOT, `${cn}样板`, `高中${cn}.html`);
+  const p = path.join(ROOT, REG.ARTIFACT(cn));
   return fs.existsSync(p) ? crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex') : null;
 };
 
 const results = [];
-for (const s of only.length ? REG.filter(x => only.includes(x.id)) : REG) {
+for (const s of only.length ? LIST.filter(x => only.includes(x.id)) : LIST) {
   const freshP = path.join(OUT, s.id + '-rebuild', 'evidence', 'review-manifest.json');
   const authP = path.join(REPO, 'subjects', s.id, 'evidence', 'review-manifest.json');
   if (!fs.existsSync(freshP)) { results.push([s.id, '工作区无 review-manifest', 'skip']); continue; }

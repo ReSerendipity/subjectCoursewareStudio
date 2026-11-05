@@ -3,11 +3,15 @@
 const { chromium } = require('../build/node_modules/playwright');
 const path = require('node:path'), { pathToFileURL } = require('node:url'), fs = require('node:fs'), crypto = require('node:crypto');
 const SPEC = JSON.parse(fs.readFileSync(path.join(__dirname, 'subject-spec.json'), 'utf8'));
-const cn = SPEC.cn, full = path.basename(SPEC.deliverable, '.html');
-const newFile = path.resolve(__dirname, '../../' + cn + '样板', full + '.html');
-const oldFile = path.resolve(__dirname, '../../交付', full + '.html');
-const refFile = path.resolve(__dirname, '../../化学样板', '高中化学.html');
-const baseline = fs.existsSync(oldFile) ? { file: oldFile, role: '第一轮初版' } : { file: refFile, role: '化学样板（本科无第一轮初版，参照它）' };
+const REG = require('../subjects.cjs');
+const ent = REG.byId.get(SPEC.id);
+const newFile = path.resolve(__dirname, '..', '..', SPEC.deliverable);
+/* 初版按注册表给：新学科与专题课没有第一轮初版，返回 null 时显式改用质量基准当参照，
+   绝不按学科名去猜一个初版（银镜反应若按「化学」去拼，会配到合成氨那节课的旧文件）。 */
+const origRel = REG.ORIGINAL(ent);
+const oldFile = origRel ? path.resolve(__dirname, '..', '..', origRel) : null;
+const refFile = path.resolve(__dirname, '..', '..', REG.SAMPLE_BAR);
+const baseline = oldFile && fs.existsSync(oldFile) ? { file: oldFile, role: '第一轮初版' } : { file: refFile, role: '化学基准（本科无第一轮初版，参照它）' };
 
 async function measure(browser, file) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1080 }, deviceScaleFactor: 1 });

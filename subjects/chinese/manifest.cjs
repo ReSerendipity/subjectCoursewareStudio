@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'../..');
-const file=path.join(root,'语文样板','高中语文.html');const html=fs.readFileSync(file);
+const file=path.join(root,'课件','高中-语文-赤壁赋.html');const html=fs.readFileSync(file);
 const v=JSON.parse(fs.readFileSync(path.join(__dirname,'evidence/functional-verification.json'),'utf8'));
 const p=JSON.parse(fs.readFileSync(path.join(__dirname,'evidence/performance-night-river.json'),'utf8'));
 const shots=['final-overview.png','final-stage-1.png','final-stage-2.png','final-stage-3.png','final-stage-4.png','final-stage-5.png','final-stage-6.png','final-stage-7.png','final-mobile.png','verified-mobile.png','before-overview.png','before-stage-4.png','改造前后对照.png'];

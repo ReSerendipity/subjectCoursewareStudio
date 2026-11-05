@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),esbuild=require('esbuild');
-const base=path.resolve(__dirname,'../build'),out=path.resolve(__dirname,'../../化学样板/高中化学.html');
+const base=path.resolve(__dirname,'../build'),out=path.resolve(__dirname,'../../课件/高中-化学-合成氨的生产流程.html');
 const read=(file,dir=__dirname)=>fs.readFileSync(path.join(dir,file),'utf8');
 function literal(v){if(typeof v==='function'){const t=v.toString();return '('+(/^function/.test(t)?t:'function '+t)+')';}if(Array.isArray(v))return '['+v.map(literal).join(',')+']';if(v&&typeof v==='object')return '{'+Object.entries(v).map(([k,x])=>JSON.stringify(k)+':'+literal(x)).join(',')+'}';return JSON.stringify(v);}
 function replace(source,old,next){if(!source.includes(old))throw new Error('Missing anchor: '+old.slice(0,70));return source.replace(old,next);}

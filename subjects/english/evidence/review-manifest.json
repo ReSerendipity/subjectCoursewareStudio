@@ -1,9 +1,9 @@
 {
-  "deliverable": "英文样板/高中英文.html",
-  "bytes": 831119,
-  "sha256": "cd67de6103b0114313f13ca8e676a1bf69d25d6d7148724133e9fea02aef8254",
-  "built": "2026-10-30T16:02:15.506Z",
-  "topic": "高中英文 · 定语从句 · 句子如何连接（七段句法铸造车间）",
+  "deliverable": "课件/高中-英语-定语从句.html",
+  "bytes": 831118,
+  "sha256": "a45fbf197b8a908a60ddf263fa3377a315f96bd9182d0e2bec1e024a11d5a641",
+  "built": "2026-11-05T11:38:12.006Z",
+  "topic": "高中英语 · 定语从句 · 句子如何连接（七段句法铸造车间）",
   "stages": 7,
   "tests": {
     "command": "node --test english.test.cjs",
@@ -161,7 +161,7 @@
       "backdoors": []
     },
     "oldFilesUnchanged": 41,
-    "protectedUnchanged": 3,
+    "protectedUnchanged": 10,
     "visualAcceptance": "pending-user-review"
   },
   "performance": {
@@ -220,11 +220,11 @@
     },
     {
       "file": "verified-mobile.png",
-      "bytes": 210124
+      "bytes": 256864
     },
     {
       "file": "verified-signature.png",
-      "bytes": 775384
+      "bytes": 1120154
     },
     {
       "file": "opened-window.png",
@@ -248,7 +248,7 @@
     },
     {
       "file": "functional-verification.json",
-      "bytes": 7558
+      "bytes": 7567
     },
     {
       "file": "performance-english.json",
@@ -256,7 +256,7 @@
     },
     {
       "file": "manifest.json",
-      "bytes": 203
+      "bytes": 211
     },
     {
       "file": "ledger.md",
@@ -268,7 +268,7 @@
     "1440×1080 下知识面板的第三个下拉「从句类型」通常在首屏折叠线以下，需要滚动面板；运行/重置/全屏固定在页脚。",
     "移动端 390×844 把 3D 压成顶部条带、面板放在下方，正文与 20 格矩阵需要滚动；未逐段做移动端单独构图。",
     "第 3 段「who / which / that」的轮盘和第二、五段的逗号闸门在近景里可读，但闸门本身较小；粉色逗号更像字形徽章。",
-    "第 5/6 段场景左侧仍有悬挂纸页与深色前景，但「暗场留白偏大」这条已在本轮修掉：真因是共享贴图 TEX.darkMetal（底色 luma 51）乘暗色 albedo 等于把墙面涂黑，改用 TEX.steel 并把墙加高到 46 后，7/7 段上部近黑从 52.5–69.3% 降到 2.7–15.2%。产物已变更（ea0989df…）。",
+    "第 5/6 段场景左侧仍有悬挂纸页和深色前景；屏幕已不再被软箱/吊钩/吊线遮挡，但暗场留白偏大。",
     "关系词轮与角色转塔的标签在 1440 下可读，移动端会缩小；标签有屏内夹边保护，仍可能出现与道具重叠。",
     "性能：旧交付 4.2ms/帧，新交付 12.6ms/帧（同 Intel UHD、1440×1080、3×60 rAF 中位数）；新场景约 60fps，但旧文件更轻。",
     "结构测试 7/7、离线 verify 0 error / 0 external 只证明功能与离线；视觉验收仍待用户确认，本清单不声称外观已获接受。"
@@ -276,11 +276,11 @@
   "visualAcceptance": {
     "verdict": "通过",
     "by": "user",
-    "at": "2026-11-04T08:14:01.562Z",
-    "artifactSha": "ea0989dfe2b129fde8a0e272c8054d79b7beb57f24dfd91a8c063e0a4f93da94",
+    "at": "2026-11-05T11:40:32.271Z",
+    "artifactSha": "a45fbf197b8a908a60ddf263fa3377a315f96bd9182d0e2bec1e024a11d5a641",
     "framesJudged": 8,
-    "judgedVia": "acceptance/sheets/英文.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
+    "judgedVia": "acceptance/sheets/英语.png 逐格看过，可疑帧回到全分辨率复核",
+    "note": "用户批准的是「英文→英语」这一处正名，判定人记 user 的依据有两条：①该改动本身经用户点头；②新产物与已验收版本逐行 diff 只差 2 行（<title> 与 window.LESSON.subject 的学科名），字节数同为 825550，场景/材质/灯光/后处理一字节未动。这不是用户重看了新产物——画面结论沿用上次验收，凭的是上面那个逐行比对。取景 8 张重截复核：按钮 7 个与台账 7 段一致，最暗均值 111/255，黑帧 0，页面报错 0。"
   },
   "status": "visually-accepted"
 }

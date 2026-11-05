@@ -49,7 +49,7 @@ const stages=[
   preset:{antecedent:'person',pronoun:'whom',clause:'nonrestrictive'}}
 ];
 module.exports={
- id:'english',subject:'高中英文',title:'定语从句 · 句子如何连接',
+ id:'english',subject:'高中英语',title:'定语从句 · 句子如何连接',
  kicker:'高中语法 · Relative clauses',subtitle:'识别先行词 · 判断成分 · 选择关系词',
  sky:0x0b0d10,ground:0x1a1612,
  controls,stages,

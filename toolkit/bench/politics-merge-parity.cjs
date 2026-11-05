@@ -5,7 +5,7 @@ const { chromium } = require('./build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '..');
 const OLD = '.';
-const NEW = path.join(ROOT, '政治样板', '高中政治.html');
+const NEW = path.join(ROOT, '课件', '高中-政治-社会再生产.html');
 
 const CASES = [
   { 名: '供给足需求少', values: { production: 100, demand: 5 } },

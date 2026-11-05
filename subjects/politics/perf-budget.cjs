@@ -5,7 +5,7 @@
 const { chromium } = require('../build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '../..');
-const FILE = path.resolve(__dirname, process.env.PERF_FILE || '../../政治样板/高中政治.html');
+const FILE = path.resolve(__dirname, process.env.PERF_FILE || '../../课件/高中-政治-社会再生产.html');
 const REF = path.join(ROOT, process.env.PERF_REF || '化学样板/高中化学.html');
 const REPS = +(process.argv[2] || 3);
 const TOLERANCE = +(process.env.PERF_TOLERANCE || 1.15);   // 允许比参照慢 15%

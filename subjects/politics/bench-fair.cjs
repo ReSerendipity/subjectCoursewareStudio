@@ -3,10 +3,10 @@ const { chromium } = require('../build/node_modules/playwright');
 const path = require('node:path'), { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '../..');
 const FILES = [
-  ['政治-新', '政治样板/高中政治.html'],
+  ['政治-新', '课件/高中-政治-社会再生产.html'],
   ['政治-初版', '交付/高中政治.html'],
   ['化学-样板', '化学样板/高中化学.html'],
-  ['语文-新', '语文样板/高中语文.html'],
+  ['语文-新', '课件/高中-语文-赤壁赋.html'],
 ];
 const REPS = +(process.argv[2] || 5);
 const measure = () => new Promise(res => {

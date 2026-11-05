@@ -38,7 +38,7 @@ function analyze(file) {
   return { all: region(0, W), visible: region(0, x1v), topDarkPct };
 }
 const rows = [];
-const SUBJECTS = require('./subjects.cjs').LIST.map(s => s.cn);
+const SUBJECTS = require('./subjects.cjs').LIST.map(s => s.shotDir);
 /* 只认这九个目录：改前留档（acceptance-before-<科>）和拼图目录（sheets）都不是科目，
    早先按「凡目录皆科目」把它们当成第 10 科算进了统计 */
 for (const cn of fs.readdirSync(DIR).filter(d => fs.statSync(path.join(DIR, d)).isDirectory() && SUBJECTS.includes(d))) {

@@ -5,7 +5,7 @@
    每块单独一次 evaluate 并分段回报（切档/首帧/预热/计时），卡在哪一段看得见。 */
 const { chromium } = require('../build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
-const FILE = path.resolve(__dirname, process.env.PERF_FILE || '../../政治样板/高中政治.html');
+const FILE = path.resolve(__dirname, process.env.PERF_FILE || '../../课件/高中-政治-社会再生产.html');
 const ROUNDS = +(process.argv[2] || 3);
 const FRAMES = +(process.argv[3] || 20);
 const STAGE = +(process.argv[4] || 6);

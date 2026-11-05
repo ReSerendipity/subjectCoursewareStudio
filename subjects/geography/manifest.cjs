@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const dir=__dirname,ev=path.join(dir,'evidence');
-const deliverable=path.resolve(dir,'../../地理样板/高中地理.html');
+const deliverable=path.resolve(dir,'../../课件/高中-地理-水循环.html');
 const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const functional=JSON.parse(fs.readFileSync(path.join(ev,'functional-verification.json'),'utf8'));
 const perf=JSON.parse(fs.readFileSync(path.join(ev,'performance-geography.json'),'utf8'));
@@ -21,7 +21,7 @@ const srcFiles=['scene.js','geography-kit.js','lesson-data.cjs','hydro-ui.js','g
 const manifest={
  generatedAt:new Date().toISOString(),
  subject:'高中地理',topic:'水循环 · 一滴水的旅程',
- deliverable:{file:'地理样板/高中地理.html',bytes:fs.statSync(deliverable).size,sha256:sha(deliverable),offlineSingleFile:true},
+ deliverable:{file:'课件/高中-地理-水循环.html',bytes:fs.statSync(deliverable).size,sha256:sha(deliverable),offlineSingleFile:true},
  pipeline:{build:'output/geography-rebuild/build.cjs',scene:'output/geography-rebuild/scene.js + geography-kit.js',content:'output/geography-rebuild/lesson-data.cjs + hydro-ui.js'},
  signatureElement:'海洋—陆地—大气一体剖面立体模型：九层地层切面 + 含水层/隔水层 + 三条水循环路径（海陆间/海上内/陆地内）+ 一滴水的连续追踪',
  lessonStages:functional.stages,

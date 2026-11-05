@@ -1,6 +1,6 @@
 const { chromium } = require('../build/node_modules/playwright');
 const path = require('node:path'), { pathToFileURL } = require('node:url');
-const file = path.resolve(__dirname, '../../物理样板/高中物理.html');
+const file = path.resolve(__dirname, '../../课件/高中-物理-电磁感应.html');
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-background-timer-throttling'] });
   try {

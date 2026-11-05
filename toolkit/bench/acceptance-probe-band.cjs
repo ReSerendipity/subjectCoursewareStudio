@@ -5,6 +5,7 @@
    这版直接把每个网格的包围盒投到屏幕，算它在目标带子里占了多少像素——占屏者才是成因。 */
 const { chromium } = require('../build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
+const REG = require('../subjects.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const cn = process.argv[2] || '英文';
 const stage = +(process.argv[3] || 0);
@@ -63,7 +64,7 @@ const scan = () => {
 };
 
 (async () => {
-  const file = path.join(ROOT, cn + '样板', '高中' + cn + '.html');
+  const file = path.join(ROOT, REG.ARTIFACT(cn));
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-background-timer-throttling'] });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1080 }, deviceScaleFactor: 1 });

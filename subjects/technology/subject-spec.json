@@ -1,9 +1,9 @@
 {
   "id": "technology",
   "cn": "通用技术",
-  "title": "闭环控制系统：恒温水箱如何自己稳住温度",
+  "title": "闭环控制系统",
   "stages": 7,
-  "deliverable": "通用技术样板/高中通用技术.html",
+  "deliverable": "课件/高中-通用技术-闭环控制系统.html",
   "app": {
     "exposure": 1,
     "fov": 43,
@@ -56,5 +56,9 @@
     "regenerator"
   ],
   "exclusivePairs": [],
-  "visualAcceptance": "pending-user-review"
+  "visualAcceptance": "pending-user-review",
+  "level": "高中",
+  "subject": "通用技术",
+  "topic": "闭环控制系统",
+  "slug": "闭环控制系统"
 }

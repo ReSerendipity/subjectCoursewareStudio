@@ -3,9 +3,10 @@
    目的：把「看起来像缺贴图」变成「就是名为 X 的网格，material.map=null」。 */
 const { chromium } = require('./build/node_modules/playwright');
 const path = require('node:path'), { pathToFileURL } = require('node:url');
+const REG = require('./subjects.cjs');
 const [cn, stage, pts] = process.argv.slice(2);
 if (!cn || !stage || !pts) { console.error('用法：node probe-pixel.cjs <中文名> <段号> <x,y[;x,y…]>'); process.exit(2); }
-const file = path.resolve(__dirname, '..', cn + '样板', `高中${cn}.html`);
+const file = path.resolve(__dirname, '..', REG.ARTIFACT(cn));
 const probe = ({ points, w, h }) => {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const out = [];

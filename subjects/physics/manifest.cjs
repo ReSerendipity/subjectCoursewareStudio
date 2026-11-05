@@ -1,7 +1,7 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 const ev = path.join(__dirname, 'evidence');
-const deliverable = path.resolve(__dirname, '../../物理样板/高中物理.html');
+const deliverable = path.resolve(__dirname, '../../课件/高中-物理-电磁感应.html');
 const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const functional = JSON.parse(fs.readFileSync(path.join(ev, 'functional-verification.json'), 'utf8'));
 const perf = JSON.parse(fs.readFileSync(path.join(ev, 'performance-generator.json'), 'utf8'));

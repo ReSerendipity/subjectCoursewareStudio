@@ -1,3 +1,3 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
-const root=path.resolve(__dirname,'../../数学样板');
+const root=path.resolve(__dirname,'../../课件');
 http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new URL(req.url,'http://localhost').pathname);}catch{res.writeHead(400);return res.end();}const name=p==='/'?'高中数学.html':path.basename(p),file=path.join(root,name);if(!name.endsWith('.html')||!fs.existsSync(file)){res.writeHead(404);return res.end();}res.setHeader('Content-Type','text/html;charset=utf-8');res.setHeader('Cache-Control','no-store, no-cache, must-revalidate');res.setHeader('Pragma','no-cache');fs.createReadStream(file).pipe(res);}).listen(8772,'127.0.0.1',()=>console.log('Math preview http://127.0.0.1:8772'));

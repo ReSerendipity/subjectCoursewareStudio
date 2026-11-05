@@ -1,13 +1,14 @@
 /* 用当前产物刷新各科 review-manifest.json 的 sha256/bytes；
    若该科 functional-verification.json 记的是另一个构建，直接报错——先重跑验证再收清单。 */
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+const REG = require('./subjects.cjs');
 const ROOT = path.resolve(__dirname, '..');
-const SUBS = [['chemistry', '化学'], ['chinese', '语文'], ['math', '数学'], ['english', '英文'], ['physics', '物理'], ['biology', '生物'], ['history', '历史'], ['geography', '地理'], ['politics', '政治']];
+const SUBS = REG.LIST.map(s => [s.id, s]);
 const only = (process.argv[2] || '').split(',').filter(Boolean);
 const changed = [];
-for (const [id, cn] of SUBS) {
+for (const [id, ent] of SUBS) {
   if (only.length && !only.includes(id)) continue;
-  const art = path.join(ROOT, cn + '样板', '高中' + cn + '.html');
+  const art = path.join(ROOT, REG.ARTIFACT(ent));
   const man = path.join(__dirname, id + '-rebuild', 'evidence', 'review-manifest.json');
   if (!fs.existsSync(art) || !fs.existsSync(man)) { console.log(`跳过 ${id}（产物或清单缺失）`); continue; }
   const buf = fs.readFileSync(art);

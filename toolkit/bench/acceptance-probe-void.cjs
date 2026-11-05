@@ -3,13 +3,14 @@
    所以打回之前，先让场景自己回答：那片黑到底是"没有几何体"、"被雾吞了"，还是"背景色就是黑"。 */
 const { chromium } = require('../build/node_modules/playwright');
 const path = require('node:path'), { pathToFileURL } = require('node:url');
+const REG = require('../subjects.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const MAP = { 英文: 'english', 语文: 'chinese', 数学: 'math' };
 const cn = process.argv[2] || '英文';
 const stage = +(process.argv[3] || 0);
 
 (async () => {
-  const file = path.join(ROOT, cn + '样板', '高中' + cn + '.html');
+  const file = path.join(ROOT, REG.ARTIFACT(cn));
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-background-timer-throttling'] });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1080 }, deviceScaleFactor: 1 });

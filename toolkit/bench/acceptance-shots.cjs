@@ -4,9 +4,10 @@
          node acceptance-shots.cjs 化学       # 只跑一科 */
 const { chromium } = require('./build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
+const REG = require('./subjects.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(__dirname, 'acceptance');
-const SUBS = require('./subjects.cjs').LIST.map(s => [s.cn, s.stages]);
+const SUBS = REG.LIST.map(s => [s.shotDir, s]);
 const only = process.argv[2];
 const { stats } = require('./png-luma.cjs');
 /* 亮度从截图文件本身算（见 png-luma.cjs 的说明）；在页面里 readPixels 会读到空缓冲。 */
@@ -14,9 +15,10 @@ const { stats } = require('./png-luma.cjs');
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-background-timer-throttling'] });
   const report = [];
-  for (const [cn, stages] of SUBS) {
+  for (const [cn, ent] of SUBS) {
+    const stages = ent.stages;
     if (only && only !== cn) continue;
-    const file = path.join(ROOT, cn + '样板', '高中' + cn + '.html');
+    const file = path.join(ROOT, REG.ARTIFACT(ent));
     if (!fs.existsSync(file)) { console.log(cn + '：产物缺失，跳过'); continue; }
     const dir = path.join(OUT, cn); fs.mkdirSync(dir, { recursive: true });
     const page = await browser.newPage({ viewport: { width: 1440, height: 1080 }, deviceScaleFactor: 1 });

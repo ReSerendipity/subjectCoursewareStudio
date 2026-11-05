@@ -1,5 +1,5 @@
 const {chromium}=require('../build/node_modules/playwright');const path=require('node:path'),url=require('node:url'),fs=require('node:fs');
-const files={old:path.resolve(__dirname,'../../交付/高中政治.html'),new:path.resolve(__dirname,'../../政治样板/高中政治.html')};
+const files={old:path.resolve(__dirname,'../../交付/高中政治.html'),new:path.resolve(__dirname,'../../课件/高中-政治-社会再生产.html')};
 async function measure(browser,file){
  const page=await browser.newPage({viewport:{width:1440,height:1080},deviceScaleFactor:1});
  await page.goto(url.pathToFileURL(file).href);

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
 const root=path.resolve(__dirname,'../..'),ev=path.join(__dirname,'evidence');
-const file=path.join(root,'历史样板','高中历史.html');
+const file=path.join(root,'课件','高中-历史-工业革命.html');
 const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const read=(f)=>{try{return JSON.parse(fs.readFileSync(path.join(ev,f),'utf8'));}catch{return null;}};
 const functional=read('functional-verification.json'),perf=read('performance-AB.json');
@@ -10,7 +10,7 @@ const evidence=fs.readdirSync(ev).filter(f=>/\.(png|json)$/.test(f)&&!/^(probe-|
 const manifest={
  status:'awaiting-visual-acceptance',
  builtAt:new Date().toISOString(),
- deliverable:{path:file,relative:'历史样板/高中历史.html',bytes:fs.statSync(file).size,sha256:sha(file),singleFile:true,offlineVerified:true},
+ deliverable:{path:file,relative:'课件/高中-历史-工业革命.html',bytes:fs.statSync(file).size,sha256:sha(file),singleFile:true,offlineVerified:true},
  subject:'高中历史 · 中外历史纲要（下）· 工业革命',
  teachingViews:8,
  signature:'年份时间轴 + 来源卡片 + 因果轨（技术 → 生产组织 → 社会）+ 成就/代价标签',

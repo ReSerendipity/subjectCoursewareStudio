@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');let esbuild;try{esbuild=require('esbuild');}catch{esbuild=require('../chemistry-rebuild/node_modules/esbuild');}
-const base=path.resolve(__dirname,'../build'),out=path.resolve(__dirname,'../../英文样板/高中英文.html');
+const base=path.resolve(__dirname,'../build'),out=path.resolve(__dirname,'../../课件/高中-英语-定语从句.html');
 const read=(file,dir=__dirname)=>fs.readFileSync(path.join(dir,file),'utf8');
 function literal(v){if(typeof v==='function'){const t=v.toString();return '('+(/^function/.test(t)?t:'function '+t)+')';}if(Array.isArray(v))return '['+v.map(literal).join(',')+']';if(v&&typeof v==='object')return '{'+Object.entries(v).map(([k,x])=>JSON.stringify(k)+':'+literal(x)).join(',')+'}';return JSON.stringify(v);}
 function replace(source,old,next){if(!source.includes(old))throw new Error('Missing anchor: '+old.slice(0,80));return source.replace(old,next);}
@@ -41,7 +41,7 @@ function replace(source,old,next){if(!source.includes(old))throw new Error('Miss
  const card='<div id="en-signature"><div class="en-sig-head"><span>句法装配图</span><div><b id="en-status">成立</b><em id="en-kind">限制性</em></div></div><canvas id="en-canvas" width="560" height="190" aria-label="定语从句句法装配示意"></canvas><div id="en-sentence"></div><div id="en-rule"></div><div id="en-matrix"></div></div>';
  template=replace(template,'<div id="feedback" class="callout"><strong></strong><p></p></div></details>','<div id="feedback" class="callout"><strong></strong><p></p></div>'+card+'</details>');
  template=replace(template,'<title>__TITLE__</title>','<title>__TITLE__</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2310202c%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Georgia%22 font-size=%2218%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23ffd27a%22%3EAa%3C/text%3E%3C/svg%3E">');
- const parts={TITLE:'高中英文 · 定语从句 · 句子如何连接',CSS:read('app.css',base)+'\n'+read('refine.css')+'\n'+read('english.css'),THREE:bundle.outputFiles[0].text,DATA:literal(lesson),KIT:read('grammar.cjs')+'\n'+read('syntax-kit.js'),SCENE:read('scene.js'),APP:app};
+ const parts={TITLE:'高中英语 · 定语从句 · 句子如何连接',CSS:read('app.css',base)+'\n'+read('refine.css')+'\n'+read('english.css'),THREE:bundle.outputFiles[0].text,DATA:literal(lesson),KIT:read('grammar.cjs')+'\n'+read('syntax-kit.js'),SCENE:read('scene.js'),APP:app};
  const html=template.replace(/__(TITLE|CSS|THREE|DATA|KIT|SCENE|APP)__/g,(_,key)=>parts[key]);
  fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,html);fs.writeFileSync(path.join(__dirname,'app.built.js'),app);
  fs.writeFileSync(path.join(__dirname,'evidence/manifest.json'),JSON.stringify({file:out,bytes:Buffer.byteLength(html),sha256:crypto.createHash('sha256').update(html).digest('hex')},null,2));

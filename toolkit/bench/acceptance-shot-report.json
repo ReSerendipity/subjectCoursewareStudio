@@ -1,7 +1,16 @@
 {
   "method": "每科一次加载逐段截图；每张解 PNG 算平均亮度，mean<6 或 darkPct>60% 判黑帧",
-  "generatedAt": "2026-11-05T03:24:12.610Z",
+  "generatedAt": "2026-11-05T11:39:47.210Z",
   "report": [
+    {
+      "cn": "英文",
+      "ledgerStages": 7,
+      "capturedButtons": 7,
+      "shots": 8,
+      "minMean": 110.9,
+      "darkFrames": [],
+      "pageErrors": 0
+    },
     {
       "cn": "化学",
       "ledgerStages": 10,
@@ -30,11 +39,11 @@
       "pageErrors": 0
     },
     {
-      "cn": "英文",
+      "cn": "英语",
       "ledgerStages": 7,
       "capturedButtons": 7,
       "shots": 8,
-      "minMean": 110.9,
+      "minMean": 111,
       "darkFrames": [],
       "pageErrors": 0
     },

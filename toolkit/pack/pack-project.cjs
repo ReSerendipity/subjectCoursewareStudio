@@ -2,9 +2,11 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const SRC = '<源工作区>';
 const DST = process.argv[2] || '.';
-const { LIST: REGISTRY } = require('./subjects.cjs');
+const REG = require('./subjects.cjs');
+const { LIST: REGISTRY, ARTIFACT, ARTIFACT_NAME, ORIGINAL } = REG;
 /* 学科清单唯一来源是 subjects.cjs；这里保持原来的三元组形状给下游用 */
-const SUBJECTS = REGISTRY.map(s => [s.id, s.full, s.topic]);
+const labelOf = s => s.subject + '·' + s.topic;
+const SUBJECTS = REGISTRY.map(s => [s.id, labelOf(s), s.topic, s]);
 const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const size = f => fs.statSync(f).size;
 const dir = p => fs.mkdirSync(p, { recursive: true });
@@ -83,21 +85,21 @@ function build() {
   dir(path.join(DST, 'archive', 'first-batch-rejected'));
   dir(path.join(DST, 'docs'));
   /* 1+2 最终产物与初版 */
-  for (const [, cn] of SUBJECTS) {
-    const folder = cn.replace('高中', '') + '样板';
-    const s = path.join(SRC, folder, cn + '.html');
+  for (const ent of REGISTRY) {
+    const s = path.join(SRC, ARTIFACT(ent));
     if (!fs.existsSync(s)) { notes.push('缺产物：' + s); continue; }
-    const d = path.join(DST, 'courseware', cn + '.html');
+    const d = path.join(DST, 'courseware', ARTIFACT_NAME(ent));
     fs.copyFileSync(s, d);
-    if (sha(s) !== sha(d)) throw new Error('产物 sha256 回读不一致：' + cn);
-    const old = path.join(SRC, '交付', cn + '.html');
-    if (fs.existsSync(old)) fs.copyFileSync(old, path.join(DST, 'archive', 'first-batch-rejected', cn + '.html'));
+    if (sha(s) !== sha(d)) throw new Error('产物 sha256 回读不一致：' + ARTIFACT_NAME(ent));
+    const oldRel = ORIGINAL(ent);
+    const old = oldRel ? path.join(SRC, oldRel) : null;
+    if (old && fs.existsSync(old)) fs.copyFileSync(old, path.join(DST, 'archive', 'first-batch-rejected', path.basename(old)));
   }
   /* 3 共享底座 */
   copyTree(path.join(SRC, 'output', 'build'), path.join(DST, 'toolkit', 'base'), isCode);
   /* 4 每科管线 + 精选证据 */
   const ledger = [];
-  for (const [id, cn, topic] of SUBJECTS) {
+  for (const [id, cn, topic, ent] of SUBJECTS) {
     const srcDir = path.join(SRC, 'output', id + '-rebuild');
     if (!fs.existsSync(srcDir)) { notes.push('缺管线目录：' + srcDir); continue; }
     const dstDir = path.join(DST, 'subjects', id);
@@ -119,8 +121,8 @@ function build() {
       }
     }
     const merged = Object.assign({}, readJson(path.join(srcDir, 'evidence', 'functional-verification.json')), readJson(path.join(srcDir, 'evidence', 'review-manifest.json')));
-    const deliverable = path.join(DST, 'courseware', cn + '.html');
-    ledger.push(Object.assign({ id, cn, topic, file: 'courseware/' + cn + '.html', bytes: size(deliverable), sha256: sha(deliverable) }, summarize(merged, path.join(srcDir, 'evidence'))));
+    const deliverable = path.join(DST, 'courseware', ARTIFACT_NAME(ent));
+    ledger.push(Object.assign({ id, cn, topic, subject: ent.subject, level: ent.level, artifact: ARTIFACT(ent), file: 'courseware/' + ARTIFACT_NAME(ent), bytes: size(deliverable), sha256: sha(deliverable) }, summarize(merged, path.join(srcDir, 'evidence'))));
   }
   /* 5 技能 */
   copyTree('<本机路径已省略>', path.join(DST, 'skills', 'rebuilding-courseware-subjects'), () => true);

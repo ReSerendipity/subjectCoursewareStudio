@@ -131,16 +131,19 @@ ${visualRows}
 自查时先看 \`output/acceptance/sheets/<科>.png\`（一科一张拼图，格子里印段号），可疑帧再回到单帧全分辨率复核。
 `;
 
-const readme = `# Subject-Courseware-Studio — 高中${ledger.length}科离线三维课件
+const chemName = (ledger.find(x => x.id === 'chemistry') || {}).file || 'courseware/化学.html';
+const readme = `# Subject-Courseware-Studio — ${ledger.length} 份离线三维课件（高中学段）
 
-${ledger.length}科课件按「化学样板」的画质门槛与验证闸门重建/新建后的**完整交付物 + 生产线 + 证据 + 流程技能**。
+${ledger.length} 份课件按「化学样板」的画质门槛与验证闸门重建/新建后的**完整交付物 + 生产线 + 证据 + 流程技能**。
+文件名口径是 \`<学段>-<学科>-<课题>.html\`：同一门课可以有多份课件，各占自己一节课，
+名字不再靠「高中化学」这种听着像整科的叫法。
 每个课件是一个自包含 HTML：双击即开，无网络、无外部请求、无构建产物依赖。
 
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
-| \`courseware/\` | ${ledger.length}个最终产物（${ledger.map(x => x.cn.replace('高中', '')).join('/')}.html） |
+| \`courseware/\` | ${ledger.length} 个最终产物：${ledger.map(x => '`' + short(x.file) + '`').join('、')} |
 | \`archive/first-batch-rejected/\` | 初版九件（已被打回的原版），性能 A/B 与前后对照的基线 |
 | \`toolkit/base/\` | 共享底座：\`app.js\`、\`template.html\`、\`app.css\`、\`lesson-data.cjs\`、\`build.cjs\`、\`scene-*.js\` 与共享测试 |
 | \`subjects/<id>/\` | 每科生产线：\`scene.js\`（化学为 \`plant.js\`/\`industrial.js\`/\`environment.js\`）+ 材质 kit + \`<id>.css\` + \`build.cjs\` + 结构测试 + \`verify.cjs\` + \`perf.cjs\` + 抓取脚本 + 精选证据 |
@@ -167,7 +170,7 @@ ${rows}
 ## 跑起来
 
 \`\`\`bash
-# 演示：直接打开 courseware/高中化学.html（file:// 即可）
+# 演示：直接打开 ${chemName}（file:// 即可）
 # 重建某一科
 cd toolkit/base && npm install          # three + playwright（本仓库不含 node_modules）
 cd ../../subjects/physics && node build.cjs && node --test physics.test.cjs && node verify.cjs && node perf.cjs
@@ -188,7 +191,7 @@ const auditPath = path.join(SRC_REL, 'output', 'post-chain-audit.json');
 const audit = fs.existsSync(auditPath) ? JSON.parse(fs.readFileSync(auditPath, 'utf8')) : null;
 /* 台账里的 cn 已含「高中」前缀，审计 JSON 记的是文件名——别再拼一次前缀（拼错过一次，
    结果是九科全被标成「未实测」，而「未实测」在本审计里是失败态，不是空值）。 */
-const rowFor = cn => audit && audit.rows.find(r => r.file === cn + '.html');
+const rowFor = l => audit && audit.rows.find(r => r.file === path.basename(l.file));
 const ratioOf = (r, kind) => { const s = r && r.initPasses ? r.initPasses.find(x => x.startsWith(kind)) : null; const m = s && s.match(/比例([\d.]+)/); return m ? m[1] : '—'; };
 const postAudit = ledger.map(l => {
   const f = path.join(DST, 'subjects', l.id, 'render-entry.js');
@@ -196,7 +199,7 @@ const postAudit = ledger.map(l => {
   const aoArgs = (s.match(/new SSAOPass\([^)]*\)/) || [''])[0];
   const hasAo = !!aoArgs;
   const ctorFull = hasAo && /innerWidth\s*,\s*innerHeight/.test(aoArgs);
-  const r = rowFor(l.cn);
+  const r = rowFor(l);
   const ao = ratioOf(r, 'SSAO'), bl = ratioOf(r, 'Bloom');
   const verdict = !s ? '无生产线源文件' : !r ? '未实测' : (r.inconsistent || []).length ? '实测不一致'
     : hasAo && ctorFull && ao !== '—' && +ao < .99 ? '构造≠实际' : '一致';
@@ -311,6 +314,18 @@ const sop = `# 生产流程（一科一遍）
 ## 重新打包本仓库
 
 \`\`\`bash
+node ${SRC_REL}/output/finalize-repo.cjs        # 打包 → 命名一致性 → 回写实测 → 文档 → 去本机路径 → 自检
+\`\`\`
+
+命名口径：交付物落在 \`课件/<学段>-<学科>-<课题>.html\`，学科名不再等于文件名的唯一部分——
+同一门课可以有多份课件（各是各的一节课），名字里必须带得上课题。
+名字由 \`output/subjects.cjs\` 一处派生，工具不许自己拼 \`高中<学科>\`；
+\`finalize-repo\` 的第 2 步 \`check-naming.cjs\` 拿每份产物自己的 \`<title>\` 反查文件名，两边不一致就中断。
+两处只读参照不参与改名：\`交付/\` 的被打回初版（41 条基线哈希按路径索引）与 \`化学样板/高中化学.html\`（质量基准，多科护栏登记的是它）。
+
+手工分步（排错时才用）：
+
+\`\`\`bash
 node ${SRC_REL}/output/pack-project.cjs "."
 node ${SRC_REL}/output/pack-docs.cjs
 \`\`\`
@@ -377,7 +392,7 @@ dir(path.join(DST, 'toolkit', 'bench'));
 for (const f of ['pack-project.cjs', 'pack-docs.cjs', 'scrub-local-paths.cjs']) fs.copyFileSync(path.join(__dirname, f), path.join(DST, 'toolkit', 'pack', f));
 /* 跨科测量工装与原始实测数据：台账里的帧时间必须能追溯到同一份 JSON，否则数字不可复核。 */
 const missing = [];
-for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'scaffold-perf-template.txt', 'patch-scaffold-perf.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'record-verdict.cjs', 'acceptance-shots.cjs', 'acceptance-sheet.cjs', 'visual-audit.cjs', 'layout-audit.cjs', 'probe-pixel.cjs', 'probe-transp.cjs', 'shot-pair.cjs', 'look-candidates.cjs', 'bench-pair-two.cjs', 'coverage-transp-ten.json', 'test-png-encode.cjs', 'probe-drawparts.cjs', 'politics-merge-parity.cjs', 'politics-merge-parity.json', 'politics-merge-control.json', 'carry-verdict.cjs', 'probe-scatter-fp.cjs', 'png-luma.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json', 'parity-bio-new.json', 'parity-bio-control.json', 'acceptance-shot-report.json', 'acceptance-visual-audit.json', 'acceptance-layout-audit.json', 'acceptance-contact-sheet.cjs', 'acceptance-probe-void.cjs', 'acceptance-probe-tex.cjs', 'acceptance-probe-blackmap.cjs', 'acceptance-probe-band.cjs', 'acceptance-probe-lights.cjs', 'acceptance-probe-bisect.cjs', 'refresh-protected.cjs', 'gallery-inline.cjs', 'png-encode.cjs', 'subjects.cjs', 'android-device-audit.cjs', 'android-serve-device.cjs', 'android-device-audit.json', 'android-device-ab-dpr.cjs', 'android-make-variants.cjs', 'android-verify-variants.cjs', 'android-device-ab-matrix.cjs', 'android-device-perf-final.cjs', 'android-device-frame-probe.cjs', 'android-frame-probe.json', 'android-device-perf-final.json', 'android-device-perf-table.cjs', 'android-frame-split-probe.cjs', 'android-frame-probe-lib.cjs', 'android-device-ready.cjs', 'android-device-frame-table.json', 'android-ab-matrix.json', 'android-ab-matrix-bisect.json', 'android-ab-matrix-diag.json', 'acceptance-probe-draw.cjs', 'acceptance-blackmap-english.json', 'acceptance-blackmap-chinese.json', 'acceptance-blackmap-math.json', 'acceptance-blackmap-biology.json', 'acceptance-blackmap-physics.json', 'acceptance-blackmap-chemistry.json']) {
+for (const f of ['bench-nine-v2.cjs', 'apply-nine-perf.cjs', 'analyze-nine.cjs', 'scaffold-subject.cjs', 'scaffold-perf-template.txt', 'patch-scaffold-perf.cjs', 'app-patch-census.cjs', 'verify-repo.cjs', 'finalize-repo.cjs', 'refresh-manifest-sha.cjs', 'visual-parity-ctor.cjs', 'patch-ctor-scale.cjs', 'record-verdict.cjs', 'acceptance-shots.cjs', 'acceptance-sheet.cjs', 'visual-audit.cjs', 'layout-audit.cjs', 'probe-pixel.cjs', 'probe-transp.cjs', 'shot-pair.cjs', 'look-candidates.cjs', 'bench-pair-two.cjs', 'coverage-transp-ten.json', 'test-png-encode.cjs', 'probe-drawparts.cjs', 'politics-merge-parity.cjs', 'politics-merge-parity.json', 'politics-merge-control.json', 'carry-verdict.cjs', 'probe-scatter-fp.cjs', 'png-luma.cjs', 'performance-all-nine-fair.json', 'post-chain-audit.json', 'visual-parity-ctor.json', 'visual-parity-control.json', 'parity-bio-new.json', 'parity-bio-control.json', 'acceptance-shot-report.json', 'acceptance-visual-audit.json', 'acceptance-layout-audit.json', 'acceptance-contact-sheet.cjs', 'acceptance-probe-void.cjs', 'acceptance-probe-tex.cjs', 'acceptance-probe-blackmap.cjs', 'acceptance-probe-band.cjs', 'acceptance-probe-lights.cjs', 'acceptance-probe-bisect.cjs', 'refresh-protected.cjs', 'gallery-inline.cjs', 'png-encode.cjs', 'subjects.cjs', 'check-naming.cjs', 'name-migration.json', 'migrate-naming.cjs', 'repoint-guards.cjs', 'android-device-audit.cjs', 'android-serve-device.cjs', 'android-device-audit.json', 'android-device-ab-dpr.cjs', 'android-make-variants.cjs', 'android-verify-variants.cjs', 'android-device-ab-matrix.cjs', 'android-device-perf-final.cjs', 'android-device-frame-probe.cjs', 'android-frame-probe.json', 'android-device-perf-final.json', 'android-device-perf-table.cjs', 'android-frame-split-probe.cjs', 'android-frame-probe-lib.cjs', 'android-device-ready.cjs', 'android-device-frame-table.json', 'android-ab-matrix.json', 'android-ab-matrix-bisect.json', 'android-ab-matrix-diag.json', 'acceptance-probe-draw.cjs', 'acceptance-blackmap-english.json', 'acceptance-blackmap-chinese.json', 'acceptance-blackmap-math.json', 'acceptance-blackmap-biology.json', 'acceptance-blackmap-physics.json', 'acceptance-blackmap-chemistry.json']) {
   /* 工装脚本在 output/；实测 JSON 有的在会话根目录，取景与画面审计在 output/acceptance/ */
   const ACCEPT = { 'acceptance-shot-report.json': 'shot-report.json', 'acceptance-visual-audit.json': 'visual-audit.json', 'acceptance-layout-audit.json': 'layout-audit.json', 'acceptance-contact-sheet.cjs': 'contact-sheet.cjs', 'acceptance-probe-void.cjs': 'probe-void.cjs', 'acceptance-probe-tex.cjs': 'probe-tex.cjs', 'acceptance-probe-blackmap.cjs': 'probe-blackmap.cjs', 'acceptance-probe-band.cjs': 'probe-band.cjs', 'acceptance-probe-lights.cjs': 'probe-lights.cjs', 'acceptance-probe-bisect.cjs': 'probe-bisect.cjs', 'acceptance-probe-draw.cjs': 'probe-draw.cjs', 'acceptance-blackmap-english.json': 'blackmap-english.json', 'acceptance-blackmap-chinese.json': 'blackmap-chinese.json', 'acceptance-blackmap-math.json': 'blackmap-math.json', 'acceptance-blackmap-biology.json': 'blackmap-biology.json', 'acceptance-blackmap-physics.json': 'blackmap-physics.json', 'acceptance-blackmap-chemistry.json': 'blackmap-chemistry.json' };
   const ANDROID = { 'android-device-audit.cjs': 'device-audit.cjs', 'android-serve-device.cjs': 'serve-device.cjs', 'android-device-audit.json': 'device-audit.json', 'android-device-ab-dpr.cjs': 'device-ab-dpr.cjs', 'android-make-variants.cjs': 'make-variants.cjs', 'android-verify-variants.cjs': 'verify-variants.cjs', 'android-device-ab-matrix.cjs': 'device-ab-matrix.cjs', 'android-device-perf-final.cjs': 'device-perf-final.cjs', 'android-device-perf-table.cjs': 'device-perf-table.cjs', 'android-frame-split-probe.cjs': 'frame-split-probe.cjs', 'android-frame-probe-lib.cjs': 'frame-probe-lib.cjs', 'android-device-ready.cjs': 'device-ready.cjs', 'android-device-frame-table.json': 'device-frame-table.json', 'android-device-frame-probe.cjs': 'device-frame-probe.cjs', 'android-frame-probe.json': 'frame-probe.json', 'android-ab-politics.log': 'ab-politics.log', 'android-device-perf-final.json': 'device-perf-final.json', 'android-ab-matrix.json': 'ab-matrix.json', 'android-ab-matrix-bisect.json': 'ab-matrix-bisect.json', 'android-ab-matrix-diag.json': 'ab-matrix-diag.json' };

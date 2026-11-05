@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'../..');
-const file=path.join(root,'数学样板','高中数学.html');const html=fs.readFileSync(file);
+const file=path.join(root,'课件','高中-数学-一刀切出圆锥曲线.html');const html=fs.readFileSync(file);
 const v=JSON.parse(fs.readFileSync(path.join(__dirname,'evidence/functional-verification.json'),'utf8'));
 const p=JSON.parse(fs.readFileSync(path.join(__dirname,'evidence/performance-math.json'),'utf8'));
 const ab=JSON.parse(fs.readFileSync(path.join(__dirname,'evidence/design-ab.json'),'utf8'));

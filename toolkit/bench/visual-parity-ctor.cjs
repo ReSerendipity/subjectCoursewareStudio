@@ -3,9 +3,10 @@
    所以预期差值≈0；若不为 0，说明这个改动并不无损，必须回头。 */
 const { chromium } = require('./build/node_modules/playwright');
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
+const REG = require('./subjects.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const REPO = '.';
-const SUBS = [['chemistry', '化学'], ['physics', '物理'], ['biology', '生物'], ['geography', '地理']];
+const SUBS = REG.LIST.map(s => [s.id, s]);
 const STAGE = +(process.argv[2] || 0);
 const probe = () => {
   let pending = null;
@@ -58,11 +59,12 @@ async function snap(browser, file, label) {
   const out = [];
   const only = (process.env.PARITY_ONLY || '').split(',').filter(Boolean);
   const list = only.length ? SUBS.filter(([id]) => only.includes(id)) : SUBS;
-  for (const [id, cn] of list) {
-    const oldFile = path.join(REPO, 'courseware', `高中${cn}.html`);
+  for (const [id, ent] of list) {
+    const cn = REG.label(ent);
+    const oldFile = path.join(REPO, 'courseware', REG.ARTIFACT_NAME(ent));
     /* 对照组：PARITY_CONTROL=1 时两边用同一个文件，量「同一份产物两次加载」的差值——
        科目里若有 Math.random 的程序化散布，这就是地板噪声，不能记在改动头上。 */
-    const newFile = process.env.PARITY_CONTROL === '1' ? oldFile : path.join(ROOT, `${cn}样板`, `高中${cn}.html`);
+    const newFile = process.env.PARITY_CONTROL === '1' ? oldFile : path.join(ROOT, REG.ARTIFACT(ent));
     if (!fs.existsSync(oldFile) || !fs.existsSync(newFile)) throw new Error(cn + '：新旧文件缺一');
     const a = await snap(browser, oldFile, cn + ' 改前'), b = await snap(browser, newFile, cn + ' 改后');
     const d = a.grid.map((v, i) => Math.abs(v - b.grid[i]));

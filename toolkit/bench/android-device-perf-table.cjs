@@ -18,7 +18,8 @@ const PKG = 'com.heytap.browser', CMP = PKG + '/com.android.browser.RealBrowserA
 const REPO = process.env.COURSEWARE_REPO || '.';
 const VARDIR = path.join(__dirname, 'variant-root', 'courseware');
 const OUT = path.join(__dirname, 'device-frame-table.json');
-const LIST = require('../subjects.cjs').LIST.map(s => s.cn);
+const REG = require('../subjects.cjs');
+const LIST = REG.LIST.map(s => REG.label(s));
 const subs = process.argv[2] ? process.argv[2].split(',') : LIST;
 const N = +(process.argv[3] || 200);
 
@@ -44,12 +45,12 @@ function aggregate(rows) {
 }
 
 async function once(cn) {
-  const src = path.join(REPO, 'courseware', `高中${cn}.html`);
+  const src = path.join(REPO, 'courseware', REG.ARTIFACT_NAME(cn));
   if (!fs.existsSync(src)) throw new Error(cn + '：仓库无产物');
   const base = fs.readFileSync(src, 'utf8');
   const text = base.replace('</body>', PROBE_JS(cn, N) + '</body>');
   if (text === base) throw new Error(cn + '：探针没注入（找不到 </body>）');
-  const fname = `高中${cn}-probe.html`;
+  const fname = REG.ARTIFACT_NAME(cn).replace(/\.html$/, '-probe.html');
   fs.writeFileSync(path.join(VARDIR, fname), text);
   sh(['shell', 'logcat', '-c']);
   sh(['shell', 'input', 'keyevent', 'KEYCODE_WAKEUP']);

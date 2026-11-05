@@ -1,12 +1,13 @@
 const { chromium } = require('../build/node_modules/playwright');
 const path = require('node:path'), { pathToFileURL } = require('node:url');
+const REG = require('../subjects.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const cn = process.argv[2] || '英文';
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-background-timer-throttling'] });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1080 }, deviceScaleFactor: 1 });
-    await page.goto(pathToFileURL(path.join(ROOT, cn + '样板', '高中' + cn + '.html')).href);
+    await page.goto(pathToFileURL(path.join(ROOT, REG.ARTIFACT(cn))).href);
     await page.waitForFunction(() => document.documentElement.dataset.ready === 'true', null, { timeout: 180000 });
     await page.waitForTimeout(2500);
     const r = await page.evaluate(() => {
