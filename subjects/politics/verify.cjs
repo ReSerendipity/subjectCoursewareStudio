@@ -15,10 +15,12 @@ const num=s=>parseFloat(String(s).replace(/[^\d.-]/g,''));
   await page.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:90000});
   assert.equal(await page.locator('h1').innerText(),'社会再生产 · 经济如何循环');
   assert.equal(await page.locator('#steps button').count(),7,'seven teaching stages');
-  const profile=await page.evaluate(()=>{const root=lessonApp.scene;let textured=0,triangles=0,meshes=0,instances=0;root.traverse(o=>{if(o.isMesh){meshes++;if(o.material&&o.material.map)textured++;if(o.isInstancedMesh)instances+=o.count;triangles+=((o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3)*(o.isInstancedMesh?o.count:1);}});return{textured,triangles:Math.round(triangles),meshes,instances,labels:document.querySelectorAll('.scene-label').length};});
+  const profile=await page.evaluate(()=>{const root=lessonApp.scene;let textured=0,triangles=0,meshes=0,instances=0,parts=0;lessonApp.renderer.info.reset();lessonApp.renderer.render(lessonApp.scene,lessonApp.camera);const calls=lessonApp.renderer.info.render.calls;root.traverse(o=>{if(o.isMesh){meshes++;parts+=(o.userData&&o.userData.mergedParts)||1;if(o.material&&o.material.map)textured++;if(o.isInstancedMesh)instances+=o.count;triangles+=((o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3)*(o.isInstancedMesh?o.count:1);}});return{textured,triangles:Math.round(triangles),meshes,parts,calls,instances,labels:document.querySelectorAll('.scene-label').length};});
   assert.ok(profile.textured>100,'the city needs real surface maps, not flat paint: '+profile.textured);
   assert.ok(profile.triangles>100000,'geometry budget: '+profile.triangles);
-  assert.ok(profile.meshes>1500,'mesh density: '+profile.meshes);
+  /* 合并后 meshes 不再是「有多少件」的正确单位：数原始件（合并体自报代表件数），阈值不变 */
+  assert.ok(profile.parts>1500,'原始件数（含合并体代表的件数）: '+profile.parts);
+  assert.ok(profile.calls<=900,'主 pass draw call 必须 ≤900（真机帧时间预算）: '+profile.calls);
   for(let i=0;i<7;i++){
    await page.locator('#steps [data-stage="'+i+'"]').click();
    assert.equal(await page.evaluate(()=>lessonApp.state.stage),i,'stage '+i+' must activate');
