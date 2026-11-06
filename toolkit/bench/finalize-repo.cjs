@@ -3,6 +3,7 @@
 const cp = require('node:child_process'), path = require('node:path');
 const DST = process.argv[2] || path.resolve('.');
 const steps = [
+  ['工装里不得再构造迁移前的交付物文件名', ['check-legacy-paths.cjs']],
   ['打包产物/源码/证据', ['pack-project.cjs', DST]],
   ['命名一致性（文件名 ↔ 产物 <title>）', ['check-naming.cjs']],
   ['回写同台配对实测（含构建指纹闸门）', ['apply-nine-perf.cjs']],

@@ -16,6 +16,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const PKG = 'com.heytap.browser', CMP = PKG + '/com.android.browser.RealBrowserActivity';
 const REPO = process.env.COURSEWARE_REPO || '.';
 const VARDIR = path.join(__dirname, 'variant-root', 'courseware');
+const REG = require('../subjects.cjs');
 const subs = (process.argv[2] || '政治,生物,化学').split(',');
 const SETTLE = +(process.argv[3] || 12000), N = +(process.argv[4] || 240);
 
@@ -41,12 +42,16 @@ window.requestAnimationFrame=f=>raf(t=>{
   for (const spec of subs) {
     /* 支持「政治」= 仓库产物，「政治:staticmat」= 变体上再叠探针（探针要能读变体的成本结构） */
     const [cn, variant] = spec.split(':');
-    const src = variant ? path.join(VARDIR, `高中${cn}-${variant}.html`) : path.join(REPO, 'courseware', `高中${cn}.html`);
+    /* 命名迁移后交付物是 学段-学科-课题.html，取径一律走注册表。
+       v1 这里还按 高中<学科>.html 拼——与 acceptance-sheet 是同一类迁移漏网，第 10、11 科一进来就找不到自己。 */
+    const ent = REG.resolve(cn);
+    const artName = REG.ARTIFACT_NAME(ent);
+    const src = variant ? path.join(VARDIR, artName.replace(/\.html$/, '-' + variant + '.html')) : path.join(REPO, 'courseware', artName);
     if (!fs.existsSync(src)) { console.log(`${cn}：基线不存在（${src}），跳过`); continue; }
     const base = fs.readFileSync(src, 'utf8');
     const text = base.replace('</body>', PROBE(cn, N).replace(/__SUBJECT__/g, cn + (variant ? '-' + variant : '')) + '</body>');
     if (text === base) throw new Error(cn + '：探针没注入（找不到 </body>）');
-    const fname = `高中${cn}${variant ? '-' + variant : ''}-probe.html`;
+    const fname = artName.replace(/\.html$/, (variant ? '-' + variant : '') + '-probe.html');
     fs.writeFileSync(path.join(VARDIR, fname), text);
     sh(['shell', 'logcat', '-c']);
     sh(['shell', 'input', 'keyevent', 'KEYCODE_WAKEUP']);

@@ -1,0 +1,102 @@
+{
+  "at": "2026-11-06T08:29:09.845Z",
+  "reason": "全库提示音加固：共享 app.js 的 beep() 45ms/正弦/.045 → 90ms/三角/.12",
+  "committedBase": {
+    "file": "toolkit/base/app.js@HEAD",
+    "sha256": "123e946e69dd37187f027d02b5f94e8d9a674ccdfd2465125717a81accce798d"
+  },
+  "patch": [
+    {
+      "from": "function beep(freq=550,duration=.045)",
+      "to": "function beep(freq=550,duration=.09)"
+    },
+    {
+      "from": "oscillator.type='sine'",
+      "to": "oscillator.type='triangle'"
+    },
+    {
+      "from": "gain.gain.setValueAtTime(.045,audio.currentTime)",
+      "to": "gain.gain.setValueAtTime(.12,audio.currentTime)"
+    }
+  ],
+  "newSharedAppSha": "da55556013f4760af976c538cb0ee3deb80173e754fa868bf5f5170f3875bf70",
+  "updated": [
+    {
+      "id": "chemistry",
+      "file": "chemistry-rebuild\\baseline.json",
+      "key": "output\\build\\app.js",
+      "from": "123e946e69dd37187f027d02b5f94e8d9a674ccdfd2465125717a81accce798d",
+      "to": "da55556013f4760af976c538cb0ee3deb80173e754fa868bf5f5170f3875bf70",
+      "entries": 41
+    },
+    {
+      "id": "chinese",
+      "file": "chinese-rebuild\\baseline.json",
+      "key": "output\\build\\app.js",
+      "from": "123e946e69dd37187f027d02b5f94e8d9a674ccdfd2465125717a81accce798d",
+      "to": "da55556013f4760af976c538cb0ee3deb80173e754fa868bf5f5170f3875bf70",
+      "entries": 41
+    },
+    {
+      "id": "math",
+      "file": "math-rebuild\\baseline.json",
+      "key": "output\\build\\app.js",
+      "from": "123e946e69dd37187f027d02b5f94e8d9a674ccdfd2465125717a81accce798d",
+      "to": "da55556013f4760af976c538cb0ee3deb80173e754fa868bf5f5170f3875bf70",
+      "entries": 41
+    },
+    {
+      "id": "english",
+      "file": "english-rebuild\\baseline.json",
+      "key": "output\\build\\app.js",
+      "from": "123e946e69dd37187f027d02b5f94e8d9a674ccdfd2465125717a81accce798d",
+      "to": "da55556013f4760af976c538cb0ee3deb80173e754fa868bf5f5170f3875bf70",
+      "entries": 41
+    },
+    {
+      "id": "physics",
+      "file": "physics-rebuild\\baseline.json",
+      "key": "output\\build\\app.js",
+      "from": "123e946e69dd37187f027d02b5f94e8d9a674ccdfd2465125717a81accce798d",
+      "to": "da55556013f4760af976c538cb0ee3deb80173e754fa868bf5f5170f3875bf70",
+      "entries": 41
+    },
+    {
+      "id": "biology",
+      "file": "biology-rebuild\\baseline.json",
+      "key": "output\\build\\app.js",
+      "from": "123e946e69dd37187f027d02b5f94e8d9a674ccdfd2465125717a81accce798d",
+      "to": "da55556013f4760af976c538cb0ee3deb80173e754fa868bf5f5170f3875bf70",
+      "entries": 41
+    },
+    {
+      "id": "history",
+      "file": "history-rebuild\\baseline.json",
+      "key": "output\\build\\app.js",
+      "from": "123e946e69dd37187f027d02b5f94e8d9a674ccdfd2465125717a81accce798d",
+      "to": "da55556013f4760af976c538cb0ee3deb80173e754fa868bf5f5170f3875bf70",
+      "entries": 41
+    },
+    {
+      "id": "geography",
+      "file": "geography-rebuild\\baseline.json",
+      "key": "output\\build\\app.js",
+      "from": "123e946e69dd37187f027d02b5f94e8d9a674ccdfd2465125717a81accce798d",
+      "to": "da55556013f4760af976c538cb0ee3deb80173e754fa868bf5f5170f3875bf70",
+      "entries": 41
+    },
+    {
+      "id": "politics",
+      "file": "politics-rebuild\\baseline.json",
+      "key": "output\\build\\app.js",
+      "from": "123e946e69dd37187f027d02b5f94e8d9a674ccdfd2465125717a81accce798d",
+      "to": "da55556013f4760af976c538cb0ee3deb80173e754fa868bf5f5170f3875bf70",
+      "entries": 41
+    }
+  ],
+  "skipped": [
+    "technology（无 baseline.json）",
+    "silver（无 baseline.json）"
+  ],
+  "discipline": "只换 baseline.json 里 app.js 这一条键；41 条哈希计数与其余键（交付/ 只读原件）必须原样，否则本脚本拒绝写盘"
+}
