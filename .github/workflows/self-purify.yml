@@ -1,0 +1,23 @@
+# 自净化检查（复用 org 级可复用工作流）
+#
+# 目的：把「本地治理文档不得被 git 跟踪 / 根目录不重复放健康文件 / README 引用 org 仓」
+# 三条从人工审计变成每次 push 与 PR 的自动门禁。
+# 阈值与实现只在 ReSerendipity/.github 维护，本仓不复制规则本体（改规则不必逐仓改）。
+#
+# 锁定已审阅的提交 SHA：不使用会漂移的 @main。升级 = 改这一行并重跑一次。
+name: Self-purify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  self-purify:
+    uses: ReSerendipity/.github/.github/workflows/self-purify.yml@05923fa17a85e3420e15247e51550dd23f91027c # 2026-11-06 审阅
+    permissions:
+      contents: read
