@@ -3,11 +3,11 @@
   "old": {
     "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "medianMs": 29.2,
-    "minMs": 29.1
+    "minMs": 29.2
   },
   "new": {
     "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "medianMs": 29.2,
-    "minMs": 29.1
+    "minMs": 29.2
   }
 }

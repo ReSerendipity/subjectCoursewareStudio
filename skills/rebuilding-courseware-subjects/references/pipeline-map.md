@@ -26,9 +26,12 @@ of `output/chemistry-rebuild/`. Copy names, not pedagogy.
 | `capture.cjs` | chemistry | stage count, tag, viewport 1440×1080 + 390×844, waits ≥1.5s per stage |
 | `capture-old.cjs` | new (5 lines) | file:// screenshots of `交付/高中X.html` for the contact sheet |
 | `<subject>.test.cjs` | chemistry `sample.test.cjs` | vm-run scene; assert targets==stages, finite matrices/vertices, mesh count, control→uniform effects, per-stage prop visibility |
-| `verify.cjs` | chemistry | subject h1 text, stage count, signature UI state, controls→metrics, labels, mobile, orbit/wheel/reset, `errors===[]`, `external===[]`, 41 hashes |
+| `verify.cjs` | chemistry | subject h1 text, stage count, signature UI state, controls→metrics, labels, mobile, orbit/wheel/reset, **audio (spy `AudioContext`: ≥4 real `oscillator.start` with `ctx.state==='running'`, and 0 before the toggle is on)**, `errors===[]`, `external===[]`, 41 hashes |
 | `perf.cjs` | chemistry | "old" side = `交付/高中X.html` of the same subject |
 | `manifest.cjs` | new | deliverable bytes+sha256, functional+perf JSON, evidence list, `knownLimits` |
+| `density-log.cjs` | new | appends this build's measured visible-region edge density (read live from `acceptance/visual-audit.json`, artifact sha computed) to `evidence/density-passes.json` — one row per enrichment pass, so gate 6's "two numbers" stay checkable instead of becoming prose |
+| `output/audio-probe.cjs` | new | any artifact: spies on `AudioContext`, enables 音效, drives stage/run/reset and reports real `oscillator.start` count + `ctx.state`. Runs without a GPU-bound measurement in flight; use it as the library-wide gate when the shared cue changes |
+| `output/batch-audio-library.cjs` | new | rebuild every registered subject after a shared-app change. Its first gate is byte-diff: the artifact must differ *only* inside `beep()`, else it restores the backup and stops — that is what keeps "just a volume tweak" from smuggling in source drift |
 
 ## Shared-app patch anchors worth knowing (from `output/build/app.js`)
 

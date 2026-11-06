@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-10-31T12:09:48.408Z",
+  "generatedAt": "2026-11-06T08:58:40.774Z",
   "subject": "高中地理",
   "topic": "水循环 · 一滴水的旅程",
   "deliverable": {
-    "file": "地理样板/高中地理.html",
-    "bytes": 852512,
-    "sha256": "45626754cb492ae7c12103193b44dd7b49e6438f7cd6846959a3f23d386f885a",
+    "file": "课件/高中-地理-水循环.html",
+    "bytes": 852542,
+    "sha256": "752b8314cddd1c2160722cc3731c2ccc670dbc9841bc63c79625d46fef6ab04e",
     "offlineSingleFile": true
   },
   "pipeline": {
@@ -37,7 +37,7 @@
   },
   "functionalVerification": {
     "offline": true,
-    "file": "地理样板/高中地理.html",
+    "file": "课件/高中-地理-水循环.html",
     "externalRequests": 0,
     "errors": [],
     "stages": 8,
@@ -156,13 +156,13 @@
     },
     {
       "file": "output/geography-rebuild/evidence/verified-desktop.png",
-      "bytes": 1512690,
-      "sha256": "645cb9459fba8f2f858cf473ce7528f2073f183e7b44a2eec2a18a2e9d231444"
+      "bytes": 1512449,
+      "sha256": "94e6b6a3a1dacf6c46ec797c95b5a66167248506440d164366b51de2caac0b4b"
     },
     {
       "file": "output/geography-rebuild/evidence/verified-mobile.png",
-      "bytes": 206464,
-      "sha256": "d3fe0568f64077c15922bc485a85e9c2225f2406379e27ac01114b3df5c4653e"
+      "bytes": 206513,
+      "sha256": "955365ffc19de965ce86f673b10e07ad3086b498cdd2caa520c4650199c8b2a0"
     },
     {
       "file": "output/geography-rebuild/evidence/before-overview.png",
@@ -191,8 +191,8 @@
     },
     {
       "file": "output/geography-rebuild/evidence/functional-verification.json",
-      "bytes": 758,
-      "sha256": "62cdc2c2152d8a372552eb19b707f0640dc40b6ce8cb42b8ab86faa79c956943"
+      "bytes": 763,
+      "sha256": "bca785dbca639a286a26155a980f0abf4ed7a01ee7ff704775cc35baff93a7e4"
     },
     {
       "file": "output/geography-rebuild/evidence/performance-geography.json",
@@ -228,23 +228,23 @@
     },
     {
       "file": "output/geography-rebuild/build.cjs",
-      "bytes": 8691,
-      "sha256": "638911ce8be4f6ead283c9bcb674b2f9c95f796a681d45ff3071563326ee0a87"
+      "bytes": 8696,
+      "sha256": "d17aa8d9a2c46d7e60b3f67582b5d1548d686f9e3f0c4a064425a07d57df24e1"
     },
     {
       "file": "output/geography-rebuild/render-entry.js",
-      "bytes": 1170,
-      "sha256": "514ee4f6a3abd74684aa1230c1e5ca35e2264dce602ae5df0d67ee25fdbe8456"
+      "bytes": 1198,
+      "sha256": "22a49a65ddf40d38e9e4c3f1aaf37098e33bd510eb729dc959bad8428d01d945"
     },
     {
       "file": "output/geography-rebuild/verify.cjs",
-      "bytes": 10396,
-      "sha256": "612f5c7ef275b38f39620f242f9685060001a71e5e35cade3681bce741713247"
+      "bytes": 10401,
+      "sha256": "109c126cb9ee4aceee34dd792c30c9f9651c6ce2ada0bb922105b1de9dcff932"
     },
     {
       "file": "output/geography-rebuild/perf.cjs",
-      "bytes": 2521,
-      "sha256": "15076c061b25d6d9592ba0e4e885f9e0d50dac25b667ccda22d9bc057e198a01"
+      "bytes": 2526,
+      "sha256": "3b9271a60e4a8221253392622b34421e39712bfa1a28febcac76a0690b768bf4"
     },
     {
       "file": "output/geography-rebuild/geography.test.cjs",
@@ -264,16 +264,14 @@
     "模型口径是稳态教学分配（地表径流 = 降水 − 下渗，滑条只改分配比例），不是实测水文数据，不能外推为真实流量。",
     "视觉验收未经人工确认：结构测试 7 项与离线功能验证全绿只证明几何/交互/数值正确，画面是否达到化学样板的观感仍需人眼判定。"
   ],
-  "sha256": "e62155b0122ed0ea2d7e8a67fca3d077d416d28e3f508d50bfa1be60c4a7e393",
-  "bytes": 852540,
   "visualAcceptance": {
     "verdict": "通过",
     "by": "user",
-    "at": "2026-11-04T08:14:01.950Z",
-    "artifactSha": "e62155b0122ed0ea2d7e8a67fca3d077d416d28e3f508d50bfa1be60c4a7e393",
+    "at": "2026-11-06T09:11:45.832Z",
+    "artifactSha": "752b8314cddd1c2160722cc3731c2ccc670dbc9841bc63c79625d46fef6ab04e",
     "framesJudged": 9,
-    "judgedVia": "acceptance/sheets/地理.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
+    "judgedVia": "画面未重看：output/batch-audio-library.cjs 字节差闸门证明本构建相对 e62155b0122ed0ea 仅 beep() 函数体变化（产物其余字节逐字节相同），原用户画面判定按该证据延续到 752b8314cddd1c21，这不是对新画面的重新认可",
+    "note": "2026-11-06 全库提示音加固（共享 app.js：45ms/正弦/.045 → 90ms/三角/.12）重建；报告 audio-batch/batch-report.json 状态=通过"
   },
   "status": "visually-accepted"
 }

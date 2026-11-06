@@ -1,0 +1,69 @@
+{
+  "id": "silver",
+  "cn": "化学",
+  "title": "银镜反应 · 醛基的检验",
+  "stages": 7,
+  "deliverable": "课件/高中-化学-银镜反应.html",
+  "app": {
+    "exposure": 1,
+    "fov": 43,
+    "near": 0.1,
+    "far": 900,
+    "hemi": [
+      13624303,
+      5919560,
+      1.6
+    ],
+    "sun": [
+      16772822,
+      2.8
+    ],
+    "sunPos": [
+      -24,
+      34,
+      20
+    ],
+    "fill": [
+      11127008,
+      0.45
+    ],
+    "shadow": 4096,
+    "shadowStatic": true,
+    "fog": [
+      70,
+      220
+    ],
+    "fogColor": "sky",
+    "envBuilder": null
+  },
+  "post": {
+    "aoScale": 0.6,
+    "aoSamples": 12,
+    "bloomScale": 1,
+    "bloomStrength": 0.16,
+    "bloomRadius": 0.32,
+    "bloomThreshold": 1.05
+  },
+  "budget": {
+    "minMeshes": 120,
+    "minTriangles": 40000,
+    "minTextured": 40
+  },
+  "forbiddenProps": [
+    "reactor",
+    "distillation-tower",
+    "cracking-riser",
+    "regenerator"
+  ],
+  "exclusivePairs": [
+    [
+      "银镜成膜率",
+      "黑沉比例"
+    ]
+  ],
+  "visualAcceptance": "pending-user-review",
+  "level": "高中",
+  "subject": "化学",
+  "topic": "银镜反应",
+  "slug": "银镜反应"
+}

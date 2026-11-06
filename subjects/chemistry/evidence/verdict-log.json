@@ -6,5 +6,14 @@
     "artifactSha": "b739a340b40c6785658a558a5a3cb63a98ffa50e730995754a8b49a8cbe3ae17",
     "framesJudged": 11,
     "note": "全景与 9 段逐一看过，移动端一并"
+  },
+  {
+    "verdict": "通过",
+    "by": "user",
+    "at": "2026-11-06T09:11:45.304Z",
+    "artifactSha": "80cd6ef4a3eedab8190a01660ccc115dc469967185719a7eceac93e2999a4d16",
+    "framesJudged": 11,
+    "judgedVia": "画面未重看：output/batch-audio-library.cjs 字节差闸门证明本构建相对 b739a340b40c6785 仅 beep() 函数体变化（产物其余字节逐字节相同），原用户画面判定按该证据延续到 80cd6ef4a3eedab8，这不是对新画面的重新认可",
+    "note": "2026-11-06 全库提示音加固（共享 app.js：45ms/正弦/.045 → 90ms/三角/.12）重建；报告 audio-batch/batch-report.json 状态=通过"
   }
 ]

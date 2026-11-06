@@ -8,8 +8,8 @@
       "triangles": 55052,
       "textured": 0
     },
-    "medianMs": 20.8,
-    "minMs": 12.5,
+    "medianMs": 8.4,
+    "minMs": 8.3,
     "samples": 6
   },
   "new": {
@@ -19,8 +19,8 @@
       "triangles": 317237,
       "textured": 1031
     },
-    "medianMs": 29.1,
-    "minMs": 20.7,
+    "medianMs": 16.7,
+    "minMs": 16.6,
     "samples": 6
   },
   "chem": {
@@ -30,14 +30,14 @@
       "triangles": 676858,
       "textured": 367
     },
-    "medianMs": 45.7,
-    "minMs": 37.4,
+    "medianMs": 29.2,
+    "minMs": 29.2,
     "samples": 6
   },
   "verdict": {
-    "newMedianMs": 29.1,
-    "oldMedianMs": 20.8,
-    "chemistryMedianMs": 45.7,
+    "newMedianMs": 16.7,
+    "oldMedianMs": 8.4,
+    "chemistryMedianMs": 29.2,
     "vsOld": false,
     "vsChemistry": true
   }

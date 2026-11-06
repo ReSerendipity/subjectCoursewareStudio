@@ -6,7 +6,7 @@ const fs = require('node:fs'), path = require('node:path'), crypto = require('no
 const REG = require('./subjects.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const strip = s => String(s).replace(/[，。：；、·—…！？\s]/g, '');
-const bad = [];
+const bad = [], notes = [];
 
 for (const s of REG.LIST) {
   const rel = REG.ARTIFACT(s);
@@ -40,9 +40,19 @@ const chem = REG.byId.get('chemistry');
 if (fs.existsSync(bar) && chem && fs.existsSync(path.join(ROOT, REG.ARTIFACT(chem)))) {
   const h = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
   const a = h(bar), b = h(path.join(ROOT, REG.ARTIFACT(chem)));
-  if (a !== b) bad.push(`化学基准与化学产物已漂移：${REG.SAMPLE_BAR} ${a.slice(0, 12)} ≠ ${REG.ARTIFACT(chem)} ${b.slice(0, 12)}`);
+  if (a !== b) {
+    /* 基准与产物本来就该是同一份文件；共享层做过「只动提示音」这类非画面改动后，
+       只读的 化学样板/ 不会跟着变，两者就会出现一个已证明的差。
+       这里不许一句"已知差异"放过：只有除 beep() 体外逐字节相同才算已知差，其余一律算漂移。 */
+    const cmp = require('./beep-diff.cjs').compare(bar, path.join(ROOT, REG.ARTIFACT(chem)));
+    if (cmp.same || cmp.onlyAudioDiffers) {
+      notes.push(`化学基准与化学产物的差只在提示音：${REG.SAMPLE_BAR} ${a.slice(0, 12)}（出厂默认关的旧 beep）↔ ${REG.ARTIFACT(chem)} ${b.slice(0, 12)}（加固后的 beep）；其余字节逐字节相同`);
+    } else bad.push(`化学基准与化学产物已漂移：${REG.SAMPLE_BAR} ${a.slice(0, 12)} ≠ ${REG.ARTIFACT(chem)} ${b.slice(0, 12)}` +
+      (cmp.reason ? `（${cmp.reason}）` : `（除 beep() 外首个差异在第 ${cmp.at} 字节：旧 …${cmp.ctxA} 新 …${cmp.ctxB}）`));
+  }
 }
 
 console.log(`命名核验 ${REG.count()} 份课件：${bad.length ? '失败 ' + bad.length + ' 项' : '全部通过（文件名与 <title> 口径一致）'}`);
 for (const b of bad) console.log('  - ' + b);
+for (const n of notes) console.log('  ℹ 已知差（闸门已核对，非放过）：' + n);
 if (bad.length) process.exitCode = 1;

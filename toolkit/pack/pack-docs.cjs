@@ -92,7 +92,7 @@ ${devRows}
 `;
   /* 真机帧间隔表：gfxinfo 的 Janky% 与分位数都不能当交付率（120Hz 判卡阈值≈8.3ms；
      Total frames 会超过面板上限；化学 112fps 配 p50 8ms 与政治 26fps 配 p50 6ms 同行自相矛盾）。
-     台账改用页内 rAF 探针的帧间隔，覆盖几科写几科，不冒充十科。 */
+     台账改用页内 rAF 探针的帧间隔，覆盖几科写几科，不冒充全库都真机测过。 */
   const tablePath = path.join(SRC_REL, 'output', 'android', 'device-frame-table.json');
   if (fs.existsSync(tablePath)) {
     const ft = JSON.parse(fs.readFileSync(tablePath, 'utf8'));

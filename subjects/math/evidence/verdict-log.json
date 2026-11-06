@@ -7,5 +7,14 @@
     "framesJudged": 8,
     "judgedVia": "acceptance/sheets/数学.png 逐格看过，可疑帧回到全分辨率复核",
     "note": "用户采纳制作方建议确认（判定依据来自自查：上部近黑峰值 39.4%→16.4%、客观问题 6→1、密度为化学 52%；成因与英文同为共享贴图涂黑，改 TEX.steel + 墙高 25→46）"
+  },
+  {
+    "verdict": "通过",
+    "by": "user",
+    "at": "2026-11-06T09:11:45.458Z",
+    "artifactSha": "7be0799cd115a5e54576bafd4f1283e480d08aef3b71e49df09175e6da9d6f74",
+    "framesJudged": 8,
+    "judgedVia": "画面未重看：output/batch-audio-library.cjs 字节差闸门证明本构建相对 9d1e12b553f7fa22 仅 beep() 函数体变化（产物其余字节逐字节相同），原用户画面判定按该证据延续到 7be0799cd115a5e5，这不是对新画面的重新认可",
+    "note": "2026-11-06 全库提示音加固（共享 app.js：45ms/正弦/.045 → 90ms/三角/.12）重建；报告 audio-batch/batch-report.json 状态=通过"
   }
 ]

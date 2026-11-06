@@ -25,5 +25,14 @@
     "framesJudged": 8,
     "judgedVia": "acceptance/sheets/英语.png 逐格看过，可疑帧回到全分辨率复核",
     "note": "用户批准的是「英文→英语」这一处正名，判定人记 user 的依据有两条：①该改动本身经用户点头；②新产物与已验收版本逐行 diff 只差 2 行（<title> 与 window.LESSON.subject 的学科名），字节数同为 825550，场景/材质/灯光/后处理一字节未动。这不是用户重看了新产物——画面结论沿用上次验收，凭的是上面那个逐行比对。取景 8 张重截复核：按钮 7 个与台账 7 段一致，最暗均值 111/255，黑帧 0，页面报错 0。"
+  },
+  {
+    "verdict": "通过",
+    "by": "user",
+    "at": "2026-11-06T09:11:45.532Z",
+    "artifactSha": "431efc35841ec697b2c315a1430513efd4e7ef285b5e03c61ac230e73884edde",
+    "framesJudged": 8,
+    "judgedVia": "画面未重看：output/batch-audio-library.cjs 字节差闸门证明本构建相对 a45fbf197b8a908a 仅 beep() 函数体变化（产物其余字节逐字节相同），原用户画面判定按该证据延续到 431efc35841ec697，这不是对新画面的重新认可",
+    "note": "2026-11-06 全库提示音加固（共享 app.js：45ms/正弦/.045 → 90ms/三角/.12）重建；报告 audio-batch/batch-report.json 状态=通过"
   }
 ]

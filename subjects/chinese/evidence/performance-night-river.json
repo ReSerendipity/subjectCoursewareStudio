@@ -2,7 +2,7 @@
   "method": "median rAF interval over 3x60 frames at 1440x1080, night river overview, continuous render",
   "old": {
     "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "medianMs": 8.4,
+    "medianMs": 8.3,
     "minMs": 8.3
   },
   "new": {

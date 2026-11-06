@@ -256,6 +256,32 @@
       ],
       "inconsistent": [],
       "pageErrors": 0
+    },
+    {
+      "file": "高中-化学-银镜反应.html",
+      "canvas": [
+        1440,
+        1080
+      ],
+      "opaque": false,
+      "ctor": {
+        "found": false
+      },
+      "unverifiableReason": "",
+      "initPasses": [
+        "Render null×null 比例—",
+        "SSAO 864×648 比例0.6",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "afterPasses": [
+        "Render null×null 比例—",
+        "SSAO 864×648 比例0.6",
+        "Bloom 1440×1080 比例1",
+        "Output null×null 比例—"
+      ],
+      "inconsistent": [],
+      "pageErrors": 0
     }
   ],
   "unverifiable": [],

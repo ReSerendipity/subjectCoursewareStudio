@@ -7,5 +7,14 @@
     "framesJudged": 8,
     "judgedVia": "acceptance/sheets/政治.png 逐格看过，可疑帧回到全分辨率复核",
     "note": "用户确认（同意）：本轮为静态几何合并的性能返工，非画面重做。等价性由制作方给出并留档：三角面 315990 逐面守恒、按材质偏差 0；原始件数 4190（合并体自报 mergedParts）；逐段边缘密度 25.3–29.1% 与合并前同档、上部近黑 0%、问题标记 0；取景 8 张逐格看过。真机帧间隔 41.2→9.7ms（≈103fps），draw call 3385→459。判定人由 agent 改记为 user，绑定构建不变"
+  },
+  {
+    "verdict": "通过",
+    "by": "user",
+    "at": "2026-11-06T09:11:45.905Z",
+    "artifactSha": "d521e7b612806efc8228e3b925f174ade5087b374b8d795a580f2adacbc3417d",
+    "framesJudged": 8,
+    "judgedVia": "画面未重看：output/batch-audio-library.cjs 字节差闸门证明本构建相对 cab7353c42839fb3 仅 beep() 函数体变化（产物其余字节逐字节相同），原用户画面判定按该证据延续到 d521e7b612806efc，这不是对新画面的重新认可",
+    "note": "2026-11-06 全库提示音加固（共享 app.js：45ms/正弦/.045 → 90ms/三角/.12）重建；报告 audio-batch/batch-report.json 状态=通过"
   }
 ]

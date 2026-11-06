@@ -7,8 +7,8 @@
       "tris": 75282
     },
     "medianMs": 8.3,
-    "minMs": 8.2,
-    "maxMs": 8.3
+    "minMs": 8.3,
+    "maxMs": 8.4
   },
   "new": {
     "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -16,9 +16,9 @@
       "meshes": 653,
       "tris": 430216
     },
-    "medianMs": 25.2,
-    "minMs": 25,
-    "maxMs": 29
+    "medianMs": 29.2,
+    "minMs": 29,
+    "maxMs": 33.3
   },
-  "verdict": "new file median frame time 25.2 ms vs original 8.3 ms (653 meshes / 430216 triangles vs 244 meshes / 75282 triangles)"
+  "verdict": "new file median frame time 29.2 ms vs original 8.3 ms (653 meshes / 430216 triangles vs 244 meshes / 75282 triangles)"
 }

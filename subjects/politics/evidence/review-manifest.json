@@ -3,8 +3,8 @@
   "topic": "社会再生产 · 经济如何循环",
   "status": "visually-accepted",
   "deliverable": "<源工作区>",
-  "bytes": 883985,
-  "sha256": "cab7353c42839fb3911190a6f07fc34329963c38ddabc61ca1ad460c5472cf97",
+  "bytes": 883987,
+  "sha256": "d521e7b612806efc8228e3b925f174ade5087b374b8d795a580f2adacbc3417d",
   "signatureElement": "一座城的物资流：城西生产厂 → 物资分配中心 → 城东集市 → 梧桐里社区，常亮环轨 + 消费指回生产的反馈箭头（未复用化学科的故障/微步骤/剖切装置）",
   "stages": [
     "全景",
@@ -183,7 +183,7 @@
   "performance": {
     "method": "同会话 A→B 逐轮交替（标签 政治产物(回退后) vs 已验收化学样板）4 轮 · 1440×1080 · 离线 file:// · 实况=rAF 120 帧中位 · 冻结=动画停止后每帧 gl.finish() 40 帧中位 · Intel UHD 集显；参照=已被验收的化学样板（不是被否的初版）",
     "politics": {
-      "buildSha16": "cab7353c42839fb3",
+      "buildSha16": "d521e7b612806efc",
       "liveMedianMs": 45.8,
       "liveRuns": [
         45.9,
@@ -364,10 +364,10 @@
   "visualAcceptance": {
     "verdict": "通过",
     "by": "user",
-    "at": "2026-11-05T03:33:59.212Z",
-    "artifactSha": "cab7353c42839fb3911190a6f07fc34329963c38ddabc61ca1ad460c5472cf97",
+    "at": "2026-11-06T09:11:45.905Z",
+    "artifactSha": "d521e7b612806efc8228e3b925f174ade5087b374b8d795a580f2adacbc3417d",
     "framesJudged": 8,
-    "judgedVia": "acceptance/sheets/政治.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "用户确认（同意）：本轮为静态几何合并的性能返工，非画面重做。等价性由制作方给出并留档：三角面 315990 逐面守恒、按材质偏差 0；原始件数 4190（合并体自报 mergedParts）；逐段边缘密度 25.3–29.1% 与合并前同档、上部近黑 0%、问题标记 0；取景 8 张逐格看过。真机帧间隔 41.2→9.7ms（≈103fps），draw call 3385→459。判定人由 agent 改记为 user，绑定构建不变"
+    "judgedVia": "画面未重看：output/batch-audio-library.cjs 字节差闸门证明本构建相对 cab7353c42839fb3 仅 beep() 函数体变化（产物其余字节逐字节相同），原用户画面判定按该证据延续到 d521e7b612806efc，这不是对新画面的重新认可",
+    "note": "2026-11-06 全库提示音加固（共享 app.js：45ms/正弦/.045 → 90ms/三角/.12）重建；报告 audio-batch/batch-report.json 状态=通过"
   }
 }

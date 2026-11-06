@@ -7,5 +7,14 @@
     "framesJudged": 9,
     "judgedVia": "acceptance/sheets/地理.png 逐格看过，可疑帧回到全分辨率复核",
     "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
+  },
+  {
+    "verdict": "通过",
+    "by": "user",
+    "at": "2026-11-06T09:11:45.832Z",
+    "artifactSha": "752b8314cddd1c2160722cc3731c2ccc670dbc9841bc63c79625d46fef6ab04e",
+    "framesJudged": 9,
+    "judgedVia": "画面未重看：output/batch-audio-library.cjs 字节差闸门证明本构建相对 e62155b0122ed0ea 仅 beep() 函数体变化（产物其余字节逐字节相同），原用户画面判定按该证据延续到 752b8314cddd1c21，这不是对新画面的重新认可",
+    "note": "2026-11-06 全库提示音加固（共享 app.js：45ms/正弦/.045 → 90ms/三角/.12）重建；报告 audio-batch/batch-report.json 状态=通过"
   }
 ]

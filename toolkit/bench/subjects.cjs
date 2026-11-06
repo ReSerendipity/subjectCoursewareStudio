@@ -21,8 +21,10 @@ const LIST = [
   { id: 'geography', subject: '地理', topic: '水循环', stages: 8 },
   { id: 'politics', subject: '政治', topic: '社会再生产', stages: 7 },
   { id: 'technology', subject: '通用技术', topic: '闭环控制系统', stages: 7 },
-  /* 第 11 条（化学·银镜反应）等它的产物真建出来再登记：现在登记，pack-project 会拿一份
-     没有 review-manifest 的空清单进台账——那正是 skill 里记过的「静默进表」事故。 */
+  /* 化学名下第二份课件：登记前它必须先真的建出来——提前登记会让 pack-project 拿一份
+     没有 review-manifest 的空清单进台账（skill 里记过的「静默进表」事故）。
+     产物 课件/高中-化学-银镜反应.html 已构建并通过结构 6/6、功能 7/7，故此刻入表。 */
+  { id: 'silver', subject: '化学', topic: '银镜反应', stages: 7, shotDir: '银镜反应' },
 ];
 
 /* 课题 → 文件名短标：去标点与空白，超 10 字截断（完整课题在台账与 <title> 里，不丢信息）。

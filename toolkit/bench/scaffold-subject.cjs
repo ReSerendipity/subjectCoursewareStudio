@@ -299,14 +299,53 @@ let browser = null;
   assert.ok(readable || (await mp.locator('.metric').count()) === 0, '移动端读数条滑出视口');
   assert.deepEqual(merr, [], '移动端加载报错');
   await mp.screenshot({ path: path.join(out, 'verified-mobile.png') });
+  /* 8 音效：前 7 条全绿时它可以一声不响——这条是用户实测"一点音效都没有"问出来的。
+     不测响度也不靠耳朵：给 AudioContext 打桩数真实的 oscillator.start 与触发时刻的 ctx.state。 */
+  let audioOut = null;
+  const actx = await browser.newContext({ viewport: { width: 1280, height: 800 }, offline: true });
+  const ap = await actx.newPage();
+  await ap.addInitScript(() => {
+    const L = { osc: 0, ctx: 0, states: [] };
+    window.__audio = L;
+    const Orig = window.AudioContext || window.webkitAudioContext;
+    if (!Orig) { L.noApi = true; return; }
+    function Wrapped() {
+      const c = new Orig(); L.ctx++;
+      const os = c.createOscillator.bind(c);
+      c.createOscillator = function () {
+        const o = os(), st = o.start.bind(o);
+        o.start = function () { L.osc++; L.states.push(c.state); return st.apply(o, arguments); };
+        return o;
+      };
+      return c;
+    }
+    Wrapped.prototype = Orig.prototype;
+    window.AudioContext = Wrapped; window.webkitAudioContext = Wrapped;
+  });
+  await ap.goto(pathToFileURL(file).href);
+  await ap.waitForFunction(() => document.documentElement.dataset.ready === 'true', null, { timeout: 90000 });
+  assert.equal(await ap.evaluate(() => !!window.__audio && !window.__audio.noApi), true, '这个浏览器没有 Web Audio API，音效断言无法执行');
+  assert.equal(await ap.getAttribute('#sound', 'aria-pressed'), 'false', '音效默认必须是关（页面自己响起来不礼貌）');
+  assert.equal(await ap.evaluate(() => window.__audio.osc), 0, '未开音效时就已经在发声');
+  await ap.click('#sound');
+  assert.equal(await ap.getAttribute('#sound', 'aria-pressed'), 'true', '点「音效」后按钮状态没变成已开启');
+  await ap.locator('#steps [data-stage="2"]').click(); await ap.waitForTimeout(350);
+  await ap.click('#run'); await ap.waitForTimeout(450);
+  await ap.click('#reset'); await ap.waitForTimeout(350);
+  const snd = await ap.evaluate(() => ({ osc: window.__audio.osc, ctx: window.__audio.ctx, states: window.__audio.states }));
+  assert.ok(snd.osc >= 4, '开启音效后 开关/切段/播放/重置 应有 ≥4 次真实发声，实测 ' + snd.osc + ' 次');
+  assert.ok(snd.states.length === snd.osc && snd.states.every(s => s === 'running'),
+    '有发声发生在 AudioContext 非 running 状态（被自动播放策略挂起，用户听不到）：' + JSON.stringify(snd.states));
+  audioOut = { osc: snd.osc, ctxCreated: snd.ctx, allRunning: true };
+  await ap.close(); await actx.close();
   const buf = fs.readFileSync(file);
   const result = {
     offline: true, file: path.relative(path.resolve(__dirname, '..', '..'), file), bytes: buf.length,
     sha256: crypto.createHash('sha256').update(buf).digest('hex'), externalRequests: external.length, errors,
     stages: n, labelCountsPerStage: counts, controlsChecked: ctlKeys.length,
-    mobile: { noSideScroll: scroll <= 1, metricsInsideViewport: readable },
+    mobile: { noSideScroll: scroll <= 1, metricsInsideViewport: readable }, functionalContract: '8/8',
     playback: { toggles: true, advancedWhilePlaying: clock[2] ? clock[1] > clock[0] : null, frozenWhilePaused: clock[2] ? null : clock[1] === clock[0] },
-    resetRestoresControls: restored, functionalContract: '7/7',
+    resetRestoresControls: restored, audio: audioOut,
     visualAcceptance: 'pending-user-review'
   };
   fs.writeFileSync(path.join(out, 'functional-verification.json'), JSON.stringify(result, null, 2));

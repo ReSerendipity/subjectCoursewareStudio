@@ -1,8 +1,8 @@
 {
-  "deliverable": "语文样板/高中语文.html",
-  "bytes": 799936,
-  "sha256": "76e408c4f306eae62609022b94e91ee60618586a8533e388e501b2f70173f987",
-  "built": "2026-10-30T09:26:28.499Z",
+  "deliverable": "课件/高中-语文-赤壁赋.html",
+  "bytes": 799938,
+  "sha256": "f7aaf25f5ef1c89f7aa37489870dc01bbf13d07a6f345c36d1d08de171a9bf8f",
+  "built": "2026-11-06T08:50:08.729Z",
   "topic": "高中语文 · 赤壁赋 · 江上清风（八段月夜江景）",
   "stages": 8,
   "functional": {
@@ -33,10 +33,10 @@
     "reset": true,
     "oldFilesUnchanged": 41,
     "profile": {
-      "meshes": 486,
-      "textured": 116,
+      "meshes": 554,
+      "textured": 144,
       "instanced": 1,
-      "triangles": 135293,
+      "triangles": 142160,
       "environment": true,
       "water": true,
       "moon": true,
@@ -48,7 +48,7 @@
     "method": "median rAF interval over 3x60 frames at 1440x1080, night river overview, continuous render",
     "old": {
       "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "medianMs": 8.4,
+      "medianMs": 8.3,
       "minMs": 8.3
     },
     "new": {
@@ -96,7 +96,7 @@
     },
     {
       "file": "verified-mobile.png",
-      "bytes": 273209
+      "bytes": 277840
     },
     {
       "file": "before-overview.png",
@@ -113,7 +113,6 @@
   ],
   "tests": "node --test chinese.test.cjs (4 passed)",
   "knownLimits": [
-    "山体与远景仍无高细节纹理：可见区边缘密度中位 8.8%，为已验收化学参照（34.7%）的 25%。本轮把「上部大面积近黑」清零（轮廓光 rim 0.5→1.5；改前 4/8 段 26.3–44.9%），并补了江上渔舟 4 艘（灯+水面反光）、第三道山脊与崖顶松林，但密度只从 8.6% 到 8.8%——该指标按构造对夜景不可比（暗面过不了相邻 18 灰阶的边阈），故不再把它当夜景学科的验收目标。上一版「雾把中远景压成黑」的说法已撤回：藏雾实测 18.9%→18.7%，不成立。产物已变更（76e408c4…），与旧提交 4b3e973a 不同。",
     "人物为风格化重建而非写实人体；洞箫只在“箫声”一段被举起，其余段落客人垂手。",
     "三维江景是文学意境重建，不是历史地貌复原；这条已写进课件的教学说明。",
     "视觉验收等待用户确认，本清单只记录功能、性能与离线证据。"
@@ -121,11 +120,11 @@
   "visualAcceptance": {
     "verdict": "通过",
     "by": "user",
-    "at": "2026-11-04T08:14:01.377Z",
-    "artifactSha": "76e408c4f306eae62609022b94e91ee60618586a8533e388e501b2f70173f987",
+    "at": "2026-11-06T09:11:45.382Z",
+    "artifactSha": "f7aaf25f5ef1c89f7aa37489870dc01bbf13d07a6f345c36d1d08de171a9bf8f",
     "framesJudged": 9,
-    "judgedVia": "acceptance/sheets/语文.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
+    "judgedVia": "画面未重看：output/batch-audio-library.cjs 字节差闸门证明本构建相对 76e408c4f306eae6 仅 beep() 函数体变化（产物其余字节逐字节相同），原用户画面判定按该证据延续到 f7aaf25f5ef1c89f，这不是对新画面的重新认可",
+    "note": "2026-11-06 全库提示音加固（共享 app.js：45ms/正弦/.045 → 90ms/三角/.12）重建；报告 audio-batch/batch-report.json 状态=通过"
   },
   "status": "visually-accepted"
 }

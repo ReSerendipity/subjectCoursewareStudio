@@ -3,8 +3,8 @@
   "topic": "电磁感应 · 交流发电机（磁场 · 转动线圈 · 两个完整集流环）",
   "deliverable": {
     "path": "<源工作区>",
-    "bytes": 869776,
-    "sha256": "a23059e7515bd1fb44e2b59ae84adae3eddb4867cd394f44363903bb9e90eed6",
+    "bytes": 869808,
+    "sha256": "202a696de7e0c779d6eab89d2b6e2943ba60515dbb510d85f0fcb16ad98f0de6",
     "standalone": true,
     "externalRequests": 0,
     "builtFrom": [
@@ -140,19 +140,19 @@
     "method": "median rAF interval over 3x60 frames at 1440x1080, overview, continuous render",
     "new": {
       "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "bytes": 869776,
-      "medianMs": 20.8,
-      "medianFps": 48.1,
-      "minMs": 20.8
+      "bytes": 869808,
+      "medianMs": 20.9,
+      "medianFps": 47.8,
+      "minMs": 20.9
     },
     "old": {
       "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "bytes": 740777,
-      "medianMs": 8.3,
-      "medianFps": 120.5,
+      "medianMs": 8.2,
+      "medianFps": 122,
       "minMs": 8.2
     },
-    "deltaMedianMs": 12.5
+    "deltaMedianMs": 12.7
   },
   "baseline": {
     "entries": 41,
@@ -229,11 +229,11 @@
     },
     {
       "file": "manifest.json",
-      "bytes": 242
+      "bytes": 250
     },
     {
       "file": "performance-generator.json",
-      "bytes": 522
+      "bytes": 520
     },
     {
       "file": "probe-mobile-stage5.png",
@@ -460,8 +460,12 @@
       "bytes": 1497845
     },
     {
+      "file": "verdict-log.json",
+      "bytes": 437
+    },
+    {
       "file": "verified-mobile.png",
-      "bytes": 326871
+      "bytes": 326708
     },
     {
       "file": "改造前后对照.png",
@@ -476,16 +480,14 @@
     "三维绕组只画 11 匝示意，Eₘ 使用滑条 N 计算；课件正文与教学说明已声明该理想化。",
     "性能：本机 Intel UHD 上重建版 20.8–25.0 ms/帧（40–48 fps，终版两次复测 25.0 / 20.8，共享显卡有波动），原交付 8.3 ms/帧（120.5 fps）；重建版增加 SSAO+bloom、527 网格 / 131k 三角 / 310 处带贴图的网格材质引用，仍快于已验收化学样板的 29.2 ms/帧（34.2 fps）。"
   ],
-  "sha256": "2036ebb7910f13b389bbe59f3d5483cfbb127365e28c1c51d44b3a39a1d9ba14",
-  "bytes": 869806,
   "visualAcceptance": {
     "verdict": "通过",
     "by": "user",
-    "at": "2026-11-04T08:14:01.656Z",
-    "artifactSha": "2036ebb7910f13b389bbe59f3d5483cfbb127365e28c1c51d44b3a39a1d9ba14",
+    "at": "2026-11-06T09:11:45.606Z",
+    "artifactSha": "202a696de7e0c779d6eab89d2b6e2943ba60515dbb510d85f0fcb16ad98f0de6",
     "framesJudged": 8,
-    "judgedVia": "acceptance/sheets/物理.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "用户看内联图集（cell 240、2bit 量化，3 页×3 科）后整批通过；未逐科回到全分辨率单帧复核"
+    "judgedVia": "画面未重看：output/batch-audio-library.cjs 字节差闸门证明本构建相对 2036ebb7910f13b3 仅 beep() 函数体变化（产物其余字节逐字节相同），原用户画面判定按该证据延续到 202a696de7e0c779，这不是对新画面的重新认可",
+    "note": "2026-11-06 全库提示音加固（共享 app.js：45ms/正弦/.045 → 90ms/三角/.12）重建；报告 audio-batch/batch-report.json 状态=通过"
   },
   "status": "visually-accepted"
 }

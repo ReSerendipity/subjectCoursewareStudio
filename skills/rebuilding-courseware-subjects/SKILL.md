@@ -92,17 +92,26 @@ Do them in this order; each has a proof, and you must actually run the proof.
      framing check — it catches "prop exists but is never visible" without screenshots);
    6 no node name from another subject's signature instrument (chemistry's reactor etc.).
    Report `pass/total` into the manifest; `scaffold-subject.cjs` emits this file.
-9. **Offline functional verify** (`verify.cjs`, `file://`, `offline:true` context). Seven
+9. **Offline functional verify** (`verify.cjs`, `file://`, `offline:true` context). Eight
    counted assertions: h1 == `LESSON.title` and stage-button count == stage count; each
    stage activates and shows real teaching text; visible labels per stage stay 1–10 and
    belong to that stage; each control changes the metric DOM; `#run` actually toggles
    `state.playing` and the simulated clock advances only while playing; `#reset` restores
    every control to its declared value and zeroes the clock; mobile (390×844) has no
-   horizontal overflow, readouts stay in viewport, no page errors. Additionally
+   horizontal overflow, readouts stay in viewport, no page errors; **and sound is really
+   emitted** — spy `AudioContext`, click `#sound`, drive stage-change/run/reset, then assert
+   `oscillator.start` fired ≥4 times with `ctx.state === 'running'` at every fire.
+   Additionally
    `errors===[]`, `external===[]`, 41 baseline hashes unchanged.
    Any assertion that "skips itself" when a selector is missing is a fake assertion —
    make the missing control a failure (the first template did `if (paused) {...}` and
    silently reported green). Write `evidence/functional-verification.json`.
+   The audio assertion exists because the user asked "why is there no sound at all" on a
+   build that was 7/7 green: the button was in the DOM, the code was in the bundle, and the
+   cue was a 45 ms sine at peak .045 (≈ −27 dBFS) behind a default-off toggle. Shipping
+   sound off by default is the house rule (a page that starts making noise unprompted is
+   rude) — but "off by default" is not a licence to leave the audible path untested, and
+   it is not a substitute for making the cue actually audible once enabled.
 10. **Pass-scale audit, then perf A/B.** First
    `node output/build/audit-post-chain.cjs <产物路径>` — it loads the built artifact, reads
    every composer pass's *actual* resolution (SSAO from `width/height`, bloom from

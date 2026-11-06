@@ -22,14 +22,22 @@ const shotsDir = path.join(__dirname, 'acceptance', ent.shotDir);
 const frames = fs.existsSync(shotsDir) ? fs.readdirSync(shotsDir).filter(f => f.endsWith('.png')).length : 0;
 if (!frames) throw new Error('该科没有取景图，无法登记验收（先跑 acceptance-shots.cjs）');
 const man = JSON.parse(fs.readFileSync(manPath, 'utf8'));
+/* --via= 用来如实写"这次判定凭什么"。默认那句「逐格看过」只适用于人真的重新看过画面；
+   共享层改动导致产物 sha 变化而画面被证明未变时，必须换成证据说法，
+   否则等于把一次机器证明冒充成一次人工复核。 */
+const viaIdx = argv.findIndex(a => a.startsWith('--via='));
+const via = viaIdx >= 0 ? argv.splice(viaIdx, 1)[0].slice(6) : 'acceptance/sheets/' + cn + '.png 逐格看过，可疑帧回到全分辨率复核';
+/* rest 是在这里之前从 argv 解构出来的副本，splice 不会回灌它——必须自己剔掉，
+   否则 --via= 整串会被当成备注正文写进台账。 */
+const noteArgs = rest.filter(a => !a.startsWith('--via='));
 man.visualAcceptance = {
   verdict: verdictArg,
   by,
   at: new Date().toISOString(),
   artifactSha: sha,
   framesJudged: frames,
-  judgedVia: 'acceptance/sheets/' + cn + '.png 逐格看过，可疑帧回到全分辨率复核',
-  note: rest.join(' ') || (verdictArg === '通过' ? '逐段取景 + 移动端全看过' : '')
+  judgedVia: via,
+  note: noteArgs.join(' ') || (verdictArg === '通过' ? '逐段取景 + 移动端全看过' : '')
 };
 man.status = verdictArg === '通过' ? 'visually-accepted' : 'rejected-awaiting-rework';
 fs.writeFileSync(manPath, JSON.stringify(man, null, 2));
@@ -40,4 +48,4 @@ const logPath = path.join(path.dirname(manPath), 'verdict-log.json');
 const log = fs.existsSync(logPath) ? JSON.parse(fs.readFileSync(logPath, 'utf8')) : [];
 if (!log.some(e => e.artifactSha === sha && e.at === man.visualAcceptance.at)) log.push(man.visualAcceptance);
 fs.writeFileSync(logPath, JSON.stringify(log, null, 2) + '\n');
-console.log(`${cn}：视觉验收 ${verdictArg}（判定人 ${by}），绑定构建 ${sha.slice(0, 16)}，判据 ${frames} 张取景${rest.length ? '；备注：' + rest.join(' ') : ''}`);
+console.log(`${cn}：视觉验收 ${verdictArg}（判定人 ${by}），绑定构建 ${sha.slice(0, 16)}，判据 ${frames} 张取景${noteArgs.length ? '；备注：' + noteArgs.join(' ') : ''}`);

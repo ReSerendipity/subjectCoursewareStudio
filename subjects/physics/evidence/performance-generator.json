@@ -2,17 +2,17 @@
   "method": "median rAF interval over 3x60 frames at 1440x1080, overview, continuous render",
   "new": {
     "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "bytes": 869776,
-    "medianMs": 20.8,
-    "medianFps": 48.1,
-    "minMs": 20.8
+    "bytes": 869808,
+    "medianMs": 20.9,
+    "medianFps": 47.8,
+    "minMs": 20.9
   },
   "old": {
     "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "bytes": 740777,
-    "medianMs": 8.3,
-    "medianFps": 120.5,
+    "medianMs": 8.2,
+    "medianFps": 122,
     "minMs": 8.2
   },
-  "deltaMedianMs": 12.5
+  "deltaMedianMs": 12.7
 }

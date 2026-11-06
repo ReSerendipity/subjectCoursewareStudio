@@ -1,113 +1,113 @@
 {
   "method": "同会话逐科「新→初版」配对 3 轮 · 1440×1080 · 离线 file:// · 实况=rAF 120 帧中位 · 冻结=动画停止后每帧 gl.finish() 40 帧中位 · Intel UHD 集显",
   "reps": 3,
-  "generatedAt": "2026-11-05T11:55:28.698Z",
+  "generatedAt": "2026-11-06T09:11:20.522Z",
   "table": [
     {
       "id": "chemistry",
       "cn": "化学·合成氨的生产流程",
-      "sha": "b739a340b40c6785",
+      "sha": "80cd6ef4a3eedab8",
       "oldSha": "8310b5fc55449089",
-      "bytes": 840952,
+      "bytes": 840954,
       "meshes": 733,
       "triangles": 676858,
       "oldMeshes": 428,
       "oldTris": 134020,
       "via": "composer",
       "liveMs": 29.2,
-      "oldLiveMs": 12.5,
-      "deltaLiveMs": 16.7,
-      "frozenMs": 22.1,
-      "oldFrozenMs": 5.5,
-      "deltaFrozenMs": 16.6,
+      "oldLiveMs": 8.4,
+      "deltaLiveMs": 20.8,
+      "frozenMs": 21.9,
+      "oldFrozenMs": 5.4,
+      "deltaFrozenMs": 16.5,
       "fps": 34,
       "liveRuns": [
-        33.3,
         29.2,
+        33.4,
         29.2
       ],
       "frozenRuns": [
-        22.2,
-        22.1,
+        21.4,
+        32.5,
         21.9
       ],
       "oldLiveRuns": [
-        12.5,
-        12.5,
+        8.4,
+        12.6,
         8.4
       ],
       "oldFrozenRuns": [
         5.4,
-        5.7,
-        5.5
+        6.9,
+        5.4
       ]
     },
     {
       "id": "chinese",
       "cn": "语文·赤壁赋",
-      "sha": "76e408c4f306eae6",
+      "sha": "f7aaf25f5ef1c89f",
       "oldSha": "e7eddcf437b86fca",
-      "bytes": 799936,
+      "bytes": 799938,
       "meshes": 552,
       "triangles": 141877,
       "oldMeshes": 175,
       "oldTris": 26975,
       "via": "composer",
       "liveMs": 12.5,
-      "oldLiveMs": 8.4,
-      "deltaLiveMs": 4.1,
-      "frozenMs": 9.8,
-      "oldFrozenMs": 1.6,
-      "deltaFrozenMs": 8.2,
+      "oldLiveMs": 8.3,
+      "deltaLiveMs": 4.2,
+      "frozenMs": 9.9,
+      "oldFrozenMs": 1.4,
+      "deltaFrozenMs": 8.5,
       "fps": 80,
       "liveRuns": [
         12.5,
-        12.5,
+        16.7,
         12.5
       ],
       "frozenRuns": [
-        10.4,
         9.6,
-        9.8
+        11.7,
+        9.9
       ],
       "oldLiveRuns": [
         8.3,
-        8.4,
-        8.4
+        12.5,
+        8.3
       ],
       "oldFrozenRuns": [
-        2.4,
-        1.4,
-        1.6
+        1.3,
+        2.7,
+        1.4
       ]
     },
     {
       "id": "math",
       "cn": "数学·一刀，切出圆锥曲线",
-      "sha": "9d1e12b553f7fa22",
+      "sha": "7be0799cd115a5e5",
       "oldSha": "d786ec5f3e9ff787",
-      "bytes": 820979,
+      "bytes": 820981,
       "meshes": 762,
       "triangles": 105590,
       "oldMeshes": 37,
       "oldTris": 18262,
       "via": "composer",
-      "liveMs": 16.7,
+      "liveMs": 16.6,
       "oldLiveMs": 4.2,
-      "deltaLiveMs": 12.5,
-      "frozenMs": 13,
-      "oldFrozenMs": 0.2,
-      "deltaFrozenMs": 12.8,
+      "deltaLiveMs": 12.4,
+      "frozenMs": 12.5,
+      "oldFrozenMs": 0.3,
+      "deltaFrozenMs": 12.2,
       "fps": 60,
       "liveRuns": [
-        16.7,
-        16.7,
+        16.6,
+        20.8,
         16.6
       ],
       "frozenRuns": [
-        13.1,
-        13,
-        12.3
+        12.5,
+        14.8,
+        12.5
       ],
       "oldLiveRuns": [
         4.2,
@@ -115,17 +115,17 @@
         4.2
       ],
       "oldFrozenRuns": [
-        0.2,
-        0.2,
-        0.5
+        0.3,
+        0.5,
+        0.3
       ]
     },
     {
       "id": "english",
       "cn": "英语·定语从句",
-      "sha": "a45fbf197b8a908a",
+      "sha": "431efc35841ec697",
       "oldSha": "c06dd5bb5d8cbfef",
-      "bytes": 831118,
+      "bytes": 831120,
       "meshes": 989,
       "triangles": 117536,
       "oldMeshes": 166,
@@ -134,97 +134,97 @@
       "liveMs": 16.5,
       "oldLiveMs": 4.2,
       "deltaLiveMs": 12.3,
-      "frozenMs": 11.4,
-      "oldFrozenMs": 0.4,
-      "deltaFrozenMs": 11,
+      "frozenMs": 11.6,
+      "oldFrozenMs": 0.2,
+      "deltaFrozenMs": 11.4,
       "fps": 61,
       "liveRuns": [
+        12.6,
         16.6,
-        16.5,
-        12.6
+        16.5
       ],
       "frozenRuns": [
-        12,
-        11.4,
-        11.1
+        11.2,
+        11.9,
+        11.6
       ],
       "oldLiveRuns": [
         4.2,
-        4.2,
+        8.3,
         4.2
       ],
       "oldFrozenRuns": [
-        0.5,
-        0.4,
+        0.2,
+        0.3,
         0.2
       ]
     },
     {
       "id": "physics",
       "cn": "物理·电磁感应",
-      "sha": "2036ebb7910f13b3",
+      "sha": "202a696de7e0c779",
       "oldSha": "e7a27d51e5975d8c",
-      "bytes": 869806,
+      "bytes": 869808,
       "meshes": 527,
       "triangles": 131118,
       "oldMeshes": 78,
       "oldTris": 16508,
       "via": "composer",
-      "liveMs": 25.1,
-      "oldLiveMs": 8.3,
-      "deltaLiveMs": 16.8,
-      "frozenMs": 15.9,
-      "oldFrozenMs": 0.2,
-      "deltaFrozenMs": 15.7,
+      "liveMs": 24.9,
+      "oldLiveMs": 8.2,
+      "deltaLiveMs": 16.7,
+      "frozenMs": 15.5,
+      "oldFrozenMs": 0.3,
+      "deltaFrozenMs": 15.2,
       "fps": 40,
       "liveRuns": [
-        25.1,
-        25.1,
-        25
+        20.9,
+        25,
+        24.9
       ],
       "frozenRuns": [
-        16.5,
+        14.6,
         15.8,
-        15.9
+        15.5
       ],
       "oldLiveRuns": [
+        8.2,
         8.3,
-        8.3,
-        8.3
+        8.2
       ],
       "oldFrozenRuns": [
-        0.2,
-        0.5,
-        0.2
+        0.3,
+        0.3,
+        0.3
       ]
     },
     {
       "id": "biology",
       "cn": "生物·光合作用",
-      "sha": "08f09913f8aaf209",
+      "sha": "b7546efedd8f0852",
       "oldSha": "cd60a6edc5c6f23c",
-      "bytes": 845663,
+      "bytes": 845665,
       "meshes": 653,
       "triangles": 430216,
       "oldMeshes": 244,
       "oldTris": 75282,
       "via": "composer",
-      "liveMs": 33.2,
+      "liveMs": 25.2,
       "oldLiveMs": 8.3,
-      "deltaLiveMs": 24.9,
-      "frozenMs": 17.4,
-      "oldFrozenMs": 1.9,
-      "deltaFrozenMs": 15.5,
-      "fps": 30,
+      "deltaLiveMs": 16.9,
+      "frozenMs": 18.7,
+      "oldFrozenMs": 3.6,
+      "deltaFrozenMs": 15.1,
+      "fps": 40,
       "liveRuns": [
-        33.2,
-        33.2,
-        29.1
+        25.1,
+        29.2,
+        25.2
       ],
       "frozenRuns": [
-        17.4,
-        17.5,
-        17.4
+        18.9,
+        18.7,
+        18.1
       ],
       "oldLiveRuns": [
         8.3,
@@ -232,77 +232,77 @@
         8.3
       ],
       "oldFrozenRuns": [
-        1.7,
-        3.7,
-        1.9
+        3.6,
+        3.4,
+        3.6
       ]
     },
     {
       "id": "history",
       "cn": "历史·工业革命",
-      "sha": "20705a77d04cdbbe",
+      "sha": "022b9178e9c2389c",
       "oldSha": "0b539d7edaf361a3",
-      "bytes": 856535,
+      "bytes": 856537,
       "meshes": 2102,
       "triangles": 317237,
       "oldMeshes": 296,
       "oldTris": 55052,
       "via": "composer",
-      "liveMs": 16.6,
-      "oldLiveMs": 12.3,
-      "deltaLiveMs": 4.3,
-      "frozenMs": 13.4,
-      "oldFrozenMs": 4.7,
-      "deltaFrozenMs": 8.7,
+      "liveMs": 16.7,
+      "oldLiveMs": 8.4,
+      "deltaLiveMs": 8.3,
+      "frozenMs": 13.7,
+      "oldFrozenMs": 4.8,
+      "deltaFrozenMs": 8.9,
       "fps": 60,
       "liveRuns": [
-        16.7,
         16.6,
-        16.6
+        16.7,
+        16.7
       ],
       "frozenRuns": [
-        13.3,
         13.4,
-        13.8
+        13.9,
+        13.7
       ],
       "oldLiveRuns": [
-        12.3,
-        12.5,
+        8.4,
+        8.4,
         8.4
       ],
       "oldFrozenRuns": [
         4.6,
         4.9,
-        4.7
+        4.8
       ]
     },
     {
       "id": "geography",
       "cn": "地理·水循环",
-      "sha": "e62155b0122ed0ea",
+      "sha": "752b8314cddd1c21",
       "oldSha": "af29f76a9c9bc534",
-      "bytes": 852540,
+      "bytes": 852542,
       "meshes": 251,
       "triangles": 225926,
       "oldMeshes": 84,
       "oldTris": 41032,
       "via": "composer",
-      "liveMs": 20.8,
+      "liveMs": 16.8,
       "oldLiveMs": 8.3,
-      "deltaLiveMs": 12.5,
-      "frozenMs": 12.7,
-      "oldFrozenMs": 0.5,
+      "deltaLiveMs": 8.5,
+      "frozenMs": 12.5,
+      "oldFrozenMs": 0.3,
       "deltaFrozenMs": 12.2,
-      "fps": 48,
+      "fps": 60,
       "liveRuns": [
-        20.8,
-        20.8,
-        16.7
+        16.7,
+        16.8,
+        16.8
       ],
       "frozenRuns": [
-        13.6,
-        12.7,
-        12.3
+        12.3,
+        12.5,
+        12.7
       ],
       "oldLiveRuns": [
         8.3,
@@ -310,17 +310,17 @@
         8.3
       ],
       "oldFrozenRuns": [
-        0.7,
-        0.5,
-        0.4
+        0.3,
+        0.3,
+        0.3
       ]
     },
     {
       "id": "politics",
       "cn": "政治·社会再生产",
-      "sha": "cab7353c42839fb3",
+      "sha": "d521e7b612806efc",
       "oldSha": "4806c7b30f552494",
-      "bytes": 883985,
+      "bytes": 883987,
       "meshes": 518,
       "triangles": 315990,
       "oldMeshes": 286,
@@ -329,37 +329,37 @@
       "liveMs": 25,
       "oldLiveMs": 8.3,
       "deltaLiveMs": 16.7,
-      "frozenMs": 16.7,
-      "oldFrozenMs": 3.7,
-      "deltaFrozenMs": 13,
+      "frozenMs": 17.2,
+      "oldFrozenMs": 4,
+      "deltaFrozenMs": 13.2,
       "fps": 40,
       "liveRuns": [
-        25.1,
         25,
-        24.9
+        25,
+        25
       ],
       "frozenRuns": [
-        16.4,
-        16.7,
-        16.7
+        16.8,
+        17.4,
+        17.2
       ],
       "oldLiveRuns": [
         8.3,
-        8.4,
+        8.3,
         8.3
       ],
       "oldFrozenRuns": [
-        3.4,
-        4.4,
-        3.7
+        4,
+        4,
+        4
       ]
     },
     {
       "id": "technology",
       "cn": "通用技术·闭环控制系统",
-      "sha": "418e0ed291f0705b",
+      "sha": "9016d5674b9772d0",
       "oldSha": null,
-      "bytes": 792294,
+      "bytes": 792296,
       "meshes": 355,
       "triangles": 63700,
       "oldMeshes": null,
@@ -368,19 +368,50 @@
       "liveMs": 25,
       "oldLiveMs": null,
       "deltaLiveMs": null,
-      "frozenMs": 22.6,
+      "frozenMs": 22.7,
       "oldFrozenMs": null,
       "deltaFrozenMs": null,
       "fps": 40,
       "liveRuns": [
-        25.1,
         25,
+        25.1,
         25
       ],
       "frozenRuns": [
-        22.8,
-        22.6,
-        22.3
+        22.5,
+        22.7,
+        22.9
+      ],
+      "oldLiveRuns": [],
+      "oldFrozenRuns": []
+    },
+    {
+      "id": "silver",
+      "cn": "化学·银镜反应",
+      "sha": "a651c8ac9d44c2ae",
+      "oldSha": null,
+      "bytes": 813644,
+      "meshes": 715,
+      "triangles": 98308,
+      "oldMeshes": null,
+      "oldTris": null,
+      "via": "composer",
+      "liveMs": 12.6,
+      "oldLiveMs": null,
+      "deltaLiveMs": null,
+      "frozenMs": 11.2,
+      "oldFrozenMs": null,
+      "deltaFrozenMs": null,
+      "fps": 79,
+      "liveRuns": [
+        12.7,
+        12.6,
+        12.6
+      ],
+      "frozenRuns": [
+        11.1,
+        11.3,
+        11.2
       ],
       "oldLiveRuns": [],
       "oldFrozenRuns": []
@@ -391,47 +422,47 @@
       "cn": "化学·合成氨的生产流程",
       "new": [
         {
-          "live": 33.3,
-          "med": 22.2,
-          "p90": 25.8,
+          "live": 29.2,
+          "med": 21.4,
+          "p90": 24.7,
           "via": "composer",
           "meshes": 733,
           "triangles": 676858,
           "understate": false,
-          "sha": "b739a340b40c6785",
-          "bytes": 840952,
+          "sha": "80cd6ef4a3eedab8",
+          "bytes": 840954,
           "errors": 0
         },
         {
-          "live": 29.2,
-          "med": 22.1,
-          "p90": 25.5,
+          "live": 33.4,
+          "med": 32.5,
+          "p90": 42.4,
           "via": "composer",
           "meshes": 733,
           "triangles": 676858,
           "understate": false,
-          "sha": "b739a340b40c6785",
-          "bytes": 840952,
+          "sha": "80cd6ef4a3eedab8",
+          "bytes": 840954,
           "errors": 0
         },
         {
           "live": 29.2,
           "med": 21.9,
-          "p90": 24.8,
+          "p90": 27.7,
           "via": "composer",
           "meshes": 733,
           "triangles": 676858,
           "understate": false,
-          "sha": "b739a340b40c6785",
-          "bytes": 840952,
+          "sha": "80cd6ef4a3eedab8",
+          "bytes": 840954,
           "errors": 0
         }
       ],
       "old": [
         {
-          "live": 12.5,
+          "live": 8.4,
           "med": 5.4,
-          "p90": 5.9,
+          "p90": 6.1,
           "via": "renderer",
           "meshes": 428,
           "triangles": 134020,
@@ -441,9 +472,9 @@
           "errors": 0
         },
         {
-          "live": 12.5,
-          "med": 5.7,
-          "p90": 7.3,
+          "live": 12.6,
+          "med": 6.9,
+          "p90": 11,
           "via": "renderer",
           "meshes": 428,
           "triangles": 134020,
@@ -454,8 +485,8 @@
         },
         {
           "live": 8.4,
-          "med": 5.5,
-          "p90": 6.4,
+          "med": 5.4,
+          "p90": 6.7,
           "via": "renderer",
           "meshes": 428,
           "triangles": 134020,
@@ -471,25 +502,13 @@
       "oldMeshes": 428,
       "oldTris": 134020,
       "oldVia": "renderer",
-      "sha": "b739a340b40c6785",
-      "bytes": 840952,
+      "sha": "80cd6ef4a3eedab8",
+      "bytes": 840954,
       "oldSha": "8310b5fc55449089"
     },
     "chinese": {
       "cn": "语文·赤壁赋",
       "new": [
-        {
-          "live": 12.5,
-          "med": 10.4,
-          "p90": 13,
-          "via": "composer",
-          "meshes": 552,
-          "triangles": 141877,
-          "understate": false,
-          "sha": "76e408c4f306eae6",
-          "bytes": 799936,
-          "errors": 0
-        },
         {
           "live": 12.5,
           "med": 9.6,
@@ -498,28 +517,40 @@
           "meshes": 552,
           "triangles": 141877,
           "understate": false,
-          "sha": "76e408c4f306eae6",
-          "bytes": 799936,
+          "sha": "f7aaf25f5ef1c89f",
+          "bytes": 799938,
           "errors": 0
         },
         {
-          "live": 12.5,
-          "med": 9.8,
-          "p90": 11.9,
+          "live": 16.7,
+          "med": 11.7,
+          "p90": 17.6,
           "via": "composer",
           "meshes": 552,
           "triangles": 141877,
           "understate": false,
-          "sha": "76e408c4f306eae6",
-          "bytes": 799936,
+          "sha": "f7aaf25f5ef1c89f",
+          "bytes": 799938,
+          "errors": 0
+        },
+        {
+          "live": 12.5,
+          "med": 9.9,
+          "p90": 10.7,
+          "via": "composer",
+          "meshes": 552,
+          "triangles": 141877,
+          "understate": false,
+          "sha": "f7aaf25f5ef1c89f",
+          "bytes": 799938,
           "errors": 0
         }
       ],
       "old": [
         {
           "live": 8.3,
-          "med": 2.4,
-          "p90": 5.6,
+          "med": 1.3,
+          "p90": 6.4,
           "via": "renderer",
           "meshes": 175,
           "triangles": 26975,
@@ -529,21 +560,21 @@
           "errors": 0
         },
         {
-          "live": 8.4,
+          "live": 12.5,
+          "med": 2.7,
+          "p90": 12.4,
+          "via": "renderer",
+          "meshes": 175,
+          "triangles": 26975,
+          "understate": false,
+          "sha": "e7eddcf437b86fca",
+          "bytes": 740924,
+          "errors": 0
+        },
+        {
+          "live": 8.3,
           "med": 1.4,
-          "p90": 5,
-          "via": "renderer",
-          "meshes": 175,
-          "triangles": 26975,
-          "understate": false,
-          "sha": "e7eddcf437b86fca",
-          "bytes": 740924,
-          "errors": 0
-        },
-        {
-          "live": 8.4,
-          "med": 1.6,
-          "p90": 5.6,
+          "p90": 6.7,
           "via": "renderer",
           "meshes": 175,
           "triangles": 26975,
@@ -559,67 +590,55 @@
       "oldMeshes": 175,
       "oldTris": 26975,
       "oldVia": "renderer",
-      "sha": "76e408c4f306eae6",
-      "bytes": 799936,
+      "sha": "f7aaf25f5ef1c89f",
+      "bytes": 799938,
       "oldSha": "e7eddcf437b86fca"
     },
     "math": {
       "cn": "数学·一刀，切出圆锥曲线",
       "new": [
         {
-          "live": 16.7,
-          "med": 13.1,
-          "p90": 15.8,
+          "live": 16.6,
+          "med": 12.5,
+          "p90": 15.7,
           "via": "composer",
           "meshes": 762,
           "triangles": 105590,
           "understate": false,
-          "sha": "9d1e12b553f7fa22",
-          "bytes": 820979,
+          "sha": "7be0799cd115a5e5",
+          "bytes": 820981,
           "errors": 0
         },
         {
-          "live": 16.7,
-          "med": 13,
-          "p90": 14.4,
+          "live": 20.8,
+          "med": 14.8,
+          "p90": 60.1,
           "via": "composer",
           "meshes": 762,
           "triangles": 105590,
           "understate": false,
-          "sha": "9d1e12b553f7fa22",
-          "bytes": 820979,
+          "sha": "7be0799cd115a5e5",
+          "bytes": 820981,
           "errors": 0
         },
         {
           "live": 16.6,
-          "med": 12.3,
-          "p90": 14.8,
+          "med": 12.5,
+          "p90": 17,
           "via": "composer",
           "meshes": 762,
           "triangles": 105590,
           "understate": false,
-          "sha": "9d1e12b553f7fa22",
-          "bytes": 820979,
+          "sha": "7be0799cd115a5e5",
+          "bytes": 820981,
           "errors": 0
         }
       ],
       "old": [
         {
           "live": 4.2,
-          "med": 0.2,
-          "p90": 0.3,
-          "via": "renderer",
-          "meshes": 37,
-          "triangles": 18262,
-          "understate": false,
-          "sha": "d786ec5f3e9ff787",
-          "bytes": 740237,
-          "errors": 0
-        },
-        {
-          "live": 4.2,
-          "med": 0.2,
-          "p90": 0.4,
+          "med": 0.3,
+          "p90": 0.5,
           "via": "renderer",
           "meshes": 37,
           "triangles": 18262,
@@ -631,6 +650,18 @@
         {
           "live": 4.2,
           "med": 0.5,
+          "p90": 0.7,
+          "via": "renderer",
+          "meshes": 37,
+          "triangles": 18262,
+          "understate": false,
+          "sha": "d786ec5f3e9ff787",
+          "bytes": 740237,
+          "errors": 0
+        },
+        {
+          "live": 4.2,
+          "med": 0.3,
           "p90": 0.5,
           "via": "renderer",
           "meshes": 37,
@@ -647,55 +678,55 @@
       "oldMeshes": 37,
       "oldTris": 18262,
       "oldVia": "renderer",
-      "sha": "9d1e12b553f7fa22",
-      "bytes": 820979,
+      "sha": "7be0799cd115a5e5",
+      "bytes": 820981,
       "oldSha": "d786ec5f3e9ff787"
     },
     "english": {
       "cn": "英语·定语从句",
       "new": [
         {
-          "live": 16.6,
-          "med": 12,
-          "p90": 13.9,
+          "live": 12.6,
+          "med": 11.2,
+          "p90": 20.5,
           "via": "composer",
           "meshes": 989,
           "triangles": 117536,
           "understate": false,
-          "sha": "a45fbf197b8a908a",
-          "bytes": 831118,
+          "sha": "431efc35841ec697",
+          "bytes": 831120,
+          "errors": 0
+        },
+        {
+          "live": 16.6,
+          "med": 11.9,
+          "p90": 16.7,
+          "via": "composer",
+          "meshes": 989,
+          "triangles": 117536,
+          "understate": false,
+          "sha": "431efc35841ec697",
+          "bytes": 831120,
           "errors": 0
         },
         {
           "live": 16.5,
-          "med": 11.4,
-          "p90": 19.1,
+          "med": 11.6,
+          "p90": 15.8,
           "via": "composer",
           "meshes": 989,
           "triangles": 117536,
           "understate": false,
-          "sha": "a45fbf197b8a908a",
-          "bytes": 831118,
-          "errors": 0
-        },
-        {
-          "live": 12.6,
-          "med": 11.1,
-          "p90": 20.1,
-          "via": "composer",
-          "meshes": 989,
-          "triangles": 117536,
-          "understate": false,
-          "sha": "a45fbf197b8a908a",
-          "bytes": 831118,
+          "sha": "431efc35841ec697",
+          "bytes": 831120,
           "errors": 0
         }
       ],
       "old": [
         {
           "live": 4.2,
-          "med": 0.5,
-          "p90": 0.8,
+          "med": 0.2,
+          "p90": 0.5,
           "via": "renderer",
           "meshes": 166,
           "triangles": 27032,
@@ -705,8 +736,8 @@
           "errors": 0
         },
         {
-          "live": 4.2,
-          "med": 0.4,
+          "live": 8.3,
+          "med": 0.3,
           "p90": 0.6,
           "via": "renderer",
           "meshes": 166,
@@ -719,7 +750,7 @@
         {
           "live": 4.2,
           "med": 0.2,
-          "p90": 0.4,
+          "p90": 0.3,
           "via": "renderer",
           "meshes": 166,
           "triangles": 27032,
@@ -735,54 +766,54 @@
       "oldMeshes": 166,
       "oldTris": 27032,
       "oldVia": "renderer",
-      "sha": "a45fbf197b8a908a",
-      "bytes": 831118,
+      "sha": "431efc35841ec697",
+      "bytes": 831120,
       "oldSha": "c06dd5bb5d8cbfef"
     },
     "physics": {
       "cn": "物理·电磁感应",
       "new": [
         {
-          "live": 25.1,
-          "med": 16.5,
-          "p90": 23.5,
+          "live": 20.9,
+          "med": 14.6,
+          "p90": 24.2,
           "via": "composer",
           "meshes": 527,
           "triangles": 131118,
           "understate": false,
-          "sha": "2036ebb7910f13b3",
-          "bytes": 869806,
-          "errors": 0
-        },
-        {
-          "live": 25.1,
-          "med": 15.8,
-          "p90": 19.3,
-          "via": "composer",
-          "meshes": 527,
-          "triangles": 131118,
-          "understate": false,
-          "sha": "2036ebb7910f13b3",
-          "bytes": 869806,
+          "sha": "202a696de7e0c779",
+          "bytes": 869808,
           "errors": 0
         },
         {
           "live": 25,
-          "med": 15.9,
+          "med": 15.8,
+          "p90": 19.7,
+          "via": "composer",
+          "meshes": 527,
+          "triangles": 131118,
+          "understate": false,
+          "sha": "202a696de7e0c779",
+          "bytes": 869808,
+          "errors": 0
+        },
+        {
+          "live": 24.9,
+          "med": 15.5,
           "p90": 19.9,
           "via": "composer",
           "meshes": 527,
           "triangles": 131118,
           "understate": false,
-          "sha": "2036ebb7910f13b3",
-          "bytes": 869806,
+          "sha": "202a696de7e0c779",
+          "bytes": 869808,
           "errors": 0
         }
       ],
       "old": [
         {
-          "live": 8.3,
-          "med": 0.2,
+          "live": 8.2,
+          "med": 0.3,
           "p90": 0.3,
           "via": "renderer",
           "meshes": 78,
@@ -794,8 +825,8 @@
         },
         {
           "live": 8.3,
-          "med": 0.5,
-          "p90": 0.7,
+          "med": 0.3,
+          "p90": 0.5,
           "via": "renderer",
           "meshes": 78,
           "triangles": 16508,
@@ -805,9 +836,9 @@
           "errors": 0
         },
         {
-          "live": 8.3,
-          "med": 0.2,
-          "p90": 0.3,
+          "live": 8.2,
+          "med": 0.3,
+          "p90": 0.5,
           "via": "renderer",
           "meshes": 78,
           "triangles": 16508,
@@ -823,55 +854,55 @@
       "oldMeshes": 78,
       "oldTris": 16508,
       "oldVia": "renderer",
-      "sha": "2036ebb7910f13b3",
-      "bytes": 869806,
+      "sha": "202a696de7e0c779",
+      "bytes": 869808,
       "oldSha": "e7a27d51e5975d8c"
     },
     "biology": {
       "cn": "生物·光合作用",
       "new": [
         {
-          "live": 33.2,
-          "med": 17.4,
-          "p90": 20.8,
+          "live": 25.1,
+          "med": 18.9,
+          "p90": 48.1,
           "via": "composer",
           "meshes": 653,
           "triangles": 430216,
           "understate": false,
-          "sha": "08f09913f8aaf209",
-          "bytes": 845663,
+          "sha": "b7546efedd8f0852",
+          "bytes": 845665,
           "errors": 0
         },
         {
-          "live": 33.2,
-          "med": 17.5,
-          "p90": 19.8,
+          "live": 29.2,
+          "med": 18.7,
+          "p90": 22.7,
           "via": "composer",
           "meshes": 653,
           "triangles": 430216,
           "understate": false,
-          "sha": "08f09913f8aaf209",
-          "bytes": 845663,
+          "sha": "b7546efedd8f0852",
+          "bytes": 845665,
           "errors": 0
         },
         {
-          "live": 29.1,
-          "med": 17.4,
-          "p90": 20.7,
+          "live": 25.2,
+          "med": 18.1,
+          "p90": 21.1,
           "via": "composer",
           "meshes": 653,
           "triangles": 430216,
           "understate": false,
-          "sha": "08f09913f8aaf209",
-          "bytes": 845663,
+          "sha": "b7546efedd8f0852",
+          "bytes": 845665,
           "errors": 0
         }
       ],
       "old": [
         {
           "live": 8.3,
-          "med": 1.7,
-          "p90": 6.9,
+          "med": 3.6,
+          "p90": 7.3,
           "via": "renderer",
           "meshes": 244,
           "triangles": 75282,
@@ -882,8 +913,8 @@
         },
         {
           "live": 8.3,
-          "med": 3.7,
-          "p90": 7.6,
+          "med": 3.4,
+          "p90": 6.7,
           "via": "renderer",
           "meshes": 244,
           "triangles": 75282,
@@ -894,8 +925,8 @@
         },
         {
           "live": 8.3,
-          "med": 1.9,
-          "p90": 7.6,
+          "med": 3.6,
+          "p90": 7.4,
           "via": "renderer",
           "meshes": 244,
           "triangles": 75282,
@@ -911,53 +942,53 @@
       "oldMeshes": 244,
       "oldTris": 75282,
       "oldVia": "renderer",
-      "sha": "08f09913f8aaf209",
-      "bytes": 845663,
+      "sha": "b7546efedd8f0852",
+      "bytes": 845665,
       "oldSha": "cd60a6edc5c6f23c"
     },
     "history": {
       "cn": "历史·工业革命",
       "new": [
         {
-          "live": 16.7,
-          "med": 13.3,
-          "p90": 15.8,
-          "via": "composer",
-          "meshes": 2102,
-          "triangles": 317237,
-          "understate": false,
-          "sha": "20705a77d04cdbbe",
-          "bytes": 856535,
-          "errors": 0
-        },
-        {
           "live": 16.6,
           "med": 13.4,
-          "p90": 15.6,
+          "p90": 15.9,
           "via": "composer",
           "meshes": 2102,
           "triangles": 317237,
           "understate": false,
-          "sha": "20705a77d04cdbbe",
-          "bytes": 856535,
+          "sha": "022b9178e9c2389c",
+          "bytes": 856537,
           "errors": 0
         },
         {
-          "live": 16.6,
-          "med": 13.8,
-          "p90": 16.4,
+          "live": 16.7,
+          "med": 13.9,
+          "p90": 17.9,
           "via": "composer",
           "meshes": 2102,
           "triangles": 317237,
           "understate": false,
-          "sha": "20705a77d04cdbbe",
-          "bytes": 856535,
+          "sha": "022b9178e9c2389c",
+          "bytes": 856537,
+          "errors": 0
+        },
+        {
+          "live": 16.7,
+          "med": 13.7,
+          "p90": 17.1,
+          "via": "composer",
+          "meshes": 2102,
+          "triangles": 317237,
+          "understate": false,
+          "sha": "022b9178e9c2389c",
+          "bytes": 856537,
           "errors": 0
         }
       ],
       "old": [
         {
-          "live": 12.3,
+          "live": 8.4,
           "med": 4.6,
           "p90": 6.3,
           "via": "renderer",
@@ -969,7 +1000,7 @@
           "errors": 0
         },
         {
-          "live": 12.5,
+          "live": 8.4,
           "med": 4.9,
           "p90": 6,
           "via": "renderer",
@@ -982,8 +1013,8 @@
         },
         {
           "live": 8.4,
-          "med": 4.7,
-          "p90": 5.4,
+          "med": 4.8,
+          "p90": 5.7,
           "via": "renderer",
           "meshes": 296,
           "triangles": 55052,
@@ -999,55 +1030,55 @@
       "oldMeshes": 296,
       "oldTris": 55052,
       "oldVia": "renderer",
-      "sha": "20705a77d04cdbbe",
-      "bytes": 856535,
+      "sha": "022b9178e9c2389c",
+      "bytes": 856537,
       "oldSha": "0b539d7edaf361a3"
     },
     "geography": {
       "cn": "地理·水循环",
       "new": [
         {
-          "live": 20.8,
-          "med": 13.6,
-          "p90": 15.7,
-          "via": "composer",
-          "meshes": 251,
-          "triangles": 225926,
-          "understate": false,
-          "sha": "e62155b0122ed0ea",
-          "bytes": 852540,
-          "errors": 0
-        },
-        {
-          "live": 20.8,
-          "med": 12.7,
-          "p90": 15.5,
-          "via": "composer",
-          "meshes": 251,
-          "triangles": 225926,
-          "understate": false,
-          "sha": "e62155b0122ed0ea",
-          "bytes": 852540,
-          "errors": 0
-        },
-        {
           "live": 16.7,
           "med": 12.3,
-          "p90": 13.6,
+          "p90": 14.1,
           "via": "composer",
           "meshes": 251,
           "triangles": 225926,
           "understate": false,
-          "sha": "e62155b0122ed0ea",
-          "bytes": 852540,
+          "sha": "752b8314cddd1c21",
+          "bytes": 852542,
+          "errors": 0
+        },
+        {
+          "live": 16.8,
+          "med": 12.5,
+          "p90": 43.6,
+          "via": "composer",
+          "meshes": 251,
+          "triangles": 225926,
+          "understate": false,
+          "sha": "752b8314cddd1c21",
+          "bytes": 852542,
+          "errors": 0
+        },
+        {
+          "live": 16.8,
+          "med": 12.7,
+          "p90": 14.3,
+          "via": "composer",
+          "meshes": 251,
+          "triangles": 225926,
+          "understate": false,
+          "sha": "752b8314cddd1c21",
+          "bytes": 852542,
           "errors": 0
         }
       ],
       "old": [
         {
           "live": 8.3,
-          "med": 0.7,
-          "p90": 0.8,
+          "med": 0.3,
+          "p90": 0.5,
           "via": "renderer",
           "meshes": 84,
           "triangles": 41032,
@@ -1058,8 +1089,8 @@
         },
         {
           "live": 8.3,
-          "med": 0.5,
-          "p90": 0.7,
+          "med": 0.3,
+          "p90": 0.5,
           "via": "renderer",
           "meshes": 84,
           "triangles": 41032,
@@ -1070,8 +1101,8 @@
         },
         {
           "live": 8.3,
-          "med": 0.4,
-          "p90": 0.8,
+          "med": 0.3,
+          "p90": 0.4,
           "via": "renderer",
           "meshes": 84,
           "triangles": 41032,
@@ -1087,67 +1118,55 @@
       "oldMeshes": 84,
       "oldTris": 41032,
       "oldVia": "renderer",
-      "sha": "e62155b0122ed0ea",
-      "bytes": 852540,
+      "sha": "752b8314cddd1c21",
+      "bytes": 852542,
       "oldSha": "af29f76a9c9bc534"
     },
     "politics": {
       "cn": "政治·社会再生产",
       "new": [
         {
-          "live": 25.1,
-          "med": 16.4,
-          "p90": 19.8,
-          "via": "composer",
-          "meshes": 518,
-          "triangles": 315990,
-          "understate": false,
-          "sha": "cab7353c42839fb3",
-          "bytes": 883985,
-          "errors": 0
-        },
-        {
           "live": 25,
-          "med": 16.7,
+          "med": 16.8,
           "p90": 19.9,
           "via": "composer",
           "meshes": 518,
           "triangles": 315990,
           "understate": false,
-          "sha": "cab7353c42839fb3",
-          "bytes": 883985,
+          "sha": "d521e7b612806efc",
+          "bytes": 883987,
           "errors": 0
         },
         {
-          "live": 24.9,
-          "med": 16.7,
-          "p90": 18.7,
+          "live": 25,
+          "med": 17.4,
+          "p90": 21.1,
           "via": "composer",
           "meshes": 518,
           "triangles": 315990,
           "understate": false,
-          "sha": "cab7353c42839fb3",
-          "bytes": 883985,
+          "sha": "d521e7b612806efc",
+          "bytes": 883987,
+          "errors": 0
+        },
+        {
+          "live": 25,
+          "med": 17.2,
+          "p90": 21,
+          "via": "composer",
+          "meshes": 518,
+          "triangles": 315990,
+          "understate": false,
+          "sha": "d521e7b612806efc",
+          "bytes": 883987,
           "errors": 0
         }
       ],
       "old": [
         {
           "live": 8.3,
-          "med": 3.4,
-          "p90": 5.2,
-          "via": "renderer",
-          "meshes": 286,
-          "triangles": 42947,
-          "understate": false,
-          "sha": "4806c7b30f552494",
-          "bytes": 743071,
-          "errors": 0
-        },
-        {
-          "live": 8.4,
-          "med": 4.4,
-          "p90": 6.5,
+          "med": 4,
+          "p90": 5,
           "via": "renderer",
           "meshes": 286,
           "triangles": 42947,
@@ -1158,8 +1177,20 @@
         },
         {
           "live": 8.3,
-          "med": 3.7,
-          "p90": 5.4,
+          "med": 4,
+          "p90": 4.8,
+          "via": "renderer",
+          "meshes": 286,
+          "triangles": 42947,
+          "understate": false,
+          "sha": "4806c7b30f552494",
+          "bytes": 743071,
+          "errors": 0
+        },
+        {
+          "live": 8.3,
+          "med": 4,
+          "p90": 4.7,
           "via": "renderer",
           "meshes": 286,
           "triangles": 42947,
@@ -1175,47 +1206,47 @@
       "oldMeshes": 286,
       "oldTris": 42947,
       "oldVia": "renderer",
-      "sha": "cab7353c42839fb3",
-      "bytes": 883985,
+      "sha": "d521e7b612806efc",
+      "bytes": 883987,
       "oldSha": "4806c7b30f552494"
     },
     "technology": {
       "cn": "通用技术·闭环控制系统",
       "new": [
         {
+          "live": 25,
+          "med": 22.5,
+          "p90": 33.2,
+          "via": "composer",
+          "meshes": 355,
+          "triangles": 63700,
+          "understate": false,
+          "sha": "9016d5674b9772d0",
+          "bytes": 792296,
+          "errors": 0
+        },
+        {
           "live": 25.1,
-          "med": 22.8,
-          "p90": 24.1,
+          "med": 22.7,
+          "p90": 26.9,
           "via": "composer",
           "meshes": 355,
           "triangles": 63700,
           "understate": false,
-          "sha": "418e0ed291f0705b",
-          "bytes": 792294,
+          "sha": "9016d5674b9772d0",
+          "bytes": 792296,
           "errors": 0
         },
         {
           "live": 25,
-          "med": 22.6,
-          "p90": 24,
+          "med": 22.9,
+          "p90": 26.4,
           "via": "composer",
           "meshes": 355,
           "triangles": 63700,
           "understate": false,
-          "sha": "418e0ed291f0705b",
-          "bytes": 792294,
-          "errors": 0
-        },
-        {
-          "live": 25,
-          "med": 22.3,
-          "p90": 23.1,
-          "via": "composer",
-          "meshes": 355,
-          "triangles": 63700,
-          "understate": false,
-          "sha": "418e0ed291f0705b",
-          "bytes": 792294,
+          "sha": "9016d5674b9772d0",
+          "bytes": 792296,
           "errors": 0
         }
       ],
@@ -1226,8 +1257,59 @@
       "oldMeshes": null,
       "oldTris": null,
       "oldVia": null,
-      "sha": "418e0ed291f0705b",
-      "bytes": 792294,
+      "sha": "9016d5674b9772d0",
+      "bytes": 792296,
+      "oldSha": null
+    },
+    "silver": {
+      "cn": "化学·银镜反应",
+      "new": [
+        {
+          "live": 12.7,
+          "med": 11.1,
+          "p90": 13,
+          "via": "composer",
+          "meshes": 715,
+          "triangles": 98308,
+          "understate": false,
+          "sha": "a651c8ac9d44c2ae",
+          "bytes": 813644,
+          "errors": 0
+        },
+        {
+          "live": 12.6,
+          "med": 11.3,
+          "p90": 14.3,
+          "via": "composer",
+          "meshes": 715,
+          "triangles": 98308,
+          "understate": false,
+          "sha": "a651c8ac9d44c2ae",
+          "bytes": 813644,
+          "errors": 0
+        },
+        {
+          "live": 12.6,
+          "med": 11.2,
+          "p90": 14.3,
+          "via": "composer",
+          "meshes": 715,
+          "triangles": 98308,
+          "understate": false,
+          "sha": "a651c8ac9d44c2ae",
+          "bytes": 813644,
+          "errors": 0
+        }
+      ],
+      "old": [],
+      "via": "composer",
+      "meshes": 715,
+      "triangles": 98308,
+      "oldMeshes": null,
+      "oldTris": null,
+      "oldVia": null,
+      "sha": "a651c8ac9d44c2ae",
+      "bytes": 813644,
       "oldSha": null
     }
   }

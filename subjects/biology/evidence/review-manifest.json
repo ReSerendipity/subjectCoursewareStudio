@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-04T16:09:32.764Z",
+  "generatedAt": "2026-11-06T08:54:08.045Z",
   "subject": "高中生物",
   "topic": "光合作用 · 叶绿体里的工厂",
   "deliverable": {
-    "file": "生物样板/高中生物.html",
-    "bytes": 845663,
-    "sha256": "08f09913f8aaf2099e1928ced19c0802b7ca8fdbcd8915f62a0c249b7bd26543",
+    "file": "课件/高中-生物-光合作用.html",
+    "bytes": 845665,
+    "sha256": "b7546efedd8f0852d1b1681e27bf19c30ceea599239a06f327ac723e22f52447",
     "offlineSingleFile": true
   },
   "pipeline": {
@@ -32,7 +32,7 @@
   },
   "functionalVerification": {
     "subject": "高中生物",
-    "deliverable": "生物样板/高中生物.html",
+    "deliverable": "课件/高中-生物-光合作用.html",
     "offline": true,
     "externalRequests": 0,
     "errors": [],
@@ -82,8 +82,8 @@
         "tris": 75282
       },
       "medianMs": 8.3,
-      "minMs": 8.2,
-      "maxMs": 8.3
+      "minMs": 8.3,
+      "maxMs": 8.4
     },
     "new": {
       "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -91,11 +91,11 @@
         "meshes": 653,
         "tris": 430216
       },
-      "medianMs": 25.2,
-      "minMs": 25,
-      "maxMs": 29
+      "medianMs": 29.2,
+      "minMs": 29,
+      "maxMs": 33.3
     },
-    "verdict": "new file median frame time 25.2 ms vs original 8.3 ms (653 meshes / 430216 triangles vs 244 meshes / 75282 triangles)"
+    "verdict": "new file median frame time 29.2 ms vs original 8.3 ms (653 meshes / 430216 triangles vs 244 meshes / 75282 triangles)"
   },
   "baselineGuard": {
     "originalsChecked": 41,
@@ -170,8 +170,8 @@
     },
     {
       "file": "output/biology-rebuild/evidence/verified-mobile.png",
-      "bytes": 311723,
-      "sha256": "562efe3f5b9d32b4294ef5bd8e06b97b40efc1ff68cb9ad9f04404a7c517b738"
+      "bytes": 311585,
+      "sha256": "f1361057369dc78ebf214e44bb2b14b1bec689760136fbb0f50cfd8c68eeab4d"
     },
     {
       "file": "output/biology-rebuild/evidence/before-overview.png",
@@ -205,13 +205,13 @@
     },
     {
       "file": "output/biology-rebuild/evidence/functional-verification.json",
-      "bytes": 1055,
-      "sha256": "3a8fcc0bae733b04f4129da49cc8889c9266ecfb0582c2602cd50bc4a94e0492"
+      "bytes": 1063,
+      "sha256": "c573842d598abe2f87c4caf145c7c7571199b794a63e997533520015c9bbf2ac"
     },
     {
       "file": "output/biology-rebuild/evidence/performance-comparison.json",
-      "bytes": 711,
-      "sha256": "814e3d3e796b082abc3df080fae0bb7892372cd2b46ff1be9aef3f871ac1876d"
+      "bytes": 713,
+      "sha256": "e05f06e1ee6dfbd243e90393f261b02641870ff49077f2596883afba70b62ab3"
     }
   ],
   "knownLimits": [
@@ -225,13 +225,11 @@
   "visualAcceptance": {
     "verdict": "通过",
     "by": "user",
-    "at": "2026-11-05T04:17:05.922Z",
-    "artifactSha": "08f09913f8aaf2099e1928ced19c0802b7ca8fdbcd8915f62a0c249b7bd26543",
+    "at": "2026-11-06T09:11:45.679Z",
+    "artifactSha": "b7546efedd8f0852d1b1681e27bf19c30ceea599239a06f327ac723e22f52447",
     "framesJudged": 9,
-    "judgedVia": "acceptance/sheets/生物.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "用户确认（同意）：本轮为透明层减负重建，非画面重做。等价性判据留档：同帧亮度网格平均差 0.256/255（阈值 0.5，噪声地板 0.048）、>2 的格子 48/1536、散布指纹 45 组实例矩阵与 10 组点云逐位一致；取景 9 张逐格看过，密度 18.8%（化学参照 54%，与改前 53% 同档）。真机收益如实记为 0（页内探针证明瓶颈在主线程），保留理由是 GPU 填充 −21% 且画面无损"
+    "judgedVia": "画面未重看：output/batch-audio-library.cjs 字节差闸门证明本构建相对 08f09913f8aaf209 仅 beep() 函数体变化（产物其余字节逐字节相同），原用户画面判定按该证据延续到 b7546efedd8f0852，这不是对新画面的重新认可",
+    "note": "2026-11-06 全库提示音加固（共享 app.js：45ms/正弦/.045 → 90ms/三角/.12）重建；报告 audio-batch/batch-report.json 状态=通过"
   },
-  "status": "visually-accepted",
-  "sha256": "08f09913f8aaf2099e1928ced19c0802b7ca8fdbcd8915f62a0c249b7bd26543",
-  "bytes": 845663
+  "status": "visually-accepted"
 }

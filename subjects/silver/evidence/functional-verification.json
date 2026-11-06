@@ -1,0 +1,36 @@
+{
+  "offline": true,
+  "file": "课件\\高中-化学-银镜反应.html",
+  "bytes": 813644,
+  "sha256": "a651c8ac9d44c2aeab45c770aab9d4abffe2aa5c948f88b1c52fef0b462ad26b",
+  "externalRequests": 0,
+  "errors": [],
+  "stages": 7,
+  "labelCountsPerStage": [
+    6,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4
+  ],
+  "controlsChecked": 7,
+  "mobile": {
+    "noSideScroll": true,
+    "metricsInsideViewport": true
+  },
+  "functionalContract": "8/8",
+  "playback": {
+    "toggles": true,
+    "advancedWhilePlaying": true,
+    "frozenWhilePaused": null
+  },
+  "resetRestoresControls": true,
+  "audio": {
+    "osc": 4,
+    "ctxCreated": 1,
+    "allRunning": true
+  },
+  "visualAcceptance": "pending-user-review"
+}

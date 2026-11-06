@@ -1,8 +1,8 @@
 {
-  "deliverable": "数学样板/高中数学.html",
-  "bytes": 820979,
-  "sha256": "9d1e12b553f7fa2296164582e4260ea16262eb21949d42d8682d199cf0aaeade",
-  "built": "2026-10-30T14:24:30.610Z",
+  "deliverable": "课件/高中-数学-一刀切出圆锥曲线.html",
+  "bytes": 820981,
+  "sha256": "7be0799cd115a5e54576bafd4f1283e480d08aef3b71e49df09175e6da9d6f74",
+  "built": "2026-11-06T08:50:51.849Z",
   "topic": "高中数学 · 一刀，切出圆锥曲线（七段光刃几何台）",
   "stages": 7,
   "tests": {
@@ -34,9 +34,9 @@
     "externalRequests": 0,
     "errors": [],
     "title": "高中数学 · 一刀，切出圆锥曲线",
-    "file": "数学样板/高中数学.html",
+    "file": "课件/高中-数学-一刀切出圆锥曲线.html",
     "bytes": 820981,
-    "sha256": "48c0737b31faa7ab6901a13021f1f4628a014b14823b1047aff65dc981ac62a3",
+    "sha256": "7be0799cd115a5e54576bafd4f1283e480d08aef3b71e49df09175e6da9d6f74",
     "stages": 7,
     "stageFacts": [
       {
@@ -183,7 +183,7 @@
       "backdoors": []
     },
     "oldFilesUnchanged": 41,
-    "protectedUnchanged": 2,
+    "protectedUnchanged": 10,
     "visualAcceptance": "pending-user-review"
   },
   "performance": {
@@ -196,15 +196,15 @@
     },
     "new": {
       "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "medianMs": 16.7,
-      "minMs": 16.7,
+      "medianMs": 16.6,
+      "minMs": 16.6,
       "maxMs": 16.7
     }
   },
   "hashGuard": {
     "originals": 41,
     "originalsUnchanged": true,
-    "protectedSamples": 2,
+    "protectedSamples": 10,
     "protectedUnchanged": true
   },
   "evidence": [
@@ -242,11 +242,11 @@
     },
     {
       "file": "verified-mobile.png",
-      "bytes": 285932
+      "bytes": 304167
     },
     {
       "file": "verified-signature.png",
-      "bytes": 1031266
+      "bytes": 1198187
     },
     {
       "file": "opened-window.png",
@@ -274,11 +274,11 @@
     },
     {
       "file": "verified-glass-A.png",
-      "bytes": 990322
+      "bytes": 1294156
     },
     {
       "file": "verified-glass-B.png",
-      "bytes": 984665
+      "bytes": 1267432
     },
     {
       "file": "switch-A.png",
@@ -318,7 +318,7 @@
     },
     {
       "file": "functional-verification.json",
-      "bytes": 3202
+      "bytes": 3223
     },
     {
       "file": "performance-math.json",
@@ -339,17 +339,17 @@
     "移动端 390×844 的下半屏是知识面板，3D 只保留上部长条；抛物线/双曲线下支可能被面板遮挡，未逐段单独构图。",
     "第 5/6 段正文较长，h 滑条在首屏下沿被裁切，需要滚动；运行按钮固定在页脚。",
     "离心率标尺的游标顶端是青色小灯，容易被读成灯具而不是指针。",
-    "性能：旧交付 4.2ms/帧，新交付 16.7ms/帧（同 Intel UHD、1440×1080、3×60 rAF 中位数）；新场景更重，约 60fps。",
+    "性能：旧交付 4.2ms/帧，新交付 16.6ms/帧（同 Intel UHD、1440×1080、3×60 rAF 中位数）；新场景更重，约 60fps。",
     "视觉验收等待用户确认；本清单只记录功能、离线、哈希与性能证据，不声称外观已被接受。"
   ],
   "visualAcceptance": {
     "verdict": "通过",
     "by": "user",
-    "at": "2026-11-04T10:14:00.363Z",
-    "artifactSha": "9d1e12b553f7fa2296164582e4260ea16262eb21949d42d8682d199cf0aaeade",
+    "at": "2026-11-06T09:11:45.458Z",
+    "artifactSha": "7be0799cd115a5e54576bafd4f1283e480d08aef3b71e49df09175e6da9d6f74",
     "framesJudged": 8,
-    "judgedVia": "acceptance/sheets/数学.png 逐格看过，可疑帧回到全分辨率复核",
-    "note": "用户采纳制作方建议确认（判定依据来自自查：上部近黑峰值 39.4%→16.4%、客观问题 6→1、密度为化学 52%；成因与英文同为共享贴图涂黑，改 TEX.steel + 墙高 25→46）"
+    "judgedVia": "画面未重看：output/batch-audio-library.cjs 字节差闸门证明本构建相对 9d1e12b553f7fa22 仅 beep() 函数体变化（产物其余字节逐字节相同），原用户画面判定按该证据延续到 7be0799cd115a5e5，这不是对新画面的重新认可",
+    "note": "2026-11-06 全库提示音加固（共享 app.js：45ms/正弦/.045 → 90ms/三角/.12）重建；报告 audio-batch/batch-report.json 状态=通过"
   },
   "status": "visually-accepted"
 }

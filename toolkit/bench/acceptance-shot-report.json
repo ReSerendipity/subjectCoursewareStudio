@@ -1,6 +1,6 @@
 {
   "method": "每科一次加载逐段截图；每张解 PNG 算平均亮度，mean<6 或 darkPct>60% 判黑帧",
-  "generatedAt": "2026-11-05T11:39:47.210Z",
+  "generatedAt": "2026-11-06T04:33:26.693Z",
   "report": [
     {
       "cn": "英文",
@@ -98,6 +98,15 @@
       "capturedButtons": 7,
       "shots": 8,
       "minMean": 146.1,
+      "darkFrames": [],
+      "pageErrors": 0
+    },
+    {
+      "cn": "银镜反应",
+      "ledgerStages": 7,
+      "capturedButtons": 7,
+      "shots": 8,
+      "minMean": 190.5,
       "darkFrames": [],
       "pageErrors": 0
     }
