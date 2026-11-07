@@ -2,7 +2,7 @@
    且绝对值不超过集显可用下限。绝对毫秒数当门禁是不可证的——已验收的样板本身就在 36–54 ms，
    任何低于它的阈值都会被九科同时踩红，等于没有门禁。
    用法：node perf-budget.cjs [reps] ；环境变量 PERF_REF 换参照文件。 */
-const { chromium } = require('../build/node_modules/playwright');
+const { chromium } = (function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '../..');
 const FILE = path.resolve(__dirname, process.env.PERF_FILE || '../../课件/高中-政治-社会再生产.html');

@@ -1,5 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');let esbuild;try{esbuild=require('esbuild');}catch{esbuild=require('../chemistry-rebuild/node_modules/esbuild');}
-const base=path.resolve(__dirname,'../build'),out=path.resolve(__dirname,'../../课件/高中-数学-一刀切出圆锥曲线.html');
+const __baseCandidates = [path.resolve(__dirname,'../build'), path.resolve(__dirname,'../../toolkit/base')].filter(p=>fs.existsSync(path.join(p,'app.js')));
+const base = __baseCandidates[0] || path.resolve(__dirname,'../../toolkit/base');
+const out = process.env.COURSEWARE_OUT || path.resolve(__dirname,'../../课件/高中-数学-一刀切出圆锥曲线.html');
 const read=(file,dir=__dirname)=>fs.readFileSync(path.join(dir,file),'utf8');
 function literal(v){if(typeof v==='function'){const t=v.toString();return '('+(/^function/.test(t)?t:'function '+t)+')';}if(Array.isArray(v))return '['+v.map(literal).join(',')+']';if(v&&typeof v==='object')return '{'+Object.entries(v).map(([k,x])=>JSON.stringify(k)+':'+literal(x)).join(',')+'}';return JSON.stringify(v);}
 function replace(source,old,next){if(!source.includes(old))throw new Error('Missing anchor: '+old.slice(0,80));return source.replace(old,next);}

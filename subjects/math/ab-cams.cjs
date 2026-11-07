@@ -1,4 +1,4 @@
-const {chromium}=require('../build/node_modules/playwright');const path=require('node:path'),fs=require('node:fs');
+const {chromium}=(function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();const path=require('node:path'),fs=require('node:fs');
 const out=path.join(__dirname,'evidence');const file='file:///'+path.resolve(__dirname,'variant-cams.html').split(path.sep).join('/');
 async function open(browser){const p=await browser.newPage({viewport:{width:1440,height:1080},deviceScaleFactor:1,offline:true});await p.goto(file);await p.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:120000});await p.waitForTimeout(1600);return p;}
 async function shot(page,name){await page.mouse.move(700,520);await page.mouse.move(730,540);await page.waitForTimeout(450);await page.screenshot({path:path.join(out,name)});}

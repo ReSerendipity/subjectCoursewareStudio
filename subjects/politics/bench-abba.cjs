@@ -3,7 +3,7 @@
    不用 document.hidden：强制 hidden 会让隐藏页在 setSize 之后卡住 GPU 队列（实测挂死 >170s）。
    计时对象=整帧（含相机阻尼、model.update、标签定位与合成链），比只量 render() 更贴近用户感受。
    每块单独一次 evaluate 并分段回报（切档/首帧/预热/计时），卡在哪一段看得见。 */
-const { chromium } = require('../build/node_modules/playwright');
+const { chromium } = (function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
 const FILE = path.resolve(__dirname, process.env.PERF_FILE || '../../课件/高中-政治-社会再生产.html');
 const ROUNDS = +(process.argv[2] || 3);

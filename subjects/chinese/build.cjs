@@ -1,11 +1,13 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');let esbuild;try{esbuild=require('esbuild');}catch{esbuild=require('../chemistry-rebuild/node_modules/esbuild');}
-const base=path.resolve(__dirname,'../build'),out=path.resolve(__dirname,'../../课件/高中-语文-赤壁赋.html');
+const __baseCandidates = [path.resolve(__dirname,'../build'), path.resolve(__dirname,'../../toolkit/base')].filter(p=>fs.existsSync(path.join(p,'app.js')));
+const base = __baseCandidates[0] || path.resolve(__dirname,'../../toolkit/base');
+const out = process.env.COURSEWARE_OUT || path.resolve(__dirname,'../../课件/高中-语文-赤壁赋.html');
 const read=(file,dir=__dirname)=>fs.readFileSync(path.join(dir,file),'utf8');
 function literal(v){if(typeof v==='function'){const t=v.toString();return '('+(/^function/.test(t)?t:'function '+t)+')';}if(Array.isArray(v))return '['+v.map(literal).join(',')+']';if(v&&typeof v==='object')return '{'+Object.entries(v).map(([k,x])=>JSON.stringify(k)+':'+literal(x)).join(',')+'}';return JSON.stringify(v);}
 function replace(source,old,next){if(!source.includes(old))throw new Error('Missing anchor: '+old.slice(0,70));return source.replace(old,next);}
 (async()=>{
  const bundle=await esbuild.build({entryPoints:[path.join(__dirname,'render-entry.js')],bundle:true,minify:true,format:'iife',write:false,target:['es2020'],legalComments:'inline'});
- const lesson=require(path.join(base,'lesson-data.cjs')).find(x=>x.id==='chinese');delete lesson.scenarios;lesson.sky=0x08131c;
+ const lesson=(function(){for(const d of [base,path.resolve(__dirname,'../../toolkit/base')]){const f=path.join(d,'lesson-data.cjs');if(fs.existsSync(f))return require(f)}throw new Error('lesson-data.cjs not found')})().find(x=>x.id==='chinese');delete lesson.scenarios;lesson.sky=0x08131c;
  lesson.stages[0].body='壬戌之秋，苏轼与客泛舟赤壁。作品以主客问答串联写景、抒情和议论：先写江上月出之乐，再由箫声转入人生须臾之悲，最后以水月之喻化为旷达。点击场景标签或底部篇章，沿江上航迹逐段阅读。';
  lesson.stages[2].body='“月出于东山之上，徘徊于斗牛之间。”月、江水、白露与小舟共同构成开阔清明的空间。“纵一苇之所如，凌万顷之茫然”，以小舟反衬江天浩渺，也为下文的怀古与哲思留出余地。';
  lesson.notes=['三维江景为文学意境重建，不是历史地貌复原。','时刻与清风只改变观赏氛围，不把文学情感换算成科学数值。'];

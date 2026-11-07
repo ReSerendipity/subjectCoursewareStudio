@@ -1,9 +1,10 @@
 /* 用共享补丁层装配单文件产物；科目私有补丁写在 EXTRA 里。 */
 const fs = require('node:fs'), path = require('node:path');
-const { patchApp, assemble } = require('../build/subject-build.cjs');
-let esbuild; for (const p of ['esbuild', '../build/node_modules/esbuild', '../chemistry-rebuild/node_modules/esbuild']) { try { esbuild = require(p); break; } catch { } }
-if (!esbuild) throw new Error('找不到 esbuild：先在 output/build 里 npm install，或参照 output/chemistry-rebuild 的安装位置');
-const base = path.resolve(__dirname, '../build'), dir = __dirname;
+const { patchApp, assemble } = (function(){for(const p of ['../build/subject-build.cjs','../../toolkit/base/subject-build.cjs']){try{return require(p)}catch{}}throw new Error('subject-build.cjs not found in ../build or ../../toolkit/base')})();
+let esbuild; for (const p of ['esbuild','../build/node_modules/esbuild','../../toolkit/base/node_modules/esbuild','../chemistry-rebuild/node_modules/esbuild']) { try { esbuild = require(p); break; } catch {} }
+if (!esbuild) throw new Error('找不到 esbuild：请在 toolkit/base 运行 npm install，或显式提供可用依赖路径');
+const __baseCandidates = [path.resolve(__dirname,'../build'), path.resolve(__dirname,'../../toolkit/base')].filter(p=>fs.existsSync(path.join(p,'app.js')));
+const base = __baseCandidates[0] || path.resolve(__dirname,'../../toolkit/base'), dir = __dirname;
 const SPEC = JSON.parse(fs.readFileSync(path.join(dir, 'subject-spec.json'), 'utf8'));
 const read = (f, d = dir) => fs.readFileSync(path.join(d, f), 'utf8');
 const literal = v => (typeof v === 'function' ? '(' + (/^function/.test(v.toString()) ? v.toString() : 'function ' + v.toString()) + ')'
@@ -22,6 +23,6 @@ const EXTRA = [
   const app = patchApp(read('app.js', base), SPEC.app, EXTRA);
   const template = read('template.html', base);
   const parts = { TITLE: '高中' + SPEC.cn + ' · ' + SPEC.title, CSS: read('app.css', base) + '\n' + read(SPEC.id + '.css'), THREE: 'window.__POST=' + JSON.stringify(SPEC.post) + ';' + bundle.outputFiles[0].text, DATA: literal(lesson), KIT: fs.existsSync(path.join(dir, SPEC.id + '-kit.js')) ? read(SPEC.id + '-kit.js') : '', SCENE: read('scene.js'), APP: app };
-  const r = assemble({ template, parts, out: path.resolve(__dirname, '..', '..', SPEC.deliverable), dir, lesson });
+  const r = assemble({ template, parts, out: process.env.COURSEWARE_OUT || path.resolve(__dirname, '..', '..', SPEC.deliverable), dir, lesson });
   console.log(r.sha256.slice(0, 16) + ' ' + (r.bytes / 1048576).toFixed(2) + ' MiB');
 })().catch(e => { console.error(e.message || e); process.exitCode = 1; });

@@ -1,20 +1,30 @@
-/* 由 docs/ledger.json 生成项目文档；可重复执行。 */
+/* 由 docs/ledger.json 生成项目文档；可重复执行。
+ * 源工作区数据路径必须显式声明（COURSEWARE_SRC）；本仓内可用 toolkit/bench/ 与 DST 内数据做有限兜底。 */
 const fs = require('node:fs'), path = require('node:path');
 const { SRC, DST } = require('./pack-project.cjs');
 const ledger = JSON.parse(fs.readFileSync(path.join(DST, 'docs', 'ledger.json'), 'utf8'));
 const dir = p => fs.mkdirSync(p, { recursive: true });
 const fps = ms => (ms ? (1000 / ms).toFixed(0) + ' fps' : '—');
 const short = s => (s || '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
+function reqNum(row, field) {
+  if (row[field] === undefined || row[field] === null || row[field] === '') throw new Error(`台账数据完整性：${row.cn || row.id} 缺少必填字段 ${field}。生成器缺值时必须硬失败，不得填空。`);
+  return row[field];
+}
 /* 新学科没有第一轮初版，配对基线在台账里是 null；不兜底就会把 "null" 印进交付文档。 */
 const pair = (a, b) => `${a ?? '—'} ← ${b ?? '无配对基线'}`;
 const pairC = (a, b) => `${a ?? '—'} / ${b ?? '无初版'}`;
-const SRC_REL = '<源工作区>';
+const SRC_REL = process.env.COURSEWARE_SRC || '<未设置:COURSEWARE_SRC>';
+function resolveData(...candidates) {
+  for (const p of candidates) if (p && fs.existsSync(p)) return p;
+  return candidates.find(Boolean) || '';
+}
+const BENCH = path.join(__dirname, '..', 'bench');
 
-const rows = ledger.map(l => `| ${l.cn} | ${l.topic} | ${l.stages} | ${(l.bytes / 1048576).toFixed(2)} MiB | \`${l.sha256.slice(0, 12)}\` | ${l.testsPass || '—'}/${l.testsTotal || '—'} | ${l.external} | ${l.errors} | ${l.oldFiles} | 实况 ${pair(l.perfNew, l.perfOld)} ms；冻结 ${pair(l.perfNewFrozen, l.perfOldFrozen)} ms |`).join('\n');
+const rows = ledger.map(l => `| ${l.cn} | ${l.topic} | ${reqNum(l, 'stages')} | ${(l.bytes / 1048576).toFixed(2)} MiB | \`${l.sha256.slice(0, 12)}\` | ${reqNum(l, 'testsPass')}/${reqNum(l, 'testsTotal')} | ${reqNum(l, 'external')} | ${reqNum(l, 'errors')} | ${l.oldFiles ?? ''} | 实况 ${pair(l.perfNew, l.perfOld)} ms；冻结 ${pair(l.perfNewFrozen, l.perfOldFrozen)} ms |`).join('\n');
 const refLive = (ledger.find(l => l.id === 'chemistry') || {}).perfNew || 0;
 const slow = ledger.filter(l => l.perfNew && refLive && l.perfNew >= refLive).sort((a, b) => b.perfNew - a.perfNew);
-const perfJsonPath = path.join(SRC_REL, 'performance-all-nine-fair.json');
-const perfMethod = fs.existsSync(perfJsonPath) ? JSON.parse(fs.readFileSync(perfJsonPath, 'utf8')).method : '同会话配对 rAF 中位（未取得同台实测清单）';
+const perfJsonPath = resolveData(path.join(SRC_REL, 'performance-all-nine-fair.json'), path.join(BENCH, 'performance-all-nine-fair.json'), path.join(DST, 'toolkit', 'bench', 'performance-all-nine-fair.json'));
+const perfMethod = perfJsonPath && fs.existsSync(perfJsonPath) ? JSON.parse(fs.readFileSync(perfJsonPath, 'utf8')).method : '同会话配对 rAF 中位（未取得同台实测清单；设置 COURSEWARE_SRC 可读取源工作区方法学）';
 const slowest = slow.length ? `其中最重的是 ${slow[0].cn}（实况 ${slow[0].perfNew} ms / 冻结 ${slow[0].perfNewFrozen} ms，约 ${fps(slow[0].perfNew)}）` : '全部学科都快于该参照';
 const slowList = slow.map(l => `- **${l.cn}**：同台实测 实况 ${l.perfNew} ms（${fps(l.perfNew)}）/ 冻结 ${l.perfNewFrozen} ms，初版 实况 ${l.perfOld ?? '无配对基线'} / 冻结 ${l.perfOldFrozen ?? '无配对基线'}。科目自报弱点（写作时口径各异，仅摘录）：${short((l.limits[0] || '').slice(0, 120))}`).join('\n');
 const sigList = ledger.filter(l => l.signature).map(l => `- **${l.cn}**：${short(l.signature)}`).join('\n');
@@ -33,8 +43,8 @@ const visualRows = ledger.map(l => {
 }).join('\n');
 /* 画面客观审计（像素级 + 版面级）：把「比参照空」变成可核对的数字，
    而不是留给「看起来还行」。密度=可见画布区（面板左侧）的边缘密度中位。 */
-const vAudit = path.join(SRC_REL, 'output', 'acceptance', 'visual-audit.json');
-const lAudit = path.join(SRC_REL, 'output', 'acceptance', 'layout-audit.json');
+const vAudit = resolveData(path.join(SRC_REL, 'output', 'acceptance', 'visual-audit.json'), path.join(BENCH, 'acceptance-visual-audit.json'), path.join(DST, 'toolkit', 'bench', 'acceptance-visual-audit.json'));
+const lAudit = resolveData(path.join(SRC_REL, 'output', 'acceptance', 'layout-audit.json'), path.join(BENCH, 'acceptance-layout-audit.json'), path.join(DST, 'toolkit', 'bench', 'acceptance-layout-audit.json'));
 let densityDoc = '';
 if (fs.existsSync(vAudit)) {
   const va = JSON.parse(fs.readFileSync(vAudit, 'utf8'));
@@ -70,7 +80,7 @@ ${layoutLines}
 /* 真机移动端核验：数字来自 output/android/device-audit.json（adb 实测），
    没有这台设备时这段整体省略，不留占位符。 */
 let deviceDoc = '';
-const devPath = path.join(SRC_REL, 'output', 'android', 'device-audit.json');
+const devPath = resolveData(path.join(SRC_REL, 'output', 'android', 'device-audit.json'), path.join(BENCH, 'android-device-audit.json'), path.join(DST, 'toolkit', 'bench', 'android-device-audit.json'));
 if (fs.existsSync(devPath)) {
   const dv = JSON.parse(fs.readFileSync(devPath, 'utf8'));
   const devRows = dv.rows.map(r => `| ${r.学科} | ${r.归属 === 'ok' ? 'ok' : '**' + r.归属 + '**'} | ${r.页面标题 || '—'} | ${r.帧统计.总帧 ?? '—'} | ${r.帧统计.卡顿帧pct ?? '—'}% | ${r.帧统计.p50ms ?? '—'} / ${r.帧统计.p95ms ?? '—'} ms | ${(r.控制台错误 || []).length} |`).join('\n');
@@ -93,7 +103,7 @@ ${devRows}
   /* 真机帧间隔表：gfxinfo 的 Janky% 与分位数都不能当交付率（120Hz 判卡阈值≈8.3ms；
      Total frames 会超过面板上限；化学 112fps 配 p50 8ms 与政治 26fps 配 p50 6ms 同行自相矛盾）。
      台账改用页内 rAF 探针的帧间隔，覆盖几科写几科，不冒充全库都真机测过。 */
-  const tablePath = path.join(SRC_REL, 'output', 'android', 'device-frame-table.json');
+  const tablePath = resolveData(path.join(SRC_REL, 'output', 'android', 'device-frame-table.json'), path.join(BENCH, 'android-device-frame-table.json'), path.join(DST, 'toolkit', 'bench', 'android-device-frame-table.json'));
   if (fs.existsSync(tablePath)) {
     const ft = JSON.parse(fs.readFileSync(tablePath, 'utf8'));
     const names = Object.keys(ft.分科 || {});
@@ -173,10 +183,21 @@ ${rows}
 
 \`\`\`bash
 # 演示：直接打开 ${chemName}（file:// 即可）
-# 重建某一科
-cd toolkit/base && npm install          # three + playwright（本仓库不含 node_modules）
-cd ../../subjects/physics && node build.cjs && node --test physics.test.cjs && node verify.cjs && node perf.cjs
+
+# 依赖（显式声明）：Node 24+；在 toolkit/base 安装运行时依赖
+cd toolkit/base && npm install          # 安装 three / playwright / esbuild（本仓库不含 node_modules）
+# 可选：浏览器验证/性能需要 Chromium
+#   npx playwright install chromium
+
+# 重建某一科（在本仓内；如科目脚本依赖源工作区布局，请显式设置变量）
+#   $env:COURSEWARE_SRC = "<源工作区绝对路径>"   # 仅打包/部分实测链需要
+cd subjects/physics && node build.cjs && node --test physics.test.cjs
+# 功能验证/性能冒烟（需要已安装 playwright 浏览器；verify 需 file:// 可访问的产物路径）
+node verify.cjs
+node perf.cjs
 \`\`\`
+
+> 说明：部分历史科目脚本最初按源工作区布局编写；本仓已补充 \`toolkit/base/template.html\` 与依赖路径兜底。若某步仍缺源工作区数据或浏览器环境，脚本应报错并指出所缺变量/依赖，不得静默填空。
 
 ## 来源与完整证据
 
@@ -189,8 +210,8 @@ cd ../../subjects/physics && node build.cjs && node --test physics.test.cjs && n
    缺陷不是「首帧≠resize 后」——共享 app 初始化时就会调一次 resize()，实测首帧已是缩放档；
    缺陷是「构造参数与实际生效不符」：代码里的分辨率是假注释，读源码的人（本轮＝我自己）
    会据此推出错误的性能结论。取不到实测档位的科目单列，不算通过。 */
-const auditPath = path.join(SRC_REL, 'output', 'post-chain-audit.json');
-const audit = fs.existsSync(auditPath) ? JSON.parse(fs.readFileSync(auditPath, 'utf8')) : null;
+const auditPath = resolveData(path.join(SRC_REL, 'output', 'post-chain-audit.json'), path.join(BENCH, 'post-chain-audit.json'), path.join(DST, 'toolkit', 'bench', 'post-chain-audit.json'));
+const audit = auditPath && fs.existsSync(auditPath) ? JSON.parse(fs.readFileSync(auditPath, 'utf8')) : null;
 /* 台账里的 cn 已含「高中」前缀，审计 JSON 记的是文件名——别再拼一次前缀（拼错过一次，
    结果是九科全被标成「未实测」，而「未实测」在本审计里是失败态，不是空值）。 */
 const rowFor = l => audit && audit.rows.find(r => r.file === path.basename(l.file));
@@ -211,8 +232,8 @@ const auditRows = postAudit.map(a => `| ${a.cn} | ${a.ctor} | ${a.ao} | ${a.bl} 
 const affected = postAudit.filter(a => a.verdict === '构造≠实际').map(a => a.cn);
 if (audit && postAudit.length && postAudit.every(a => a.verdict === '未实测'))
   throw new Error('审计 JSON 与台账学科名一个都没对上（这是接线错误，不是没测）：' + audit.rows.map(r => r.file).join(','));
-const abbaFile = path.join(SRC_REL, 'output', 'politics-rebuild', 'evidence', 'performance-post-abba.json');
-const pairFile = path.join(SRC_REL, 'output', 'politics-rebuild', 'evidence', 'performance-post-orig-scaled.json');
+const abbaFile = resolveData(path.join(SRC_REL, 'output', 'politics-rebuild', 'evidence', 'performance-post-abba.json'), path.join(DST, 'subjects', 'politics', 'evidence', 'performance-post-abba.json'));
+const pairFile = resolveData(path.join(SRC_REL, 'output', 'politics-rebuild', 'evidence', 'performance-post-orig-scaled.json'), path.join(DST, 'subjects', 'politics', 'evidence', 'performance-post-orig-scaled.json'));
 let pairNote = '（未取得同页切档实测）';
 if (fs.existsSync(abbaFile)) {
   const aj = JSON.parse(fs.readFileSync(abbaFile, 'utf8'));
@@ -244,7 +265,7 @@ const ledgerDoc = `# 验收台账
 
 | 学科 | 产物 | 段数 | 结构测试 | 离线 | 外部请求 | 报错 | 原件哈希 | 帧时间 实况(新/旧) | 冻结(新/旧) |
 |---|---|---|---|---|---|---|---|---|---|
-${ledger.map(l => `| ${l.cn} | \`${short(l.file)}\` | ${l.stages} | ${l.testsPass || '—'}/${l.testsTotal || '—'} | ${l.offline || '—'} | ${l.external} | ${l.errors} | ${l.oldFiles} | ${pairC(l.perfNew, l.perfOld)} ms | ${pairC(l.perfNewFrozen, l.perfOldFrozen)} ms |`).join('\n')}
+${ledger.map(l => `| ${l.cn} | \`${short(l.file)}\` | ${reqNum(l, 'stages')} | ${reqNum(l, 'testsPass')}/${reqNum(l, 'testsTotal')} | ${l.offline || '—'} | ${reqNum(l, 'external')} | ${reqNum(l, 'errors')} | ${l.oldFiles ?? ''} | ${pairC(l.perfNew, l.perfOld)} ms | ${pairC(l.perfNewFrozen, l.perfOldFrozen)} ms |`).join('\n')}
 
 口径：${perfMethod}。绝对值只在同一会话内可比。
 
@@ -313,24 +334,23 @@ const sop = `# 生产流程（一科一遍）
 | \`capture.cjs\` / \`capture-old.cjs\` | 新产物 / 初版截图 |
 | \`manifest.cjs\` | 汇总 review-manifest.json |
 
-## 重新打包本仓库
+## 重新打包 / 生成文档（显式声明源工作区）
 
 \`\`\`bash
-node ${SRC_REL}/output/finalize-repo.cjs        # 打包 → 命名一致性 → 回写实测 → 文档 → 去本机路径 → 自检
+# 必须显式声明源工作区（本仓不内置源工作区内容）
+$env:COURSEWARE_SRC = "<源工作区绝对路径>"
+node "$env:COURSEWARE_SRC/output/finalize-repo.cjs"   # 打包 → 命名一致性 → 回写实测 → 文档 → 去本机路径 → 自检
 \`\`\`
 
-命名口径：交付物落在 \`课件/<学段>-<学科>-<课题>.html\`，学科名不再等于文件名的唯一部分——
-同一门课可以有多份课件（各是各的一节课），名字里必须带得上课题。
-名字由 \`output/subjects.cjs\` 一处派生，工具不许自己拼 \`高中<学科>\`；
-\`finalize-repo\` 的第 2 步 \`check-naming.cjs\` 拿每份产物自己的 \`<title>\` 反查文件名，两边不一致就中断。
-两处只读参照不参与改名：\`交付/\` 的被打回初版（41 条基线哈希按路径索引）与 \`化学样板/高中化学.html\`（质量基准，多科护栏登记的是它）。
-
-手工分步（排错时才用）：
+手工分步（排错时才用，仍需 COURSEWARE_SRC）：
 
 \`\`\`bash
-node ${SRC_REL}/output/pack-project.cjs "."
-node ${SRC_REL}/output/pack-docs.cjs
+$env:COURSEWARE_SRC = "<源工作区绝对路径>"
+node toolkit/pack/pack-project.cjs "."
+node toolkit/pack/pack-docs.cjs
 \`\`\`
+
+缺少 \`COURSEWARE_SRC\` 或路径不存在时，脚本必须硬失败并报错，不得静默使用本机路径。
 `;
 
 const tradeoff = `# 教学取舍与已知问题
@@ -369,7 +389,8 @@ CO₂=0 → 碳反应速率与糖输出为 0，但光子、水的光解、O₂ �
 
 const gitignore = `# 新仓最小基线（脚手架 §15.7）；其余规则按 §3 / §9 追加
 node_modules/
-package-lock.json
+# 依赖锁应入库以保证可复现
+# package-lock.json
 *.log
 serve.log
 __pycache__/

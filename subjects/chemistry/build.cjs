@@ -1,11 +1,13 @@
-const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),esbuild=require('esbuild');
-const base=path.resolve(__dirname,'../build'),out=path.resolve(__dirname,'../../课件/高中-化学-合成氨的生产流程.html');
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),esbuild=(function(){try{return require('esbuild')}catch{for(const p of ['../../toolkit/base/node_modules/esbuild','../build/node_modules/esbuild']){try{return require(p)}catch{}}throw new Error('esbuild not found; cd toolkit/base && npm install')} })();
+const __baseCandidates = [path.resolve(__dirname,'../build'), path.resolve(__dirname,'../../toolkit/base')].filter(p=>fs.existsSync(path.join(p,'app.js')));
+const base = __baseCandidates[0] || path.resolve(__dirname,'../../toolkit/base');
+const out = process.env.COURSEWARE_OUT || path.resolve(__dirname,'../../课件/高中-化学-合成氨的生产流程.html');
 const read=(file,dir=__dirname)=>fs.readFileSync(path.join(dir,file),'utf8');
 function literal(v){if(typeof v==='function'){const t=v.toString();return '('+(/^function/.test(t)?t:'function '+t)+')';}if(Array.isArray(v))return '['+v.map(literal).join(',')+']';if(v&&typeof v==='object')return '{'+Object.entries(v).map(([k,x])=>JSON.stringify(k)+':'+literal(x)).join(',')+'}';return JSON.stringify(v);}
 function replace(source,old,next){if(!source.includes(old))throw new Error('Missing anchor: '+old.slice(0,70));return source.replace(old,next);}
 (async()=>{
  const bundle=await esbuild.build({entryPoints:[path.join(__dirname,'render-entry.js')],bundle:true,minify:true,format:'iife',write:false,target:['es2020'],legalComments:'inline'});
- const lesson=require(path.join(base,'lesson-data.cjs')).find(x=>x.id==='chemistry');delete lesson.scenarios;lesson.sky=0xc5cbd0;
+ const lesson=(function(){for(const d of [base,path.resolve(__dirname,'../../toolkit/base')]){const f=path.join(d,'lesson-data.cjs');if(fs.existsSync(f))return require(f)}throw new Error('lesson-data.cjs not found')})().find(x=>x.id==='chemistry');delete lesson.scenarios;lesson.sky=0xc5cbd0;
  lesson.stages[0].body='造气、净化、合成氨，设备高低错落；未反应的 N₂、H₂ 送回压缩机入口，形成完整循环。';lesson.stages[0].controls=[];
  const paragraphs={1:'甲烷与水蒸气在高温、催化剂作用下反应，得到 CO 和 H₂。炉管吸收燃烧室的热量，原料气沿立管流动，经过后续变换获得更多氢气。',2:'净化后的空气经压缩、冷却后液化，再利用 N₂（沸点约 −196 °C）与 O₂（约 −183 °C）的沸点差进行精馏分离。氮更易汽化。',3:'水蒸气进入变换塔，CO 在催化剂作用下转化为 CO₂，同时继续生成 H₂。变换反应提高氢含量，为后续脱碳与精制创造条件。',4:'洗涤脱除原料气中的 CO₂，后续精制继续控制 CO、水等杂质，保护合成氨催化剂。塔内多层接触结构使气液充分接触。',5:'原料气混合后加压至合成条件。升高压强有利于平衡向生成氨的方向移动，但设备承压与能耗要求也随之提高。',6:'气体在 400～500 °C、高压和铁基催化剂作用下发生合成氨反应。热原料气依次通过催化床层；控制温度，需要同时兼顾反应速率和平衡产率。',7:'合成塔出口的热气体在管壳式换热器中预热进料，回收反应热并降低出口气温度，有利于后续氨的冷凝分离。',8:'混合气体在冷却器中降温，氨液化后流入储罐；未反应的 N₂、H₂ 仍以气体形式进入循环管线。',9:'未反应的 N₂、H₂ 返回压缩机入口，与新鲜原料气混合后再次进入合成系统。循环利用减少原料损失；实际装置还需要排放少量气体，避免惰性杂质积累。'};
  for(const [i,text]of Object.entries(paragraphs))lesson.stages[i].body=text;

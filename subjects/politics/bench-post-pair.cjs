@@ -3,7 +3,7 @@
    · 实况 = rAF 120 帧中位（与旧台账同口径，含 vsync 合成节奏）
    · 冻结 = 停掉动画循环后，每次渲染调用 gl.finish() 的每帧中位（真实 GPU+CPU 渲染耗时）
    渲染入口：新产物若有后处理链则走 composer（window.__post），否则走 renderer.render。 */
-const { chromium } = require('../build/node_modules/playwright');
+const { chromium } = (function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();
 const path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '../..');
 const SUBS = process.env.PAIR_SETS.split(';').map(p => { const [id, cn, a, b] = p.split(','); return [id, cn, a, b]; });

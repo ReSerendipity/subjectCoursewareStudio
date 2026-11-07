@@ -1,5 +1,5 @@
 /* 拆分成本：同一会话内交替测「带后处理 / 无后处理」的中位帧时间。只读。 */
-const { chromium } = require('../build/node_modules/playwright');
+const { chromium } = (function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();
 const path = require('node:path'), { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '../..');
 const TARGETS = (process.argv[2] || '课件/高中-政治-社会再生产.html,化学样板/高中化学.html').split(',');

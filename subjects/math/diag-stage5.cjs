@@ -1,4 +1,4 @@
-const {chromium}=require('../build/node_modules/playwright');const path=require('node:path');
+const {chromium}=(function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();const path=require('node:path');
 (async()=>{const b=await chromium.launch({channel:'chrome',headless:true});const p=await b.newPage({viewport:{width:1440,height:1080}});await p.goto('http://127.0.0.1:8772/');await p.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:120000});await p.locator('#steps [data-stage="5"]').click();await p.waitForTimeout(1800);
 console.log(await p.evaluate(()=>{
  const s=lessonApp.scene,cam=lessonApp.camera;const names=['height-rig','e-scale','angle-dial','equation-screen','focus-overlay','directrix','cutting-plane','glass-cone','specimen-cabinet','cart'];

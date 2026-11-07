@@ -48,14 +48,30 @@
 ## 跑起来
 
 ```bash
-# 演示：直接打开 courseware/高中-化学-合成氨的生产流程.html（file:// 即可）
-# 重建某一科
-cd toolkit/base && npm install          # three + playwright（本仓库不含 node_modules）
-cd ../../subjects/physics && node build.cjs && node --test physics.test.cjs && node verify.cjs && node perf.cjs
+# 演示：直接打开 courseware/ 高中-化学-合成氨的生产流程.html（file:// 即可）
+
+# 1) 显式安装依赖（本仓不含 node_modules）
+cd toolkit/base && npm install          # three + playwright + esbuild
+# 功能验证/性能需要 Chromium：
+# npx playwright install chromium
+
+# 2) 重建某一科（在本仓内执行）
+cd ../../subjects/physics && node build.cjs && node --test physics.test.cjs
+# verify/perf 为冒烟/验证脚本，依赖 playwright 浏览器与可用产物路径；缺依赖时应报错
+node verify.cjs
+node perf.cjs
 ```
+
+> 缺少依赖或源工作区数据时，相关脚本应显式报错并指出所缺变量/依赖（例如 `COURSEWARE_SRC` 仅用于源工作区打包链）。
 
 ## 来源与完整证据
 
-生产线源工作区：`<源工作区>`（本仓库由 `output/pack-project.cjs` + `output/pack-docs.cjs` 打包生成，可重跑）。
-每科数百张迭代截图（vN-*、diag-*、probe-*）与 `output/reference-analysis`、`output/verification` 留在源工作区，
-本仓库只保留每科关键证据（`subjects/<id>/evidence/`：final-overview / final-mobile / before-overview / 对照图 + 四份 JSON）。
+生产线源工作区不在本仓内。涉及源工作区的打包/回写操作必须显式声明：
+
+```bash
+$env:COURSEWARE_SRC = "<源工作区绝对路径>"   # Windows PowerShell 示例
+node toolkit/pack/pack-project.cjs "."
+node toolkit/pack/pack-docs.cjs
+```
+
+缺少 `COURSEWARE_SRC` 或路径不存在时，脚本必须硬失败并报错，不得静默使用本机路径。每科数百张迭代截图（vN-*、diag-*、probe-*）与源工作区的 `reference-analysis`/`verification` 不入本仓；本仓只保留每科关键证据（`subjects/<id>/evidence/`）。

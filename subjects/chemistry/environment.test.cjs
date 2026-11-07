@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 // An explicit CJS entry avoids the dependency's legacy UMD `main` entry under modern Node.
-const THREE = require('../build/node_modules/three/build/three.cjs');
+const THREE = (function(){for(const p of ['../build/node_modules/three/build/three.cjs','../../toolkit/base/node_modules/three/build/three.cjs','three/build/three.cjs','three']){try{return require(p)}catch{}}throw new Error('three not found; run: cd toolkit/base && npm install')})();
 
 const sourcePath = path.join(__dirname, 'environment.js');
 

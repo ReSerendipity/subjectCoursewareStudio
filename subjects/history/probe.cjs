@@ -1,4 +1,4 @@
-const {chromium}=require('../build/node_modules/playwright');const path=require('node:path');
+const {chromium}=(function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();const path=require('node:path');
 (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});const page=await browser.newPage({viewport:{width:1440,height:1080}});const errs=[];page.on('pageerror',e=>errs.push('PAGE '+e.message));page.on('console',m=>{if(m.type()==='error')errs.push('CONSOLE '+m.text().slice(0,180));});
 await page.goto('http://127.0.0.1:8783/');await page.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:120000});await page.waitForTimeout(1800);
 const stage=Number(process.argv[2]||0);if(stage>0){await page.locator('#steps [data-stage="'+stage+'"]').click();await page.waitForTimeout(2200);}

@@ -1,4 +1,4 @@
-const {chromium}=require('../build/node_modules/playwright');const path=require('node:path');
+const {chromium}=(function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();const path=require('node:path');
 const out=path.join(__dirname,'evidence');
 (async()=>{const tag=process.argv[2]||'spot';const stages=(process.argv[3]||'0').split(',').map(Number);
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-background-timer-throttling']});

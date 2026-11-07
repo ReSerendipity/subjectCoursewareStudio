@@ -1,4 +1,4 @@
-const {chromium}=require('../build/node_modules/playwright');const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');const {pathToFileURL}=require('node:url');
+const {chromium}=(function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');const {pathToFileURL}=require('node:url');
 const output=path.join(__dirname,'evidence'),file=path.resolve(__dirname,'../../课件/高中-政治-社会再生产.html');
 const num=s=>parseFloat(String(s).replace(/[^\d.-]/g,''));
 (async()=>{

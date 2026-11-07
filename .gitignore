@@ -1,6 +1,7 @@
 # 新仓最小基线（脚手架 §15.7）；其余规则按 §3 / §9 追加
 node_modules/
-package-lock.json
+# 依赖锁应入库以保证可复现；如需忽略请改为更窄规则并说明原因
+# package-lock.json
 *.log
 serve.log
 __pycache__/

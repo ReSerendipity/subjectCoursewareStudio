@@ -1,5 +1,5 @@
 /* 政治课件性能取证：运行时逐项开关，测中位帧时间与渲染统计。只读，不改产物。 */
-const { chromium } = require('../build/node_modules/playwright');
+const { chromium } = (function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();
 const path = require('node:path'), { pathToFileURL } = require('node:url');
 const FILE = process.argv[2] || path.resolve(__dirname, '../../课件/高中-政治-社会再生产.html');
 

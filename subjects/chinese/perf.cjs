@@ -1,4 +1,4 @@
-const {chromium}=require('../build/node_modules/playwright');const path=require('node:path'),url=require('node:url'),fs=require('node:fs');
+const {chromium}=(function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();const path=require('node:path'),url=require('node:url'),fs=require('node:fs');
 const files={new:path.resolve(__dirname,'../../课件/高中-语文-赤壁赋.html'),old:path.resolve(__dirname,'../../交付/高中语文.html')};
 async function measure(browser,file){
  const page=await browser.newPage({viewport:{width:1440,height:1080},deviceScaleFactor:1});

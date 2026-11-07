@@ -1,8 +1,18 @@
-/* 把各科课件产物、工具代码、证据与技能打包成一个独立项目文件夹。可重复执行，只写入目标目录。学科清单就是下面的 SUBJECTS——它目前是唯一一份，其它工具各自复制了一份（已记为待办）。 */
+/* 把各科课件产物、工具代码、证据与技能打包成一个独立项目文件夹。可重复执行，只写入目标目录。
+ * 缺的依赖/变量要显式声明：源工作区路径必须通过环境变量 COURSEWARE_SRC（或第 3 个参数）传入，不得依赖本机硬编码路径。 */
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
-const SRC = '<源工作区>';
+const SRC = process.env.COURSEWARE_SRC || process.argv[3] || '';
 const DST = process.argv[2] || '.';
-const REG = require('./subjects.cjs');
+function requireSrc(purpose) {
+  if (!SRC) throw new Error(`${purpose}需要源工作区路径：请设置环境变量 COURSEWARE_SRC=<源工作区绝对路径>（或作为第 3 个参数传入）。本仓不包含源工作区内容。`);
+  if (!fs.existsSync(SRC)) throw new Error(`COURSEWARE_SRC 指向的路径不存在：${SRC}`);
+  return SRC;
+}
+let REG;
+for (const p of ['./subjects.cjs', '../bench/subjects.cjs', '../../toolkit/bench/subjects.cjs']) {
+  try { REG = require(p); break; } catch {}
+}
+if (!REG) throw new Error('找不到 subjects.cjs 注册表（尝试了 ./subjects.cjs, ../bench/subjects.cjs）。');
 const { LIST: REGISTRY, ARTIFACT, ARTIFACT_NAME, ORIGINAL } = REG;
 /* 学科清单唯一来源是 subjects.cjs；这里保持原来的三元组形状给下游用 */
 const labelOf = s => s.subject + '·' + s.topic;
@@ -33,11 +43,11 @@ function copyTree(src, dst, allow) {
 const pick = (o, keys) => { for (const k of keys) { const v = o && o[k]; if (v !== undefined && v !== null) return v; } return undefined; };
 const ms = v => (v && typeof v.medianMs === 'number' ? v.medianMs : (typeof v === 'number' ? v : undefined));
 
-function testCounts(merged) {
+function testCounts(merged, cn) {
   for (const key of ['structural', 'structuralTests', 'tests']) {
     const t = merged[key];
     if (!t) continue;
-    if (typeof t === 'string') { const m = t.match(/(\d+)\s*(?:tests?\s*)?pass/i); if (m) return { testsPass: m[1], testsTotal: m[1] }; continue; }
+    if (typeof t === 'string') { const m = t.match(/(\d+)\s*(?:tests?\s*)?pass/i); if (m) return { testsPass: String(m[1]), testsTotal: String(m[1]) }; continue; }
     if (typeof t !== 'object') continue;
     const c = t.counts || {};
     let pass = t.pass ?? t.passed ?? c.pass, total = t.total ?? c.tests;
@@ -46,13 +56,13 @@ function testCounts(merged) {
       pass = dig(t.summary.find(x => /pass/.test(x)));
       total = dig(t.summary.find(x => /tests/.test(x))) || total;
     }
-    if (total === undefined && pass !== undefined && t.fail !== undefined) total = pass + t.fail;
-    if (pass !== undefined || total !== undefined) return { testsPass: pass ?? '', testsTotal: total ?? '' };
+    if (total === undefined && pass !== undefined && t.fail !== undefined) total = Number(pass) + Number(t.fail);
+    if (pass !== undefined || total !== undefined) return { testsPass: String(pass ?? ''), testsTotal: String(total ?? '') };
   }
-  return { testsPass: '', testsTotal: '' };
+  throw new Error(`台账数据完整性：${cn || '未知学科'} 缺少结构测试计数（需要 structural/structuralTests/tests 中可解析的 pass/total）。缺值时必须硬失败，不得填空。`);
 }
 
-function summarize(merged, evidenceDir) {
+function summarize(merged, evidenceDir, cn) {
   const f = pick(merged, ['functional', 'functionalVerification']) || {};
   let perf = pick(merged, ['performance', 'performanceA_B', 'performanceAB']) || {};
   if (!perf.new || !perf.old) {
@@ -66,12 +76,18 @@ function summarize(merged, evidenceDir) {
   const errors = f.errors ?? f.consoleErrors ?? merged.errors;
   const sig = pick(merged, ['signatureElement', 'keyInstrument', 'signature']);
   const limits = merged.knownLimits ?? merged.remainingVisualDifferences ?? merged.notes;
+  const stages = Array.isArray(stagesField) ? stagesField.length : stagesField;
+  if (stages === undefined || stages === null || stages === '') throw new Error(`台账数据完整性：${cn} 缺少 stages（段数）。缺值时必须硬失败，不得填空。`);
+  const external = f.externalRequests ?? f.external ?? merged.externalRequests;
+  if (external === undefined || external === null || external === '') throw new Error(`台账数据完整性：${cn} 缺少 externalRequests。缺值时必须硬失败，不得填空。`);
+  const errCount = Array.isArray(errors) ? errors.length : errors;
+  if (errCount === undefined || errCount === null || errCount === '') throw new Error(`台账数据完整性：${cn} 缺少控制台错误计数。缺值时必须硬失败，不得填空。`);
   return {
-    stages: Array.isArray(stagesField) ? stagesField.length : (stagesField ?? ''),
-    ...testCounts(merged),
+    stages,
+    ...testCounts(merged, cn),
     offline: (f.offline ?? merged.offline) ? '是' : '',
-    external: f.externalRequests ?? f.external ?? merged.externalRequests ?? '',
-    errors: Array.isArray(errors) ? errors.length : (errors ?? ''),
+    external,
+    errors: errCount,
     oldFiles: f.oldFilesUnchanged ?? merged.oldFilesUnchanged ?? (merged.hashGuard && merged.hashGuard.files) ?? (merged.baselineGuard && merged.baselineGuard.files) ?? (merged.originalsUnchanged && merged.originalsUnchanged.files) ?? '',
     perfNew: ms(pnew), perfOld: ms(pold),
     signature: typeof sig === 'string' ? sig : '',
@@ -81,6 +97,7 @@ function summarize(merged, evidenceDir) {
 }
 
 function build() {
+  requireSrc('打包（pack-project）');
   dir(path.join(DST, 'courseware'));
   dir(path.join(DST, 'archive', 'first-batch-rejected'));
   dir(path.join(DST, 'docs'));
@@ -122,10 +139,12 @@ function build() {
     }
     const merged = Object.assign({}, readJson(path.join(srcDir, 'evidence', 'functional-verification.json')), readJson(path.join(srcDir, 'evidence', 'review-manifest.json')));
     const deliverable = path.join(DST, 'courseware', ARTIFACT_NAME(ent));
-    ledger.push(Object.assign({ id, cn, topic, subject: ent.subject, level: ent.level, artifact: ARTIFACT(ent), file: 'courseware/' + ARTIFACT_NAME(ent), bytes: size(deliverable), sha256: sha(deliverable) }, summarize(merged, path.join(srcDir, 'evidence'))));
+    ledger.push(Object.assign({ id, cn, topic, subject: ent.subject, level: ent.level, artifact: ARTIFACT(ent), file: 'courseware/' + ARTIFACT_NAME(ent), bytes: size(deliverable), sha256: sha(deliverable) }, summarize(merged, path.join(srcDir, 'evidence'), cn)));
   }
-  /* 5 技能 */
-  copyTree('<本机路径已省略>', path.join(DST, 'skills', 'rebuilding-courseware-subjects'), () => true);
+  /* 5 技能：优先从源工作区复制；未提供可用路径时跳过（显式声明依赖） */
+  const skillSrc = process.env.COURSEWARE_SKILL_SRC || (SRC ? path.join(SRC, 'output', 'skills', 'rebuilding-courseware-subjects') : '');
+  if (skillSrc && fs.existsSync(skillSrc)) copyTree(skillSrc, path.join(DST, 'skills', 'rebuilding-courseware-subjects'), () => true);
+  else notes.push('技能源未复制：设置 COURSEWARE_SKILL_SRC 或确保源工作区含技能目录');
   dir(path.join(DST, 'docs'));
   fs.writeFileSync(path.join(DST, 'docs', 'ledger.json'), JSON.stringify(ledger, null, 2));
   return ledger;

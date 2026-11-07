@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="可离线使用的高中三维交互课件">
+<title>__TITLE__</title>
+<style>__CSS__</style>
+</head>
+<body>
+<canvas id="world" aria-label="可拖动旋转、滚轮缩放的三维教学场景" tabindex="0"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<header class="masthead glass" aria-label="课件标题">
+  <div class="eyebrow"><span id="subject" class="badge">学科</span><span id="kicker">课件</span></div>
+  <h1>__TITLE__</h1>
+  <p class="subtitle"></p>
+</header>
+<div id="hint" class="hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
+<div id="scenarios" class="glass" hidden aria-label="场景切换"></div>
+<aside id="panel" class="panel glass" aria-label="知识面板">
+  <div class="panel-head">
+    <div><div id="stage-name">全景</div><h2>知识面板</h2></div>
+    <button id="collapse-panel" class="icon-button" type="button" aria-label="收起知识面板" aria-expanded="true">›</button>
+  </div>
+  <div id="metrics" class="metrics" aria-live="polite"></div>
+  <div class="panel-scroll" id="panel-scroll">
+    <div class="stage-heading"><span id="stage-number" class="stage-number">全景</span><h3 id="stage-title"></h3></div>
+    <p id="stage-body" class="body-text"></p>
+    <div id="callout" class="callout" hidden><strong></strong><p></p></div>
+    <div id="controls"></div>
+    <div id="feedback" class="callout" hidden><strong></strong><p></p></div>
+    <details id="formula-block" class="section" open>
+      <summary id="formula-title">知识梳理</summary>
+      <div id="formulas"></div>
+    </details>
+    <details id="graph" class="section" hidden>
+      <summary>波形</summary>
+      <canvas id="waveform" width="640" height="240"></canvas>
+    </details>
+    <div id="micro-slot"></div>
+    <details class="section" open>
+      <summary>图例</summary>
+      <div id="legend"></div>
+      <label class="check-row"><input type="checkbox" id="show-labels" checked>显示标签</label>
+      <label class="check-row"><input type="checkbox" id="auto-rotate">自动旋转</label>
+    </details>
+    <details class="section">
+      <summary>学习提示</summary>
+      <ul id="notes" class="notes"></ul>
+    </details>
+  </div>
+  <div class="panel-bottom">
+    <div class="run-row">
+      <button id="run" class="run" type="button" aria-pressed="false"><span id="run-icon">▶</span><span id="run-text">开始联动演示</span></button>
+      <button id="guided" type="button" aria-pressed="false">自动导览</button>
+    </div>
+    <div class="visual-progress"><i id="progress"></i></div>
+    <div id="runtime" class="runtime" aria-live="polite"></div>
+    <div class="toolbar">
+      <button id="sound" type="button" aria-pressed="false" aria-label="开启音效">音效</button>
+      <button id="cutaway" type="button" aria-pressed="true"><span>合上</span></button>
+      <button id="reset" type="button">重置</button>
+      <button id="fullscreen" type="button">全屏</button>
+    </div>
+  </div>
+</aside>
+<nav class="flow-nav glass" aria-label="阶段导航">
+  <button id="previous" class="icon-button" type="button" aria-label="上一阶段">‹</button>
+  <div class="nav-capsule"><div id="steps" class="steps" role="tablist"></div></div>
+  <button id="next" class="icon-button" type="button" aria-label="下一阶段">›</button>
+</nav>
+<section id="micro" class="micro-panel glass" hidden aria-label="微观过程">
+  <h3>微观过程</h3>
+  <canvas id="micro-canvas" width="480" height="264"></canvas>
+  <p id="micro-text"></p>
+  <div class="micro-phases">
+    <button type="button" data-phase="0">1</button><button type="button" data-phase="1">2</button><button type="button" data-phase="2">3</button><button type="button" data-phase="3">4</button><button type="button" data-phase="4">5</button>
+  </div>
+</section>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="loading" class="loading"><strong>正在载入三维场景</strong><span>首次打开需要初始化渲染资源。</span></div>
+<script>__THREE__</script>
+<script>__DATA__</script>
+<script>__KIT__</script>
+<script>__SCENE__</script>
+<script>__APP__</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+name: Courseware smoke (structure + verify + perf)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install dependencies (toolkit/base)
+        working-directory: toolkit/base
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+
+      - name: Structure tests (all subjects)
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(subjects/*/*.test.cjs subjects/*/*test*.cjs)
+          # de-dup
+          mapfile -t uniq < <(printf '%s\n' "${files[@]}" | sort -u)
+          if [ ${#uniq[@]} -eq 0 ]; then echo "No structure tests found"; exit 1; fi
+          echo "Running ${#uniq[@]} structure test files"
+          node --test "${uniq[@]}"
+
+      - name: Verify smoke (representative subjects)
+        shell: bash
+        env:
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          # 冒烟：选取代表性科目；依赖 playwright chromium 与可用产物
+          for id in silver technology; do
+            if [ -f "subjects/$id/verify.cjs" ]; then
+              echo "== verify $id =="
+              (cd "subjects/$id" && node verify.cjs)
+            fi
+          done
+
+      - name: Perf smoke (representative subjects)
+        shell: bash
+        env:
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          # 冒烟：性能数值受环境影响，仅验证脚本可运行并产出结构化结果
+          for id in silver technology; do
+            if [ -f "subjects/$id/perf.cjs" ]; then
+              echo "== perf $id =="
+              (cd "subjects/$id" && node perf.cjs) || { echo "perf $id failed (smoke)"; exit 1; }
+            fi
+          done

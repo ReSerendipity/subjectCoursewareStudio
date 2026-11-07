@@ -1,5 +1,5 @@
 /* 逐段截图 + 移动端：交给用户做视觉验收的证据（闸门 11）。 */
-const { chromium } = require('../build/node_modules/playwright');
+const { chromium } = (function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();
 const fs = require('node:fs'), path = require('node:path'), { pathToFileURL } = require('node:url');
 const SPEC = JSON.parse(fs.readFileSync(path.join(__dirname, 'subject-spec.json'), 'utf8'));
 const file = path.resolve(__dirname, '..', '..', SPEC.deliverable), out = path.join(__dirname, 'evidence');

@@ -1,6 +1,6 @@
 /* 用共享补丁层装配单文件产物；科目私有补丁写在 EXTRA 里。 */
 const fs = require('node:fs'), path = require('node:path');
-const { patchApp, assemble } = require('../build/subject-build.cjs');
+const { patchApp, assemble } = (function(){for(const p of ['../build/subject-build.cjs','../../toolkit/base/subject-build.cjs']){try{return require(p)}catch{}}throw new Error('subject-build.cjs not found in ../build or ../../toolkit/base')})();
 let esbuild; for (const p of ['esbuild', '../build/node_modules/esbuild', '../chemistry-rebuild/node_modules/esbuild']) { try { esbuild = require(p); break; } catch { } }
 if (!esbuild) throw new Error('找不到 esbuild：先在 output/build 里 npm install，或参照 output/chemistry-rebuild 的安装位置');
 const base = path.resolve(__dirname, '../build'), dir = __dirname;

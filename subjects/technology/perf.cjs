@@ -1,6 +1,6 @@
 /* 性能契约：同会话配对测帧时间，并把「这份数据属于哪个构建」写进证据。
    新学科没有第一轮初版时，参照换成化学样板并在 verdict 里写明——不假装配上了初版。 */
-const { chromium } = require('../build/node_modules/playwright');
+const { chromium } = (function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();
 const path = require('node:path'), { pathToFileURL } = require('node:url'), fs = require('node:fs'), crypto = require('node:crypto');
 const SPEC = JSON.parse(fs.readFileSync(path.join(__dirname, 'subject-spec.json'), 'utf8'));
 const REG = require('../subjects.cjs');

@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const THREE=require('../build/node_modules/three/build/three.cjs');
+const THREE=(function(){for(const p of ['../build/node_modules/three/build/three.cjs','../../toolkit/base/node_modules/three/build/three.cjs','three/build/three.cjs','three']){try{return require(p)}catch{}}throw new Error('three not found; run: cd toolkit/base && npm install')})();
 function build(){for(const f of ['river-kit.js','scene.js'])assert.ok(fs.existsSync(path.join(__dirname,f)),'Missing '+f);const box={window:{},console};vm.createContext(box);for(const f of ['river-kit.js','scene.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),box);
  const root=new THREE.Group(),labels=[];const label=(text,x,y,z,stage=-1,variant='')=>{const a=new THREE.Object3D();a.position.set(x,y,z);a.userData.element={textContent:text,style:{}};a.userData.stage=stage;root.add(a);labels.push({text,x,y,z,stage,variant});return a;};
  const model=box.window.buildScene({THREE,root,label,scenario:'chinese',scene:new THREE.Scene(),sun:new THREE.DirectionalLight(),hemi:new THREE.HemisphereLight()});

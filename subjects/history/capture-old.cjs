@@ -1,4 +1,4 @@
-const {chromium}=require('../build/node_modules/playwright');const path=require('node:path'),fs=require('node:fs');const {pathToFileURL}=require('node:url');
+const {chromium}=(function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();const path=require('node:path'),fs=require('node:fs');const {pathToFileURL}=require('node:url');
 const out=path.join(__dirname,'evidence'),old=path.resolve(__dirname,'../../交付/高中历史.html');
 (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-background-timer-throttling']});
  try{fs.mkdirSync(out,{recursive:true});

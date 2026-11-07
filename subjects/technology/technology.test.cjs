@@ -1,7 +1,7 @@
 /* 结构契约（最低六条，必须计数入库）：在 vm 里用真 three 跑 scene.js，不开浏览器。 */
 const { test } = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
-const T = require('../build/node_modules/three/build/three.cjs');
+const T = (function(){for(const p of ['../build/node_modules/three/build/three.cjs','../../toolkit/base/node_modules/three/build/three.cjs','three/build/three.cjs','three']){try{return require(p)}catch{}}throw new Error('three not found; run: cd toolkit/base && npm install')})();
 const lesson = require(path.join(__dirname, 'lesson-data.cjs'));
 const SPEC = JSON.parse(fs.readFileSync(path.join(__dirname, 'subject-spec.json'), 'utf8'));
 const sceneSrc = fs.readFileSync(path.join(__dirname, 'scene.js'), 'utf8');

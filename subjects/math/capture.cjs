@@ -1,4 +1,4 @@
-const {chromium}=require('../build/node_modules/playwright');const fs=require('node:fs'),path=require('node:path');
+const {chromium}=(function(){for(const p of ['../build/node_modules/playwright','../../toolkit/base/node_modules/playwright','playwright']){try{return require(p)}catch{}}throw new Error('playwright not found; run: cd toolkit/base && npm install && npx playwright install chromium')})();const fs=require('node:fs'),path=require('node:path');
 const out=path.join(__dirname,'evidence');
 async function pageFor(browser,w,h){const page=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1});page.on('pageerror',e=>console.log('PAGEERROR',e.message));page.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text().slice(0,600));});await page.goto('http://127.0.0.1:8772/');await page.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:120000});await page.waitForTimeout(1600);return page;}
 (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-background-timer-throttling']});try{const tag=process.argv[2]||'v1';

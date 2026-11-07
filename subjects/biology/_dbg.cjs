@@ -1,4 +1,4 @@
-const fs=require('fs'),path=require('path'),vm=require('vm');const THREE=require('../build/node_modules/three/build/three.cjs');const lesson=require('./lesson-data.cjs');
+const fs=require('fs'),path=require('path'),vm=require('vm');const THREE=(function(){for(const p of ['../build/node_modules/three/build/three.cjs','../../toolkit/base/node_modules/three/build/three.cjs','three/build/three.cjs','three']){try{return require(p)}catch{}}throw new Error('three not found; run: cd toolkit/base && npm install')})();const lesson=require('./lesson-data.cjs');
 const box={window:{},console,innerWidth:1440,innerHeight:1080};vm.createContext(box);vm.runInContext(fs.readFileSync('bio-kit.js','utf8'),box);box.window.LESSON=lesson;vm.runInContext(fs.readFileSync('scene.js','utf8'),box);
 const root=new THREE.Group(),labels=[];const label=(t,x,y,z,s=-1)=>{const a=new THREE.Object3D();a.position.set(x,y,z);a.userData.element={textContent:t,style:{}};a.userData.stage=s;root.add(a);labels.push(a);return a;};
 const model=box.window.buildScene({THREE,root,label,scene:new THREE.Scene()});

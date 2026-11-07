@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const THREE=require('../build/node_modules/three/build/three.cjs');
+const THREE=(function(){for(const p of ['../build/node_modules/three/build/three.cjs','../../toolkit/base/node_modules/three/build/three.cjs','three/build/three.cjs','three']){try{return require(p)}catch{}}throw new Error('three not found; run: cd toolkit/base && npm install')})();
 function build(){
  for(const f of ['city-kit.js','scene.js'])assert.ok(fs.existsSync(path.join(__dirname,f)),f+' is missing');
  const box={window:{},console,innerWidth:1440,innerHeight:1080};
