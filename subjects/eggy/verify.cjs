@@ -77,6 +77,12 @@ const dir = __dirname;
  ok('game mode hides overview panel', !(await page.isVisible('#panel')));
  ok('game hud visible', await page.isVisible('#game-hud'));
  ok('game shows characters', await page.evaluate(() => window.lessonApp.scene.getObjectByName('eggy-game-layer').visible === true));
+ // 体型切换：方块→胶囊→火柴→蛋仔→方块
+ const bodySeq = [];
+ for (let i = 0; i < 5; i++) { bodySeq.push((await page.textContent('#body-switch')).trim()); if (i < 4) { await page.click('#body-switch'); await page.waitForTimeout(150); } }
+ ok('body type cycles all four', bodySeq.join(',') === '造型：方块人,造型：胶囊人,造型：火柴人,造型：蛋仔,造型：方块人', bodySeq.join(','));
+ const tmpShot = path.join(require('os').tmpdir(), 'eggy-body-cycle-' + Date.now() + '.png');
+ await page.screenshot({ path: tmpShot });
  await page.screenshot({ path: path.join(SHOTS, '02-game-spawn.png') });
 
  const promptVisible = await page.isVisible('#interact-prompt');

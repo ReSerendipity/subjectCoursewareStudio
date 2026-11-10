@@ -124,6 +124,7 @@ body.game-mode .masthead,body.game-mode #hint,body.game-mode #scenarios,body.gam
 #joystick{position:absolute;bottom:26px;left:26px;width:96px;height:96px;border-radius:50%;background:rgba(250,250,246,.28);border:2px solid rgba(250,250,246,.5);pointer-events:auto;touch-action:none;}
 #joystick .stick{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe9f5,#43b0d8);box-shadow:0 2px 8px rgba(0,0,0,.3);}
 #joystick .cap{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:#e8f0f0;}
+#body-switch{position:absolute;bottom:26px;right:26px;border:0;cursor:pointer;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;background:rgba(250,250,246,.92);color:#22333a;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:auto;}
 
 /* 对话 / 问答面板 */
 #dialog{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(880px,calc(100vw - 24px));background:rgba(250,252,250,.97);border-radius:18px;border-left:6px solid #f0a63c;box-shadow:0 10px 34px rgba(0,0,0,.3);padding:16px 20px 14px;pointer-events:auto;}
@@ -5348,6 +5349,55 @@ calcYield();
 
 </script>
 <script>
+/* 共享角色体型库：蛋仔(保留) / 方块人 / 胶囊人 / 火柴人。
+   build(type,body,cap) 返回外层 Group；userData.rig 为内层（供步行 bob）。 */
+window.EGGY_CHARACTERS=(()=>{ 'use strict';
+const T=window.THREE;
+const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.05},o));
+const put=(rig,geo,m,x=0,y=0,z=0,sx=1,sy=1,sz=1,rz=0)=>{const e=new T.Mesh(geo,m);e.position.set(x,y,z);e.scale.set(sx,sy,sz);e.rotation.z=rz;rig.add(e);return e;};
+const eyes=(rig,y,z,r=.09,pr=.045,dx=.18)=>{for(const s of [-1,1]){put(rig,new T.SphereGeometry(r,12,10),M(0xffffff),s*dx,y,z);put(rig,new T.SphereGeometry(pr,10,8),M(0x22333a),s*dx,y,z+r*.6);}};
+const wrap=rig=>{const g=new T.Group();g.add(rig);g.userData.rig=rig;return g;};
+
+function egg(body,cap){const rig=new T.Group();
+ put(rig,new T.SphereGeometry(.55,24,18),M(body),0,.66,0,1,1.12,1);
+ put(rig,new T.SphereGeometry(.40,24,14,0,Math.PI*2,0,Math.PI/2),M(cap),0,1.10,0,1,.72,1);
+ put(rig,new T.CylinderGeometry(.40,.40,.09,24),M(0xf4f6f4),0,1.06,0);
+ eyes(rig,.80,.50);
+ for(const s of [-1,1])put(rig,new T.SphereGeometry(.12,12,10),M(0x43c6ac),s*.56,.62,0);
+ const r=put(rig,new T.TorusGeometry(.46,.035,10,32),M(0xf4f6f4),0,.06,0);r.rotation.x=Math.PI/2;
+ return wrap(rig);}
+
+function block(body,cap){const rig=new T.Group();const h=c=>M(c,{roughness:.7,metalness:.08});
+ put(rig,new T.BoxGeometry(.70,.75,.42),h(body),0,.78,0);
+ put(rig,new T.BoxGeometry(.50,.45,.45),h(0xf2d3b3),0,1.38,0);
+ put(rig,new T.BoxGeometry(.54,.12,.49),h(cap),0,1.66,0);
+ put(rig,new T.BoxGeometry(.58,.05,.52),h(cap),0,1.60,.02);
+ for(const s of [-1,1]){put(rig,new T.BoxGeometry(.12,.14,.05),M(0xffffff),s*.13,1.40,.23);put(rig,new T.BoxGeometry(.06,.07,.04),M(0x22333a),s*.13,1.40,.26);}
+ for(const s of [-1,1]){put(rig,new T.BoxGeometry(.14,.55,.14),h(body),s*.44,.85,0);put(rig,new T.BoxGeometry(.13,.13,.13),h(0x43c6ac),s*.44,.52,0);put(rig,new T.BoxGeometry(.17,.40,.18),h(0x3a4a52),s*.18,.20,0);put(rig,new T.BoxGeometry(.20,.10,.26),h(0x22333a),s*.18,.05,.04);}
+ return wrap(rig);}
+
+function capsule(body,cap){const rig=new T.Group();const v=c=>M(c,{roughness:.4});
+ put(rig,new T.CapsuleGeometry(.34,.50,8,16),v(body),0,.78,0);
+ put(rig,new T.SphereGeometry(.30,20,14),v(0xf2d3b3),0,1.38,0);
+ put(rig,new T.SphereGeometry(.31,20,12,0,Math.PI*2,0,Math.PI/2),v(cap),0,1.44,0,1,.7,1);
+ eyes(rig,1.38,.26,.07,.035,.12);
+ for(const s of [-1,1]){put(rig,new T.CapsuleGeometry(.08,.40,6,10),v(body),s*.42,.85,0,1,1,1,s*.25);put(rig,new T.SphereGeometry(.09,10,8),v(0x43c6ac),s*.50,.58,0);put(rig,new T.CapsuleGeometry(.09,.30,6,10),v(0x3a4a52),s*.16,.25,0);put(rig,new T.SphereGeometry(.10,10,8),v(0x22333a),s*.16,.06,.05);}
+ return wrap(rig);}
+
+function stick(body,cap){const rig=new T.Group();const l=c=>M(c,{roughness:.6});
+ put(rig,new T.SphereGeometry(.22,18,14),l(body),0,1.45,0);
+ put(rig,new T.CylinderGeometry(.05,.05,.62,10),l(body),0,1.02,0);
+ eyes(rig,1.48,.18,.06,.03,.09);
+ for(const s of [-1,1]){put(rig,new T.CylinderGeometry(.035,.035,.55,8),l(body),s*.26,1.05,0,1,1,1,s*.55);put(rig,new T.SphereGeometry(.06,10,8),l(0x43c6ac),s*.42,.82,0);put(rig,new T.CylinderGeometry(.04,.04,.62,8),l(body),s*.12,.36,0,1,1,1,s*.12);put(rig,new T.SphereGeometry(.07,10,8),l(0x22333a),s*.16,.06,.03);}
+ const hat=put(rig,new T.ConeGeometry(.24,.18,12),l(cap),0,1.70,0);
+ return wrap(rig);}
+
+const TYPES=[{id:'egg',name:'蛋仔'},{id:'block',name:'方块人'},{id:'capsule',name:'胶囊人'},{id:'stick',name:'火柴人'}];
+const BUILD={egg,block,capsule,stick};
+return {TYPES,build:(type,body,cap)=>(BUILD[type]||egg)(body,cap)};
+})();
+</script>
+<script>
 /* 蛋仔漫游游戏层：第三人称漫游 + NPC 讲解 + 问答 + 任务/等级 + 奖励。
    依赖基座暴露的 window.lessonApp 与 window.THREE；由 build.cjs 注入到副本 HTML。 */
 (() => { 'use strict';
@@ -5374,6 +5424,7 @@ root.innerHTML =
  '<div id="interact-prompt" hidden><span class="key">E</span><span>与 <b id="prompt-name"></b> 聊天</span></div>' +
  '<div id="key-hints"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>移动</span><span><kbd>Shift</kbd>加速</span><span><kbd>Space</kbd>跳跃</span><span><kbd>E</kbd>聊天</span></div>' +
  '<div id="joystick"><div class="stick"></div><span class="cap">移动</span></div>' +
+ '<button id="body-switch">造型：方块人</button>' +
  '<div id="dialog" hidden></div>' +
  '<div id="reward" hidden><div class="r-card"><div class="r-badge"><svg viewBox="0 0 64 64" width="72" height="72"><circle cx="32" cy="26" r="18" fill="#f0a63c"/><circle cx="32" cy="26" r="12" fill="#fdf3d7"/><path d="M24 40l-6 18 14-8 14 8-6-18z" fill="#e2606b"/><path d="M32 18l2.6 5.4 6 .8-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.8z" fill="#f0a63c"/></svg></div><h2>参观完成！</h2><p>你已听完全部 ' + DOCENTS.length + ' 位讲解员并完成随堂问答。</p><div class="r-title">合成氨工厂 · 荣誉参观员</div><br><button id="reward-close">继续自由漫游</button></div></div>';
 document.body.append(root);
@@ -5383,24 +5434,9 @@ document.body.append(sw);
 
 /* ---------- 3D 角色 ---------- */
 const gameGroup = new T.Group(); gameGroup.name = 'eggy-game-layer'; gameGroup.visible = false; app.scene.add(gameGroup);
-function makeEgg(body, cap) {
- const g = new T.Group();
- const mat = c => new T.MeshStandardMaterial({ color: c, roughness: .55, metalness: .05 });
- const add = (geo, m, x, y, z, sx = 1, sy = 1, sz = 1) => { const mesh = new T.Mesh(geo, m); mesh.position.set(x, y, z); mesh.scale.set(sx, sy, sz); g.add(mesh); return mesh; };
- add(new T.SphereGeometry(.55, 24, 18), mat(body), 0, .66, 0, 1, 1.12, 1);
- add(new T.SphereGeometry(.40, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), mat(cap), 0, 1.10, 0, 1, .72, 1);
- add(new T.CylinderGeometry(.40, .40, .09, 24), mat(0xf4f6f4), 0, 1.06, 0);
- add(new T.SphereGeometry(.09, 12, 10), mat(0xffffff), -.18, .80, .50);
- add(new T.SphereGeometry(.09, 12, 10), mat(0xffffff), .18, .80, .50);
- add(new T.SphereGeometry(.045, 10, 8), mat(0x22333a), -.18, .80, .56);
- add(new T.SphereGeometry(.045, 10, 8), mat(0x22333a), .18, .80, .56);
- add(new T.SphereGeometry(.12, 12, 10), mat(0x43c6ac), -.56, .62, 0);
- add(new T.SphereGeometry(.12, 12, 10), mat(0x43c6ac), .56, .62, 0);
- const ring = add(new T.TorusGeometry(.46, .035, 10, 32), mat(0xf4f6f4), 0, .06, 0); ring.rotation.x = Math.PI / 2;
- return g;
-}
-const avatar = makeEgg(0x2f9dc4, 0x2f9dc4); gameGroup.add(avatar);
-const npcObjs = DOCENTS.map(d => { const g = makeEgg(d.body, d.cap); g.position.set(d.pos[0], 0, d.pos[1]); g.scale.setScalar(.92); gameGroup.add(g); return g; });
+const CHAR = window.EGGY_CHARACTERS; let currentType = 'block';
+let avatar = CHAR.build(currentType, 0x2f9dc4, 0x2f9dc4); gameGroup.add(avatar);
+const npcObjs = DOCENTS.map(d => { const g = CHAR.build('egg', d.body, d.cap); g.position.set(d.pos[0], 0, d.pos[1]); g.scale.setScalar(.92); gameGroup.add(g); return g; });
 const tagEls = DOCENTS.map((d, i) => { const el = document.createElement('div'); el.className = 'npc-tag'; el.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="nm">' + d.name + '</span><span class="rl">' + d.zone + '</span><span class="echat">E 聊天</span>'; $('game-labels').append(el); return el; });
 
 /* ---------- 状态 ---------- */
@@ -5449,6 +5485,12 @@ function exitGame() {
 }
 $('mode-game').addEventListener('click', enterGame);
 $('mode-overview').addEventListener('click', exitGame);
+function refreshBodyBtn() { $('body-switch').textContent = '造型：' + CHAR.TYPES.find(t => t.id === currentType).name; }
+$('body-switch').addEventListener('click', () => {
+ const i = CHAR.TYPES.findIndex(t => t.id === currentType); currentType = CHAR.TYPES[(i + 1) % CHAR.TYPES.length].id;
+ gameGroup.remove(avatar); avatar = CHAR.build(currentType, 0x2f9dc4, 0x2f9dc4); avatar.position.copy(pos); avatar.rotation.y = faceAngle; gameGroup.add(avatar); refreshBodyBtn();
+});
+refreshBodyBtn();
 
 /* ---------- 每帧 ---------- */
 window.__gameTick = function (dt) {
@@ -5469,7 +5511,7 @@ window.__gameTick = function (dt) {
  // 跳跃
  vy -= 12 * dt; pos.y += vy * dt; if (pos.y <= 0) { pos.y = 0; vy = 0; onGround = true; }
  avatar.position.copy(pos); avatar.rotation.y = faceAngle;
- avatar.children[0].position.y = .66 + Math.sin(performance.now() * .006) * .02 * (mag > 0.01 ? 1 : 0);
+ avatar.userData.rig.position.y = Math.sin(performance.now() * .006) * .02 * (mag > 0.01 ? 1 : 0);
  // NPC _idle
  const t = performance.now() * .001;
  npcObjs.forEach((g, i) => { g.position.y = Math.sin(t * 2 + i) * .03; const dx = pos.x - g.position.x, dz = pos.z - g.position.z; const near = Math.hypot(dx, dz) < 3.2; if (near) g.rotation.y = Math.atan2(dx, dz); });

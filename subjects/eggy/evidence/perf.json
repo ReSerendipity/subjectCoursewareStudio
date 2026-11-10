@@ -2,7 +2,7 @@
   "artifact": "高中-化学-合成氨蛋仔漫游.html",
   "noBaseline": true,
   "baselineNote": "无配对初版基线（NO_ORIGINAL）",
-  "rAF_median_ms": 22.9,
+  "rAF_median_ms": 41.7,
   "frozen_gl_finish_median_ms": 0,
   "samples": {
     "rAF": 50,

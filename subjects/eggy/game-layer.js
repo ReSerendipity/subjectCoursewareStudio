@@ -24,6 +24,7 @@ root.innerHTML =
  '<div id="interact-prompt" hidden><span class="key">E</span><span>与 <b id="prompt-name"></b> 聊天</span></div>' +
  '<div id="key-hints"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>移动</span><span><kbd>Shift</kbd>加速</span><span><kbd>Space</kbd>跳跃</span><span><kbd>E</kbd>聊天</span></div>' +
  '<div id="joystick"><div class="stick"></div><span class="cap">移动</span></div>' +
+ '<button id="body-switch">造型：方块人</button>' +
  '<div id="dialog" hidden></div>' +
  '<div id="reward" hidden><div class="r-card"><div class="r-badge"><svg viewBox="0 0 64 64" width="72" height="72"><circle cx="32" cy="26" r="18" fill="#f0a63c"/><circle cx="32" cy="26" r="12" fill="#fdf3d7"/><path d="M24 40l-6 18 14-8 14 8-6-18z" fill="#e2606b"/><path d="M32 18l2.6 5.4 6 .8-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.8z" fill="#f0a63c"/></svg></div><h2>参观完成！</h2><p>你已听完全部 ' + DOCENTS.length + ' 位讲解员并完成随堂问答。</p><div class="r-title">合成氨工厂 · 荣誉参观员</div><br><button id="reward-close">继续自由漫游</button></div></div>';
 document.body.append(root);
@@ -33,24 +34,9 @@ document.body.append(sw);
 
 /* ---------- 3D 角色 ---------- */
 const gameGroup = new T.Group(); gameGroup.name = 'eggy-game-layer'; gameGroup.visible = false; app.scene.add(gameGroup);
-function makeEgg(body, cap) {
- const g = new T.Group();
- const mat = c => new T.MeshStandardMaterial({ color: c, roughness: .55, metalness: .05 });
- const add = (geo, m, x, y, z, sx = 1, sy = 1, sz = 1) => { const mesh = new T.Mesh(geo, m); mesh.position.set(x, y, z); mesh.scale.set(sx, sy, sz); g.add(mesh); return mesh; };
- add(new T.SphereGeometry(.55, 24, 18), mat(body), 0, .66, 0, 1, 1.12, 1);
- add(new T.SphereGeometry(.40, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), mat(cap), 0, 1.10, 0, 1, .72, 1);
- add(new T.CylinderGeometry(.40, .40, .09, 24), mat(0xf4f6f4), 0, 1.06, 0);
- add(new T.SphereGeometry(.09, 12, 10), mat(0xffffff), -.18, .80, .50);
- add(new T.SphereGeometry(.09, 12, 10), mat(0xffffff), .18, .80, .50);
- add(new T.SphereGeometry(.045, 10, 8), mat(0x22333a), -.18, .80, .56);
- add(new T.SphereGeometry(.045, 10, 8), mat(0x22333a), .18, .80, .56);
- add(new T.SphereGeometry(.12, 12, 10), mat(0x43c6ac), -.56, .62, 0);
- add(new T.SphereGeometry(.12, 12, 10), mat(0x43c6ac), .56, .62, 0);
- const ring = add(new T.TorusGeometry(.46, .035, 10, 32), mat(0xf4f6f4), 0, .06, 0); ring.rotation.x = Math.PI / 2;
- return g;
-}
-const avatar = makeEgg(0x2f9dc4, 0x2f9dc4); gameGroup.add(avatar);
-const npcObjs = DOCENTS.map(d => { const g = makeEgg(d.body, d.cap); g.position.set(d.pos[0], 0, d.pos[1]); g.scale.setScalar(.92); gameGroup.add(g); return g; });
+const CHAR = window.EGGY_CHARACTERS; let currentType = 'block';
+let avatar = CHAR.build(currentType, 0x2f9dc4, 0x2f9dc4); gameGroup.add(avatar);
+const npcObjs = DOCENTS.map(d => { const g = CHAR.build('egg', d.body, d.cap); g.position.set(d.pos[0], 0, d.pos[1]); g.scale.setScalar(.92); gameGroup.add(g); return g; });
 const tagEls = DOCENTS.map((d, i) => { const el = document.createElement('div'); el.className = 'npc-tag'; el.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="nm">' + d.name + '</span><span class="rl">' + d.zone + '</span><span class="echat">E 聊天</span>'; $('game-labels').append(el); return el; });
 
 /* ---------- 状态 ---------- */
@@ -99,6 +85,12 @@ function exitGame() {
 }
 $('mode-game').addEventListener('click', enterGame);
 $('mode-overview').addEventListener('click', exitGame);
+function refreshBodyBtn() { $('body-switch').textContent = '造型：' + CHAR.TYPES.find(t => t.id === currentType).name; }
+$('body-switch').addEventListener('click', () => {
+ const i = CHAR.TYPES.findIndex(t => t.id === currentType); currentType = CHAR.TYPES[(i + 1) % CHAR.TYPES.length].id;
+ gameGroup.remove(avatar); avatar = CHAR.build(currentType, 0x2f9dc4, 0x2f9dc4); avatar.position.copy(pos); avatar.rotation.y = faceAngle; gameGroup.add(avatar); refreshBodyBtn();
+});
+refreshBodyBtn();
 
 /* ---------- 每帧 ---------- */
 window.__gameTick = function (dt) {
@@ -119,7 +111,7 @@ window.__gameTick = function (dt) {
  // 跳跃
  vy -= 12 * dt; pos.y += vy * dt; if (pos.y <= 0) { pos.y = 0; vy = 0; onGround = true; }
  avatar.position.copy(pos); avatar.rotation.y = faceAngle;
- avatar.children[0].position.y = .66 + Math.sin(performance.now() * .006) * .02 * (mag > 0.01 ? 1 : 0);
+ avatar.userData.rig.position.y = Math.sin(performance.now() * .006) * .02 * (mag > 0.01 ? 1 : 0);
  // NPC _idle
  const t = performance.now() * .001;
  npcObjs.forEach((g, i) => { g.position.y = Math.sin(t * 2 + i) * .03; const dx = pos.x - g.position.x, dz = pos.z - g.position.z; const near = Math.hypot(dx, dz) < 3.2; if (near) g.rotation.y = Math.atan2(dx, dz); });

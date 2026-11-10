@@ -20,6 +20,7 @@ const css = read('game-layer.css');
 const js = read('game-layer.js');
 const ovCss = read('overview-layer.css');
 const ovJs = read('overview-layer.js');
+const charsJs = read('characters.js');
 const lessonData = require('./lesson-data.cjs');
 
 function patch(anchor, replacement) {
@@ -62,9 +63,9 @@ patch('<title>高中化学 · 合成氨的生产流程</title>',
 // 6) 注入样式（head 内）
 patch('</head>', '<style>\n' + ovCss + '\n' + css + '\n</style>\n</head>');
 
-// 7) 注入 JS（body 末）：先 window.EGGY_LESSON，再 overview，再 game
+// 7) 注入 JS（body 末）：EGGY_LESSON → overview → characters → game（characters 必须在 game 之前）
 const lessonLiteral = 'var EGGY_LESSON=' + JSON.stringify(lessonData) + ';';
-patch('</body>', '<script>\n' + lessonLiteral + '\n</script>\n<script>\n' + ovJs + '\n</script>\n<script>\n' + js + '\n</script>\n</body>');
+patch('</body>', '<script>\n' + lessonLiteral + '\n</script>\n<script>\n' + ovJs + '\n</script>\n<script>\n' + charsJs + '\n</script>\n<script>\n' + js + '\n</script>\n</body>');
 
 // ========== 落盘 ==========
 fs.mkdirSync(path.dirname(out), { recursive: true });

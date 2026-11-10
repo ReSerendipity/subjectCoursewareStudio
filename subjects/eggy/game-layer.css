@@ -52,6 +52,7 @@ body.game-mode .masthead,body.game-mode #hint,body.game-mode #scenarios,body.gam
 #joystick{position:absolute;bottom:26px;left:26px;width:96px;height:96px;border-radius:50%;background:rgba(250,250,246,.28);border:2px solid rgba(250,250,246,.5);pointer-events:auto;touch-action:none;}
 #joystick .stick{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe9f5,#43b0d8);box-shadow:0 2px 8px rgba(0,0,0,.3);}
 #joystick .cap{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:#e8f0f0;}
+#body-switch{position:absolute;bottom:26px;right:26px;border:0;cursor:pointer;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;background:rgba(250,250,246,.92);color:#22333a;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:auto;}
 
 /* 对话 / 问答面板 */
 #dialog{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(880px,calc(100vw - 24px));background:rgba(250,252,250,.97);border-radius:18px;border-left:6px solid #f0a63c;box-shadow:0 10px 34px rgba(0,0,0,.3);padding:16px 20px 14px;pointer-events:auto;}

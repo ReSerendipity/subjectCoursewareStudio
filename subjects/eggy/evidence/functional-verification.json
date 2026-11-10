@@ -94,6 +94,11 @@
       "pass": true
     },
     {
+      "name": "body type cycles all four",
+      "pass": true,
+      "detail": "造型：方块人,造型：胶囊人,造型：火柴人,造型：蛋仔,造型：方块人"
+    },
+    {
       "name": "proximity prompt at spawn",
       "pass": true,
       "detail": "吴工"
