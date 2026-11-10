@@ -1,0 +1,28 @@
+{
+  "id": "eggy",
+  "subject": "化学",
+  "topic": "合成氨蛋仔漫游",
+  "file": "courseware\\高中-化学-合成氨蛋仔漫游.html",
+  "bytes": 887010,
+  "sha256": "921056d57403cb8f79b228126a261df7e5fe088cdde75147450c7ad8bcc28f91",
+  "stages": 10,
+  "structuralTests": "6/6",
+  "functionalTests": "35/35",
+  "externalRequests": 0,
+  "errors": 0,
+  "visualAcceptance": "accepted (2026-11-09 用户对本复刻视觉验收通过，原型真机验收 35/35)",
+  "perf": {
+    "artifact": "高中-化学-合成氨蛋仔漫游.html",
+    "noBaseline": true,
+    "baselineNote": "无配对初版基线（NO_ORIGINAL）",
+    "rAF_median_ms": 22.9,
+    "frozen_gl_finish_median_ms": 0,
+    "samples": {
+      "rAF": 50,
+      "frozen": 0
+    },
+    "mode": "game-mode (漫游模式)"
+  },
+  "evidenceDir": "subjects\\eggy\\evidence",
+  "noBaseline": true
+}

@@ -1,0 +1,105 @@
+/* 蛋仔漫游游戏层 · 复刻自抖音参考视频（hou-soda-3d 交互范式） */
+#game-root{position:fixed;inset:0;pointer-events:none;z-index:40;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+#game-root *{box-sizing:border-box;}
+#game-root [hidden]{display:none!important;}
+body.game-mode .masthead,body.game-mode #hint,body.game-mode #scenarios,body.game-mode #panel,body.game-mode .flow-nav,body.game-mode #micro,body.game-mode #labels{display:none!important;}
+
+/* 顶部模式切换 */
+#mode-switch{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(20,26,28,.82);backdrop-filter:blur(8px);pointer-events:auto;}
+#mode-switch button{border:0;cursor:pointer;border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600;color:#cfd8da;background:transparent;white-space:nowrap;}
+#mode-switch button[aria-pressed="true"]{background:#f0a63c;color:#241a08;}
+
+/* 游戏内顶栏标题 */
+#game-banner{position:absolute;top:14px;left:50%;transform:translateX(-50%);margin-top:44px;text-align:center;padding:8px 22px;border-radius:12px;background:rgba(23,58,66,.85);color:#eaf6f6;pointer-events:none;}
+#game-banner small{display:block;letter-spacing:.28em;font-size:10px;color:#9fc6cc;}
+#game-banner strong{font-size:15px;letter-spacing:.06em;}
+
+/* 左上玩家卡 + 任务卡 */
+#game-hud{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:8px;width:250px;pointer-events:none;}
+.hud-card{background:rgba(250,250,246,.94);border-radius:14px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18);}
+#player-card{display:flex;gap:10px;align-items:center;}
+#player-card .face{width:40px;height:40px;border-radius:10px;background:#bfe6f2;display:grid;place-items:center;font-size:22px;}
+#player-card .who strong{display:block;font-size:15px;color:#22333a;}
+#player-card .who span{font-size:11px;color:#5b7078;}
+#xp-bar{height:5px;border-radius:3px;background:#dfe6e6;margin-top:5px;overflow:hidden;}
+#xp-fill{display:block;height:100%;width:0%;background:linear-gradient(90deg,#43c6ac,#7adfb0);}
+#quest-card .q-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#8a6a1f;font-weight:700;}
+#quest-card .q-head .zone{color:#3d8fa8;background:#e3f2f6;border-radius:6px;padding:2px 6px;font-weight:600;}
+#quest-title{font-size:14px;font-weight:700;color:#22333a;margin:4px 0 2px;}
+#quest-sub{font-size:11px;color:#6b7d84;}
+#quest-bar{height:5px;border-radius:3px;background:#e8e2d2;margin:7px 0 5px;overflow:hidden;}
+#quest-fill{display:block;height:100%;width:0%;background:linear-gradient(90deg,#f0a63c,#f6c66b);}
+#quest-foot{display:flex;justify-content:space-between;font-size:11px;color:#6b7d84;}
+#quest-foot .star{color:#c08a20;font-weight:700;}
+
+/* NPC 世界标签 */
+#game-labels{position:absolute;inset:0;overflow:hidden;}
+.npc-tag{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(250,250,246,.95);box-shadow:0 3px 10px rgba(0,0,0,.2);white-space:nowrap;pointer-events:none;}
+.npc-tag .num{width:20px;height:20px;border-radius:50%;background:#f0a63c;color:#241a08;font-size:11px;font-weight:800;display:grid;place-items:center;}
+.npc-tag .nm{font-size:13px;font-weight:700;color:#22333a;}
+.npc-tag .rl{font-size:10px;color:#6b7d84;}
+.npc-tag .echat{display:none;font-size:10px;font-weight:700;color:#fff;background:#e2606b;border-radius:999px;padding:2px 7px;}
+.npc-tag.near{background:#fdf6df;box-shadow:0 0 0 2px #f0a63c,0 3px 10px rgba(0,0,0,.2);}
+.npc-tag.near .echat{display:inline-block;}
+.npc-tag.done .num{background:#43c6ac;color:#08332c;}
+
+/* 底部交互提示 / 按键提示 / 摇杆 */
+#interact-prompt{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(250,250,246,.95);box-shadow:0 4px 14px rgba(0,0,0,.22);font-size:14px;color:#22333a;pointer-events:none;}
+#interact-prompt .key{width:22px;height:22px;border-radius:50%;background:#f0a63c;color:#241a08;font-weight:800;font-size:12px;display:grid;place-items:center;}
+#interact-prompt b{color:#c0562e;}
+#key-hints{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font-size:11px;color:#e8f0f0;background:rgba(20,26,28,.6);padding:5px 12px;border-radius:8px;pointer-events:none;}
+#key-hints kbd{background:rgba(255,255,255,.16);border-radius:4px;padding:1px 5px;font-family:inherit;margin-right:2px;}
+#joystick{position:absolute;bottom:26px;left:26px;width:96px;height:96px;border-radius:50%;background:rgba(250,250,246,.28);border:2px solid rgba(250,250,246,.5);pointer-events:auto;touch-action:none;}
+#joystick .stick{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe9f5,#43b0d8);box-shadow:0 2px 8px rgba(0,0,0,.3);}
+#joystick .cap{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:#e8f0f0;}
+
+/* 对话 / 问答面板 */
+#dialog{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(880px,calc(100vw - 24px));background:rgba(250,252,250,.97);border-radius:18px;border-left:6px solid #f0a63c;box-shadow:0 10px 34px rgba(0,0,0,.3);padding:16px 20px 14px;pointer-events:auto;}
+#dialog .d-head{display:flex;gap:12px;align-items:flex-start;}
+#dialog .d-face{width:52px;height:52px;border-radius:12px;background:#bfe6f2;display:grid;place-items:center;font-size:28px;flex:none;}
+#dialog .d-id{flex:1;min-width:0;}
+#dialog .d-eyebrow{font-size:11px;color:#3d8fa8;font-weight:700;letter-spacing:.04em;}
+#dialog .d-name{font-size:22px;font-weight:800;color:#22333a;line-height:1.2;}
+#dialog .d-role{font-size:12px;color:#6b7d84;}
+#dialog .d-count{flex:none;font-size:11px;font-weight:700;color:#8a6a1f;background:#fdf3d7;border-radius:999px;padding:4px 10px;}
+#dialog .d-kind{display:inline-block;margin:8px 0 6px;font-size:11px;font-weight:700;color:#fff;background:#e2606b;border-radius:999px;padding:3px 10px;}
+#dialog .d-kind.lec{background:#f0a63c;color:#241a08;}
+#dialog .d-text{font-size:17px;line-height:1.65;color:#22333a;margin:2px 0 10px;}
+#dialog .d-text.quiz{color:#b3372f;font-weight:700;}
+#quiz-options{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px;}
+#quiz-options button{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid #d8e0e0;border-radius:10px;background:#fff;padding:10px 14px;font-size:15px;color:#22333a;cursor:pointer;}
+#quiz-options button .opt{flex:none;width:20px;height:20px;border-radius:5px;background:#eef2f2;color:#6b7d84;font-size:11px;font-weight:800;display:grid;place-items:center;}
+#quiz-options button:hover{border-color:#f0a63c;}
+#quiz-options button.sel{border-color:#f0a63c;background:#fdf6df;box-shadow:0 0 0 1px #f0a63c;}
+#quiz-options button.right{border-color:#43c6ac;background:#e6f8f3;}
+#quiz-options button.wrong{border-color:#e2606b;background:#fdecee;}
+#quiz-feedback{font-size:13px;margin:0 0 8px;color:#5b7078;}
+#quiz-feedback.good{color:#1d8a70;}
+#quiz-feedback.bad{color:#b3372f;}
+#dialog .d-actions{display:flex;gap:8px;align-items:center;}
+#dialog .d-actions .spacer{flex:1;}
+#dialog .d-actions button{border:0;cursor:pointer;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;}
+#d-read{background:#dff2ec;color:#1d8a70;}
+#d-xray{background:#e3f2f6;color:#3d8fa8;}
+#d-xray[aria-pressed="true"]{background:#3d8fa8;color:#fff;}
+#d-end{background:#eef2f2;color:#5b7078;}
+#d-next{background:#f0a63c;color:#241a08;}
+#d-next:disabled{background:#e4e7e7;color:#9aa5a5;cursor:not-allowed;}
+
+/* 完成奖励 */
+#reward{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,16,18,.55);pointer-events:auto;}
+#reward .r-card{width:min(420px,calc(100vw - 40px));background:#fbfaf5;border-radius:22px;padding:28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);}
+#reward .r-badge{font-size:56px;}
+#reward h2{margin:8px 0 4px;font-size:22px;color:#22333a;}
+#reward p{margin:0 0 6px;font-size:14px;color:#6b7d84;}
+#reward .r-title{display:inline-block;margin:8px 0 16px;padding:6px 16px;border-radius:999px;background:#fdf3d7;color:#8a6a1f;font-weight:800;}
+#reward button{border:0;cursor:pointer;border-radius:999px;padding:10px 26px;font-size:14px;font-weight:700;background:#f0a63c;color:#241a08;}
+
+@media (max-width:700px){
+  #game-hud{width:180px;top:10px;left:10px;}
+  #mode-switch{left:auto;right:10px;transform:none;top:10px;}
+  #mode-switch button{padding:7px 12px;font-size:12px;}
+  #game-banner{display:none;}
+  #dialog .d-text{font-size:15px;}
+  #key-hints{display:none;}
+}

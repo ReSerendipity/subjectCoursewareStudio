@@ -1,0 +1,50 @@
+/* 总览层：补齐视频工具栏（流程图/透视/大字/帮助）与右栏（交互实验/产量计算） */
+#ov-toolbar{position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:55;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(20,26,28,.82);backdrop-filter:blur(8px);}
+#ov-toolbar button{border:0;cursor:pointer;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:#cfd8da;background:transparent;white-space:nowrap;}
+#ov-toolbar button:hover{background:rgba(255,255,255,.1);}
+#ov-toolbar button[aria-pressed="true"]{background:#f0a63c;color:#241a08;}
+body.game-mode #ov-toolbar,body.game-mode #flow-overlay,body.game-mode #help-overlay{display:none!important;}
+
+.ov-modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(10,16,18,.55);}
+.ov-modal[hidden]{display:none;}
+.ov-card{width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 60px);overflow:auto;background:#fbfaf5;border-radius:18px;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.ov-card h2{margin:0 0 4px;font-size:20px;color:#22333a;}
+.ov-card .sub{margin:0 0 14px;font-size:12px;color:#6b7d84;}
+.ov-card .close{float:right;border:0;cursor:pointer;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;background:#eef2f2;color:#5b7078;}
+
+/* 流程图 */
+#flow-list{display:flex;flex-direction:column;align-items:stretch;gap:0;}
+.flow-node{display:flex;gap:10px;align-items:center;border:1.5px solid #d8e0e0;border-radius:12px;background:#fff;padding:9px 14px;cursor:pointer;text-align:left;}
+.flow-node:hover{border-color:#f0a63c;}
+.flow-node.cur{border-color:#f0a63c;background:#fdf6df;box-shadow:0 0 0 1px #f0a63c;}
+.flow-node .n{flex:none;width:24px;height:24px;border-radius:50%;background:#3d8fa8;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;}
+.flow-node .t{font-size:14px;font-weight:700;color:#22333a;}
+.flow-node .g{margin-left:auto;font-size:11px;color:#6b7d84;}
+.flow-arrow{text-align:center;color:#9aa5a5;font-size:14px;line-height:1.2;padding:2px 0;}
+.flow-loop{margin-top:10px;padding:8px 12px;border-radius:10px;background:#e3f2f6;color:#3d8fa8;font-size:12px;}
+
+/* 帮助 */
+#help-overlay table{width:100%;border-collapse:collapse;font-size:13px;}
+#help-overlay td{padding:6px 8px;border-bottom:1px solid #e6ebeb;color:#22333a;vertical-align:top;}
+#help-overlay td:first-child{width:130px;font-weight:700;color:#3d8fa8;}
+
+/* 右栏新增 sections */
+#exp-readout{display:flex;gap:8px;margin:8px 0;}
+#exp-readout .cell{flex:1;background:#fff;border:1px solid #e0e6e6;border-radius:10px;padding:7px 9px;}
+#exp-readout .cell span{display:block;font-size:11px;color:#6b7d84;}
+#exp-readout .cell strong{font-size:15px;color:#22333a;}
+#exp-readout.bad .cell strong{color:#b3372f;}
+#exp-note{font-size:12px;color:#5b7078;margin:6px 0 0;}
+#yield-out{display:flex;gap:8px;margin-top:8px;}
+#yield-out .cell{flex:1;background:#fff;border:1px solid #e0e6e6;border-radius:10px;padding:7px 9px;}
+#yield-out .cell span{display:block;font-size:11px;color:#6b7d84;}
+#yield-out .cell strong{font-size:16px;color:#1d8a70;}
+
+/* 大字模式 */
+body.big-text #panel .body-text{font-size:18px;line-height:1.8;}
+body.big-text #stage-title{font-size:22px;}
+body.big-text .scene-label{font-size:16px;padding:6px 12px;}
+body.big-text #panel .control-head{font-size:15px;}
+body.big-text .metric strong{font-size:18px;}
+body.big-text #quest-title{font-size:16px;}
+body.big-text #dialog .d-text{font-size:20px;}
