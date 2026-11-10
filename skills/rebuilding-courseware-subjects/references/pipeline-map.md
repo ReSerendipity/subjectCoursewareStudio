@@ -17,7 +17,7 @@ of `output/chemistry-rebuild/`. Copy names, not pedagogy.
 | File | Copy from | What is subject-specific |
 |---|---|---|
 | `baseline.json` | chemistry (41 sha256) | nothing — take it as-is, verify before first write |
-| `build.cjs` | chemistry | esbuild entry list, `<subject>.css` include, app patches (exposure, pixelRatio, fog, env, post, run-row move, template inserts), lesson-data overrides, output path `<学科>样板/高中X.html`, `evidence/manifest.json` |
+| `build.cjs` | chemistry | esbuild entry list, `<subject>.css` include, app patches (exposure, pixelRatio, fog, env, post, run-row move, template inserts), lesson-data overrides, output path `课件/<学段>-<学科>-<课题>.html`, `evidence/manifest.json` |
 | `render-entry.js` | chemistry | post chain: chemistry = SSAO+bloom; Chinese = bloom-only night pipeline. Pick per subject's lighting |
 | `scene.js` | none (write fresh) | `window.buildScene({THREE,root,label,scenario,scene,sun,hemi})` → `{targets,setStage,update}` |
 | kit module (`river-kit.js`, `industrial.js`, …) | none | procedural canvas textures, material set, reusable props, sky/water/environment builders |

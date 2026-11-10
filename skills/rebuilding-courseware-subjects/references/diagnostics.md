@@ -86,7 +86,7 @@ fixes found this way:
 value and *silently succeeds*. After every build:
 
 ```bash
-grep -c "<the new literal you expect>" ../../<学科>样板/高中X.html
+grep -c "<the new literal you expect>" ../../课件/<学段>-<学科>-<课题>.html
 ```
 
 and for camera/scene data, grep the source you edited rather than trusting the diff. When

@@ -11,15 +11,15 @@
 
 发布链的构建、打包、扫描、上传、推送**全部在 GitHub Actions 远端完成**；本地只做三件事：改版本位、落 CHANGELOG、`git tag` + `git push`。本地不执行打包 / 镜像构建 / 发布上传。
 
-> 本仓当前状态：**暂无发布产物，发布链尚未建立（无 CI/无 release）**，判断依据见 §3.1。本节为一旦出现发布产物时的既定根原则，提前固化，避免日后另起一套。
+> 本仓当前状态：**暂无发布产物，发布链尚未建立（无 release）**；CI 已接入（自净化门禁 + 课件冒烟），但质量闸门不走发布链。判断依据见 §3.1。本节为一旦出现发布产物时的既定根原则，提前固化，避免日后另起一套。
 
 ## 1. 版本号规范
 
 - 遵循 **SemVer** `MAJOR.MINOR.PATCH`；预发布用 `-alpha.N` / `-beta.N` / `-rc.N`。
-- **唯一权威版本位**：**无（本仓不产出可分发版本）**。本仓交付物为九个自包含 HTML 课件（`courseware/`，双击 `file://` 即开，无网络、无外部请求、无构建产物依赖），直接入库交付；实测根目录无 `pyproject.toml` / `package.json` / `config.yaml` / `Cargo.toml` / `go.mod` 等版本声明文件（`toolkit/base/package.json` 仅为构建 / 校验工具的依赖清单，无 name / version 字段，不构成版本位）。待定（仓库所有者 + 出现首个可分发产物时选定唯一权威位）。
+- **唯一权威版本位**：**无（本仓不产出可分发版本）**。本仓交付物为 11 个自包含 HTML 课件（`courseware/`，双击 `file://` 即开，无网络、无外部请求、无构建产物依赖），直接入库交付；实测根目录无 `pyproject.toml` / `package.json` / `config.yaml` / `Cargo.toml` / `go.mod` 等版本声明文件（`toolkit/base/package.json` 仅为构建 / 校验工具的依赖清单，无 name / version 字段，不构成版本位）。待定（仓库所有者 + 出现首个可分发产物时选定唯一权威位）。
 - 必须同步的其它版本位：**无**。
 - 版本位漂移校验入口：**当前无**（无版本位即无漂移可钉）。待定（同上触发条件）。
-- 自动化方式：**无 CI/无 release**。`.github/` 仅含 `CODEOWNERS`，无 `.github/workflows/`、无 release-please；`git tag -l` 为空（2026-11-04 实测），无发布基线。若日后建链，release-please 与手动 tag 二选一，并在本节补注哪些位自动、哪些位必须人补。
+- 自动化方式：CI 已接入（`.github/workflows/self-purify.yml` 自净化门禁 + `.github/workflows/courseware-smoke.yml` 课件冒烟），但**无 release/发布 workflow**；无 release-please；`git tag -l` 为空（2026-11-04 实测），无发布基线。若日后建链，release-please 与手动 tag 二选一，并在本节补注哪些位自动、哪些位必须人补。
 
 ## 2. CHANGELOG 管理
 
@@ -36,8 +36,8 @@
 
 判断依据（2026-11-04 实测）：
 
-1. **仓内无可分发制品的构建声明**：交付物为九个自包含 HTML 课件（`courseware/`），直接入库交付、不经打包分发；`toolkit/base/package.json` 仅为构建 / 校验工具的依赖清单（playwright、three），不构建 wheel / 安装包。重建课件需源工作区布局，单独克隆不可直接重建（见根 README「跑起来」节说明）。
-2. **无 CI / 发布 workflow**：无 `.github/workflows/`、无 `release.yml`、无 release-please 配置。
+1. **仓内无可分发制品的构建声明**：交付物为 11 个自包含 HTML 课件（`courseware/`），直接入库交付、不经打包分发；`toolkit/base/package.json` 仅为构建 / 校验工具的依赖清单（playwright、three），不构建 wheel / 安装包。重建课件需源工作区布局，单独克隆不可直接重建（见根 README「跑起来」节说明）。
+2. **无发布 workflow**：`.github/workflows/` 仅有自净化门禁与课件冒烟（`self-purify.yml` / `courseware-smoke.yml`），无 `release.yml`、无 release-please 配置；发布链待需要时再建。
 3. **无 tag**：`git tag -l` 为空，无发布基线。
 4. **质量闸门不走发布链**：各科结构测试与校验脚本（`test.cjs` / `verify.cjs` / `perf.cjs`）加 `docs/验收台账.md` 数据核对，属交付前检查（见 §7），不构成发布门禁。
 
@@ -92,8 +92,8 @@
 | 版本位文件与字段 | 仓内版本声明（`pyproject.toml` / `config.yaml` / `package.json`） | 无（本仓不产出可分发版本；`toolkit/base/package.json` 仅为工具依赖清单，无版本字段） |
 | 其它需同步版本位 | `grep -rn` 版本串 | 无 |
 | 版本一致性校验入口 | `tests/**` 或等效校验脚本 | 各科 `test.cjs` / `verify.cjs` / `perf.cjs` 与 `docs/验收台账.md` |
-| 自动化方式 | `.github/workflows/`（是否有 release-please） | 无 CI/无 release（无 `.github/workflows/`、无 release-please） |
-| 发布 workflow 文件名 | `.github/workflows/` | 无（发布链待需要时再建） |
+| 自动化方式 | `.github/workflows/`（是否有 release-please） | CI 已接入（自净化 + 冒烟），无 release/无 release-please |
+| 发布 workflow 文件名 | `.github/workflows/` | 无发布 workflow（发布链待需要时再建） |
 | 产物形态与标签规则 | 构建 workflow | 无可分发产物（courseware 自包含 HTML 直接入库交付） |
 | 完整性手段 | Release 资产清单 | 无；日后按 `SHA256SUMS.txt`（无 GPG） |
 | 回滚判定阈值 | 运行手册 / 监控 | 无运行服务；课件以归档副本恢复（见 `archive/`） |

@@ -1,6 +1,6 @@
-# Subject-Courseware-Studio — 11 份离线三维课件（高中学段）
+# Subject-Courseware-Studio — 12 份离线三维课件（高中学段）
 
-11 份课件按「化学样板」的画质门槛与验证闸门重建/新建后的**完整交付物 + 生产线 + 证据 + 流程技能**。
+11 份重建/新建课件 + 1 份蛋仔漫游衍生课件（合成氨蛋仔漫游），按「化学样板」的画质门槛与验证闸门重建/新建后的**完整交付物 + 生产线 + 证据 + 流程技能**。
 文件名口径是 `<学段>-<学科>-<课题>.html`：同一门课可以有多份课件，各占自己一节课，
 名字不再靠「高中化学」这种听着像整科的叫法。
 每个课件是一个自包含 HTML：双击即开，无网络、无外部请求、无构建产物依赖。
@@ -11,12 +11,12 @@
 
 | 路径 | 内容 |
 |---|---|
-| `courseware/` | 11 个最终产物：`courseware/高中-化学-合成氨的生产流程.html`、`courseware/高中-语文-赤壁赋.html`、`courseware/高中-数学-一刀切出圆锥曲线.html`、`courseware/高中-英语-定语从句.html`、`courseware/高中-物理-电磁感应.html`、`courseware/高中-生物-光合作用.html`、`courseware/高中-历史-工业革命.html`、`courseware/高中-地理-水循环.html`、`courseware/高中-政治-社会再生产.html`、`courseware/高中-通用技术-闭环控制系统.html`、`courseware/高中-化学-银镜反应.html` |
+| `courseware/` | 12 个最终产物：`courseware/高中-化学-合成氨的生产流程.html`、`courseware/高中-语文-赤壁赋.html`、`courseware/高中-数学-一刀切出圆锥曲线.html`、`courseware/高中-英语-定语从句.html`、`courseware/高中-物理-电磁感应.html`、`courseware/高中-生物-光合作用.html`、`courseware/高中-历史-工业革命.html`、`courseware/高中-地理-水循环.html`、`courseware/高中-政治-社会再生产.html`、`courseware/高中-通用技术-闭环控制系统.html`、`courseware/高中-化学-银镜反应.html`、`courseware/高中-化学-合成氨蛋仔漫游.html` |
 | `archive/first-batch-rejected/` | 初版九件（已被打回的原版），性能 A/B 与前后对照的基线 |
 | `toolkit/base/` | 共享底座：`app.js`、`template.html`、`app.css`、`lesson-data.cjs`、`build.cjs`、`scene-*.js` 与共享测试 |
 | `subjects/<id>/` | 每科生产线：`scene.js`（化学为 `plant.js`/`industrial.js`/`environment.js`）+ 材质 kit + `<id>.css` + `build.cjs` + 结构测试 + `verify.cjs` + `perf.cjs` + 抓取脚本 + 精选证据 |
 | `skills/rebuilding-courseware-subjects/` | 流程技能（SKILL.md、references、各科提示词） |
-| `docs/` | 验收台账、生产流程、教学取舍与已知问题 |
+| `docs/` | 验收台账、生产流程、教学取舍与已知问题、文档索引（[INDEX.md](docs/INDEX.md)） |
 
 ## 状态（数据取自各科 evidence，非手填）
 

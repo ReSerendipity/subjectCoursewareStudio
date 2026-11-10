@@ -9,7 +9,7 @@
 - 共享底座 `toolkit/base/` 与可重跑打包脚本 `toolkit/pack/`
 - 各科生产线 `subjects/<id>/`（scene + 材质 kit + 结构测试 + verify/perf/capture + 精选证据与 JSON 台账）
 - 流程技能 `skills/rebuilding-courseware-subjects/`（SKILL.md、references、六份学科提示词）
-- `docs/`：验收台账、生产流程 12 闸门、教学取舍与已知问题
+- `docs/`：验收台账、生产流程 14 闸门、教学取舍与已知问题
 
 ### Added
 - 第 10 学科 courseware/高中通用技术.html（闭环控制系统 · 恒温水箱）：由 output/scaffold-subject.cjs 一条命令出骨架，结构契约 6/6、功能契约 7/7、后处理一致性门禁通过；读数是一阶热平衡 + 三种控制律的离散积分仿真，可复算
@@ -25,7 +25,9 @@
 - 实测脚本新增开工前检查：检测到外来 headless Chrome 即拒绝起跑（上一轮正是被孤儿进程污染，绝对值整体抬高近一倍）
 
 ### Pending
-- 治理五处同步（§4 表、`desired-state.json`、`governance/README.md` 计数、`GOVERNANCE-EXCLUSIONS.md`、CI 接入）
-- 第 10 学科视觉验收待用户判定；数学、生物产物已变更，此前的「用户通过」绑定按规则自动作废，需重新过眼
-- 学科清单仍分散在 6 个工具里（pack-project / bench-nine-v2 / layout-audit / acceptance-shots / visual-audit / record-verdict），应收成单一注册表——漏改一处不会报错，只会让那一科从某道闸里静默消失
 - 本仓为 private，暂无 `LICENSE`；转公开前按 §11 补 Apache-2.0 全文
+
+### 已完成（本轮核对后关闭）
+- 治理五处同步：CI 已接入（`.github/workflows/self-purify.yml` + `courseware-smoke.yml`），其余四处按治理规范推进
+- 第 10 学科（通用技术）视觉验收：用户已判定通过（2026-11-06，台账 11/11）
+- 学科清单已收成单一注册表（`output/subjects.cjs`），六个工具全部从它派生并自带四边对账（commit 8efc04b）
