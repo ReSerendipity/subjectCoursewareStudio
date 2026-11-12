@@ -11,5 +11,9 @@ subjects/*/chrome-profile-open/
 subjects/*/app.built.js
 
 # 脚手架基线（治理 §2：AGENTS.md 与 local/ 一律不入库）
-/local/
+/local/*
+!/local/agents/
+/local/agents/*
+!/local/agents/GOTCHAS.md
+!/local/agents/REVISION_LOG.md
 AGENTS.md
