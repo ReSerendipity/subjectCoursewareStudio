@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>高中三维课件 · 11 份 · 统一入口</title>
+<style>
+  :root{
+    --ink:#102b43; --muted:#5b7384; --blue:#117bec;
+    --line:rgba(16,43,67,.14); --card:rgba(255,255,255,.86);
+    --glass:linear-gradient(130deg,rgba(244,251,255,.94),rgba(216,232,241,.83));
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+    font-size:16px; color:var(--ink); color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; background:#dce7ed; color:var(--ink);
+    background-image:
+      radial-gradient(1200px 600px at 12% -8%, rgba(17,123,236,.16), transparent 60%),
+      radial-gradient(900px 520px at 92% 4%, rgba(255,255,255,.7), transparent 62%);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px; margin:0 auto; padding:clamp(18px,4vw,46px) clamp(14px,3.2vw,34px) 40px}
+
+  header .kicker{
+    display:inline-flex; align-items:center; gap:8px; font-size:12.5px; letter-spacing:.14em;
+    color:#0b5fb8; background:rgba(17,123,236,.1); border:1px solid rgba(17,123,236,.22);
+    padding:6px 12px; border-radius:999px; text-transform:uppercase;
+  }
+  header h1{
+    margin:16px 0 10px; font-size:clamp(26px,4.6vw,44px); line-height:1.18; letter-spacing:-.01em;
+  }
+  header p.lead{margin:0; max-width:62ch; color:var(--muted); font-size:clamp(14px,1.9vw,16.5px); line-height:1.75}
+  .stats{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .stats span{
+    font-size:12.5px; color:#0f4f86; background:rgba(255,255,255,.72);
+    border:1px solid rgba(16,43,67,.12); padding:6px 11px; border-radius:999px;
+  }
+
+  .how{
+    margin:22px 0 8px; padding:14px 16px; border-radius:14px; border:1px solid var(--line);
+    background:var(--glass); color:#33526b; font-size:13.5px; line-height:1.8;
+  }
+  .how b{color:var(--ink)}
+
+  .grid{
+    display:grid; gap:14px; margin-top:18px;
+    grid-template-columns:repeat(auto-fit,minmax(258px,1fr));
+  }
+  a.card{
+    position:relative; display:flex; flex-direction:column; gap:10px; min-height:176px;
+    padding:18px 18px 16px; border-radius:16px; text-decoration:none; color:inherit;
+    background:var(--card); border:1px solid var(--line);
+    box-shadow:0 10px 30px rgba(16,43,67,.08), 0 1px 0 rgba(255,255,255,.8) inset;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  a.card:hover,a.card:focus-visible{
+    transform:translateY(-3px); border-color:rgba(17,123,236,.38);
+    box-shadow:0 18px 40px rgba(16,43,67,.14), 0 0 0 3px rgba(17,123,236,.12);
+    outline:none;
+  }
+  .card .top{display:flex; align-items:center; gap:8px}
+  .no{
+    width:30px; height:30px; flex:0 0 30px; border-radius:9px; display:grid; place-items:center;
+    font-weight:700; font-size:13px; color:#fff; background:linear-gradient(135deg,#2a92ff,#0b63c9);
+    box-shadow:0 6px 14px rgba(17,123,236,.28);
+  }
+  .chip{font-size:12px; color:#0b5fb8; background:rgba(17,123,236,.1); border-radius:999px; padding:4px 10px}
+  .grade{font-size:12px; color:var(--muted)}
+  .stages{margin-left:auto; font-size:12px; color:var(--muted); white-space:nowrap}
+  .card h2{margin:2px 0 0; font-size:19px; line-height:1.42; letter-spacing:-.005em}
+  .card p{margin:0; color:var(--muted); font-size:13.5px; line-height:1.72; flex:1}
+  .go{
+    display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:#0b5fb8;
+    padding-top:10px; border-top:1px dashed rgba(16,43,67,.14);
+  }
+  .go .arrow{margin-left:auto; transition:transform .18s ease}
+  a.card:hover .go .arrow{transform:translateX(3px)}
+
+  footer{margin-top:28px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:12.8px; line-height:1.9}
+  footer a{color:#0b5fb8; text-decoration:none; border-bottom:1px solid rgba(11,95,184,.32)}
+  footer .fine{color:#6d8494; font-size:12px}
+
+  @media (max-width:560px){
+    .wrap{padding:18px 14px 32px}
+    header h1{margin:14px 0 8px}
+    .grid{grid-template-columns:1fr; gap:12px}
+    a.card{min-height:0; padding:16px}
+    .how{font-size:12.8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    a.card{transition:none}
+    a.card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker">高中 · 三维课件</span>
+    <h1>11 份离线三维课件，从这一页开始</h1>
+    <p class="lead">每份课件都是一个自包含 HTML：双击即开，无网络、无外部请求、无字体下载。建议按 01 → 11 的顺序看一遍，也可以按学科直接跳转。</p>
+    <div class="stats"><span>11 份课件</span><span>10 个学科</span><span>全部 file:// 离线</span><span>每份 7–10 段</span></div>
+  </header>
+
+  <div class="how">
+    <b>怎么用：</b>点卡片进入课件，首屏稍等「正在构建三维课堂…」；拖动旋转、滚轮缩放、右键平移；底部阶段条翻页，右侧是随画面同步的知识面板。
+    <b>建议顺序：</b>化学样板 → 语文/数学 → 英语/物理 → 生物/历史/地理 → 政治/通用技术 → 化学第二课时（银镜反应）。
+  </div>
+
+  <main class="grid">
+
+    <a class="card" href="courseware/高中-化学-合成氨的生产流程.html">
+      <div class="top"><span class="no">01</span><span class="chip">化学</span><span class="grade">高中</span><span class="stages">10 段</span></div>
+      <h2>合成氨的生产流程</h2>
+      <p>从造气、净化到合成塔，看氮气与氢气如何被压成氨，以及为什么要循环。</p>
+      <div class="go">打开课件<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="courseware/高中-语文-赤壁赋.html">
+      <div class="top"><span class="no">02</span><span class="chip">语文</span><span class="grade">高中</span><span class="stages">8 段</span></div>
+      <h2>赤壁赋 · 江上清风</h2>
+      <p>跟着月出、江面与客舟，把「白露横江，水光接天」读成眼前的景。</p>
+      <div class="go">打开课件<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="courseware/高中-数学-一刀切出圆锥曲线.html">
+      <div class="top"><span class="no">03</span><span class="chip">数学</span><span class="grade">高中</span><span class="stages">7 段</span></div>
+      <h2>一刀，切出圆锥曲线</h2>
+      <p>调一调截平面的角度，看圆、椭圆、抛物线、双曲线是怎么被同一个锥面切出来的。</p>
+      <div class="go">打开课件<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="courseware/高中-英语-定语从句.html">
+      <div class="top"><span class="no">04</span><span class="chip">英语</span><span class="grade">高中</span><span class="stages">7 段</span></div>
+      <h2>定语从句 · 句子如何连接</h2>
+      <p>把先行词和关系词放进句子车间，看两个句子怎么接成一句。</p>
+      <div class="go">打开课件<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="courseware/高中-物理-电磁感应.html">
+      <div class="top"><span class="no">05</span><span class="chip">物理</span><span class="grade">高中</span><span class="stages">7 段</span></div>
+      <h2>电磁感应 · 发电机如何工作</h2>
+      <p>转动线圈、看磁通量变化，理解电流是怎么被「转」出来的。</p>
+      <div class="go">打开课件<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="courseware/高中-生物-光合作用.html">
+      <div class="top"><span class="no">06</span><span class="chip">生物</span><span class="grade">高中</span><span class="stages">8 段</span></div>
+      <h2>光合作用 · 叶绿体里的工厂</h2>
+      <p>走进叶绿体，看光反应与暗反应如何接力，把光变成糖。</p>
+      <div class="go">打开课件<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="courseware/高中-历史-工业革命.html">
+      <div class="top"><span class="no">07</span><span class="chip">历史</span><span class="grade">高中</span><span class="stages">8 段</span></div>
+      <h2>工业革命 · 蒸汽改变世界</h2>
+      <p>从煤、蒸汽机到铁路与轮船，看一个动力如何改写城市与世界。</p>
+      <div class="go">打开课件<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="courseware/高中-地理-水循环.html">
+      <div class="top"><span class="no">08</span><span class="chip">地理</span><span class="grade">高中</span><span class="stages">8 段</span></div>
+      <h2>水循环 · 一滴水的旅程</h2>
+      <p>跟随一滴水，走完蒸发、输送、降水、径流与下渗。</p>
+      <div class="go">打开课件<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="courseware/高中-政治-社会再生产.html">
+      <div class="top"><span class="no">09</span><span class="chip">政治</span><span class="grade">高中</span><span class="stages">7 段</span></div>
+      <h2>社会再生产 · 经济如何循环</h2>
+      <p>生产、分配、交换、消费，四个环节如何转成一个闭环。</p>
+      <div class="go">打开课件<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="courseware/高中-通用技术-闭环控制系统.html">
+      <div class="top"><span class="no">10</span><span class="chip">通用技术</span><span class="grade">高中</span><span class="stages">7 段</span></div>
+      <h2>闭环控制系统 · 恒温水箱</h2>
+      <p>设定值、实测值、偏差与执行，看水箱怎样靠反馈自己稳住温度。</p>
+      <div class="go">打开课件<span class="arrow">→</span></div>
+    </a>
+
+    <a class="card" href="courseware/高中-化学-银镜反应.html">
+      <div class="top"><span class="no">11</span><span class="chip">化学</span><span class="grade">高中</span><span class="stages">7 段</span></div>
+      <h2>银镜反应 · 醛基的检验</h2>
+      <p>在实验台上走一遍银氨溶液的配制、水浴与成败形态，看银镜怎么长出来。</p>
+      <div class="go">打开课件<span class="arrow">→</span></div>
+    </a>
+
+  </main>
+
+  <footer>
+    <p>全部课件为自包含单文件 HTML：不依赖 CDN、不发起外部请求、不下载字体；三维场景为教学示意，不是工业装置或实验过程的实测复原。</p>
+    <p><a href="CREDITS.md">素材与许可</a> · <a href="LICENSE">MIT 许可证</a> · <a href="README.md">仓库说明</a></p>
+    <p class="fine">Subject-Courseware-Studio · 11 份课件 · 2026</p>
+  </footer>
+
+</div>
+</body>
+</html>
