@@ -25,8 +25,6 @@ const LIST = [
      没有 review-manifest 的空清单进台账（skill 里记过的「静默进表」事故）。
      产物 课件/高中-化学-银镜反应.html 已构建并通过结构 6/6、功能 7/7，故此刻入表。 */
   { id: 'silver', subject: '化学', topic: '银镜反应', stages: 7, shotDir: '银镜反应' },
-   /* 化学名下第三份：合成氨蛋仔漫游——总览+漫游互动复刻，无初版基线。 */
-   { id: 'eggy', subject: '化学', topic: '合成氨蛋仔漫游', stages: 10 },
 ];
 
 /* 课题 → 文件名短标：去标点与空白，超 10 字截断（完整课题在台账与 <title> 里，不丢信息）。
@@ -63,7 +61,7 @@ const resolve = key => {
    配到合成氨那节课的初版，量了个不相干的东西。 */
 const SAMPLE_BAR = path.join('化学样板', '高中化学.html');
 const ORIGINAL_LABEL = { english: '英文' };
-const NO_ORIGINAL = new Set(['technology', 'silver', 'eggy']);
+const NO_ORIGINAL = new Set(['technology', 'silver']);
 const ORIGINAL = s => (NO_ORIGINAL.has(s.id) ? null : path.join('交付', '高中' + (ORIGINAL_LABEL[s.id] || s.subject) + '.html'));
 
 /* 与仓库台账对账：注册表漂移了要立刻响，而不是让某道闸少跑一科 */
