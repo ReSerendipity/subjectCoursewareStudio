@@ -11,7 +11,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `index.html` | 统一入口页：11 张课件卡片（学段/学科/课题/一句话说明/建议顺序），`file://` 双击即开，无外部依赖 |
+| `index.html` | 统一入口页：11 张课件卡片（学段/学科/课题/一句话说明/建议顺序），支持学科筛选与关键词搜索（`/` 聚焦、`Esc` 清空），`file://` 双击即开，无外部依赖 |
 | `courseware/` | 11 个最终产物：`courseware/高中-化学-合成氨的生产流程.html`、`courseware/高中-语文-赤壁赋.html`、`courseware/高中-数学-一刀切出圆锥曲线.html`、`courseware/高中-英语-定语从句.html`、`courseware/高中-物理-电磁感应.html`、`courseware/高中-生物-光合作用.html`、`courseware/高中-历史-工业革命.html`、`courseware/高中-地理-水循环.html`、`courseware/高中-政治-社会再生产.html`、`courseware/高中-通用技术-闭环控制系统.html`、`courseware/高中-化学-银镜反应.html` |
 | `LICENSE` / `CREDITS.md` | MIT（覆盖本仓代码）+ 第三方组件/字体/素材逐项署名（见 [CREDITS.md](CREDITS.md)） |
 | `archive/first-batch-rejected/` | 初版九件（已被打回的原版），性能 A/B 与前后对照的基线 |

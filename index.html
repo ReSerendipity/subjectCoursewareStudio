@@ -48,6 +48,28 @@
     display:grid; gap:14px; margin-top:18px;
     grid-template-columns:repeat(auto-fit,minmax(258px,1fr));
   }
+  a.card[hidden]{display:none}
+  .toolbar{
+    margin-top:16px; padding:12px 14px; border-radius:14px; border:1px solid var(--line);
+    background:rgba(255,255,255,.78); display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+  }
+  .toolbar input{
+    flex:1 1 240px; min-width:0; font:inherit; font-size:14px; color:var(--ink);
+    padding:10px 12px; border-radius:10px; border:1px solid rgba(16,43,67,.2); background:#fff;
+  }
+  .toolbar input:focus{outline:none; border-color:rgba(17,123,236,.55); box-shadow:0 0 0 3px rgba(17,123,236,.12)}
+  .chips{display:flex; flex-wrap:wrap; gap:6px}
+  .chips button{
+    font:inherit; font-size:12.5px; color:#0b5fb8; background:rgba(17,123,236,.08);
+    border:1px solid rgba(17,123,236,.2); border-radius:999px; padding:6px 11px; cursor:pointer;
+  }
+  .chips button[aria-pressed="true"]{background:#117bec; color:#fff; border-color:#117bec}
+  .chips button:focus-visible{outline:2px solid rgba(17,123,236,.45); outline-offset:2px}
+  .count{font-size:12.5px; color:var(--muted); white-space:nowrap}
+  .empty{
+    margin:18px 0 0; padding:20px; border:1px dashed rgba(16,43,67,.22); border-radius:14px;
+    color:var(--muted); text-align:center; background:rgba(255,255,255,.6);
+  }
   a.card{
     position:relative; display:flex; flex-direction:column; gap:10px; min-height:176px;
     padding:18px 18px 16px; border-radius:16px; text-decoration:none; color:inherit;
@@ -109,6 +131,14 @@
     <b>怎么用：</b>点卡片进入课件，首屏稍等「正在构建三维课堂…」；拖动旋转、滚轮缩放、右键平移；底部阶段条翻页，右侧是随画面同步的知识面板。
     <b>建议顺序：</b>化学样板 → 语文/数学 → 英语/物理 → 生物/历史/地理 → 政治/通用技术 → 化学第二课时（银镜反应）。
   </div>
+
+  <div class="toolbar" role="search" aria-label="筛选课件">
+    <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">搜索课件</label>
+    <input id="q" type="search" placeholder="搜索学科、课题或关键词（按 / 聚焦，Esc 清空）" autocomplete="off">
+    <div class="chips" id="chips" aria-label="按学科筛选"></div>
+    <span class="count" id="count" aria-live="polite">显示 11 / 11 份</span>
+  </div>
+  <p class="empty" id="empty" hidden>没有匹配的课件。换个关键词，或点「全部」恢复。</p>
 
   <main class="grid">
 
@@ -198,5 +228,58 @@
   </footer>
 
 </div>
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.grid a.card'));
+  var input = document.getElementById('q');
+  var chips = document.getElementById('chips');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var active = '全部';
+
+  cards.forEach(function(card){
+    card.setAttribute('data-search', card.textContent.replace(/\s+/g, ' ').toLowerCase());
+  });
+
+  var subjects = ['全部'];
+  cards.forEach(function(card){
+    var subject = card.querySelector('.chip').textContent.trim();
+    if (subjects.indexOf(subject) < 0) subjects.push(subject);
+  });
+
+  function apply(){
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var subject = card.querySelector('.chip').textContent.trim();
+      var ok = (active === '全部' || subject === active) && (!q || card.getAttribute('data-search').indexOf(q) >= 0);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = '显示 ' + shown + ' / ' + cards.length + ' 份';
+    empty.hidden = shown > 0;
+    Array.prototype.forEach.call(chips.children, function(btn){
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-subject') === active ? 'true' : 'false');
+    });
+  }
+
+  subjects.forEach(function(subject){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = subject;
+    btn.setAttribute('data-subject', subject);
+    btn.setAttribute('aria-pressed', subject === active ? 'true' : 'false');
+    btn.addEventListener('click', function(){ active = subject; apply(); });
+    chips.appendChild(btn);
+  });
+
+  input.addEventListener('input', apply);
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && document.activeElement !== input){ e.preventDefault(); input.focus(); }
+    if (e.key === 'Escape' && document.activeElement === input){ input.value = ''; apply(); input.blur(); }
+  });
+  apply();
+})();
+</script>
 </body>
 </html>

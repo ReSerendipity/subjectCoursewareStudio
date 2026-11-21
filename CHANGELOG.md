@@ -5,6 +5,7 @@
 ## [Unreleased]
 
 ### Added
+- 入口页 `index.html` 增加学科筛选、关键词搜索与空态：`/` 聚焦搜索、`Esc` 清空，显示「显示 n / 11 份」；附 `toolkit/base/index-entry.test.cjs` 静态契约（11 卡/10 学科/零外链）
 - 各科最终课件 `courseware/`（离线单文件，0.76–0.84 MiB/件）与初版归档 `archive/first-batch-rejected/`
 - 共享底座 `toolkit/base/` 与可重跑打包脚本 `toolkit/pack/`
 - 各科生产线 `subjects/<id>/`（scene + 材质 kit + 结构测试 + verify/perf/capture + 精选证据与 JSON 台账）
