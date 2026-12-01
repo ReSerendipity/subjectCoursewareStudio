@@ -1,5 +1,5 @@
 'use strict';
-// index.html 入口页的静态契约：11 张卡、链接可达、筛选控件齐全、零外部请求。
+// index.html 入口页的静态契约：12 张卡、链接可达、筛选控件齐全、零外部请求。
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -8,9 +8,9 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const HTML = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
-test('index.html: 11 张课件卡，href 指向真实文件', () => {
+test('index.html: 12 张课件卡，href 指向真实文件', () => {
   const hrefs = [...HTML.matchAll(/<a class="card" href="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(hrefs.length, 11);
+  assert.equal(hrefs.length, 12);
   for (const href of hrefs) {
     assert.ok(fs.existsSync(path.join(ROOT, href)), '课件不存在: ' + href);
   }

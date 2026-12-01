@@ -37,7 +37,7 @@ reduce fidelity. Every gate below exists to prevent one of those findings.
 | `化学样板/高中化学.html` | accepted quality bar — **read-only** |
 | `<学科>样板/高中X.html` | **旧口径，已废**：交付物现在统一落在 `课件/<学段>-<学科>-<课题>.html` |
 | `课件/高中-<学科>-<课题>.html` | this subject's deliverable; a subject may hold several lessons (化学 has 合成氨 and 银镜反应), so the topic is part of the file name |
-| `output/subjects.cjs` | 唯一清单：`ARTIFACT()` / `ARTIFACT_NAME()` / `ORIGINAL()` 在此派生路径，工具不许自己拼 `高中<学科>` |
+| `toolkit/bench/subjects.cjs` | 唯一清单：`ARTIFACT()` / `ARTIFACT_NAME()` / `ORIGINAL()` 在此派生路径，工具不许自己拼 `高中<学科>` |
 | `output/build/` | shared base app: `app.js`, `template.html`, `app.css`, `lesson-data.cjs`, `build.cjs`, three.js + playwright in `node_modules` |
 | `output/chemistry-rebuild/` | machinery to copy: `build.cjs`, `render-entry.js`, `capture.cjs`, `serve.cjs`, `verify.cjs`, `perf.cjs`, `*.test.cjs`, `baseline.json`, `refine.css` |
 | `output/<subject>-rebuild/` | your working dir (scene, kit, css, evidence) |
@@ -159,9 +159,9 @@ template — check them before trusting a skeleton:
    `manifest.cjs` that derives everything (sha/bytes from the artifact, tests by actually
    running `node --test`, evidence by listing the dir) and refuses to generate when a test
    fails; `technology-rebuild/manifest.cjs` is the reference copy.
-6. **One registry, and it self-audits.** `output/subjects.cjs` is now the only subject list;
+6. **One registry, and it self-audits.** `toolkit/bench/subjects.cjs` is now the only subject list;
    pack-project, bench, layout-audit, acceptance-shots, visual-audit and record-verdict all
-   derive from it. Run `node output/subjects.cjs` to reconcile four sides at once
+   derive from it. Run `node toolkit/bench/subjects.cjs` to reconcile four sides at once
    (registry = repo ledger = artifact dirs = production dirs). Proved by negative control:
    inserting a fake subject fails three independent checks and exits 1. Adding a subject is
    now one line here plus `scaffold-subject.cjs`.

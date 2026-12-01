@@ -1,0 +1,7 @@
+{
+  "command": "node subjects/lenz/build.cjs",
+  "runs": 2,
+  "sha256": "bab84274f049e01eb585ca647aa12fe83f19e5b5145559e609cb4fbe927811ec",
+  "identical": true,
+  "bytes": 782629
+}

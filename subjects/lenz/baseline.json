@@ -1,0 +1,86 @@
+{
+  "head": "107d28f4ccc2136bd290cbe1e31dd4200984297f",
+  "description": "本次新课件开工前的只读产物与历史初版哈希；verify 开工和收口各校验一次。",
+  "entries": [
+    {
+      "file": "archive/first-batch-rejected/高中化学.html",
+      "sha256": "8310b5fc554490894e1931597cd904593e31b5040d5f641d53ad79354103dd62"
+    },
+    {
+      "file": "archive/first-batch-rejected/高中历史.html",
+      "sha256": "0b539d7edaf361a36f8d31bf6dccc48b376b74cfa605d8bc8a9c9e768c5b25d2"
+    },
+    {
+      "file": "archive/first-batch-rejected/高中地理.html",
+      "sha256": "af29f76a9c9bc534610e93df3f49f43e2a89776160b8f8e023465305529d51c5"
+    },
+    {
+      "file": "archive/first-batch-rejected/高中政治.html",
+      "sha256": "4806c7b30f552494b6daf2530e63924a69510e80929c41c9f2f4c941c89d85ef"
+    },
+    {
+      "file": "archive/first-batch-rejected/高中数学.html",
+      "sha256": "d786ec5f3e9ff787cec0b942c81556a846e8900923b4ca7a7d479f99ec5aeffe"
+    },
+    {
+      "file": "archive/first-batch-rejected/高中物理.html",
+      "sha256": "e7a27d51e5975d8cfb90607cb7c6ee0cc2dc1cbeded1e8c2e9c05339a4f0d2c2"
+    },
+    {
+      "file": "archive/first-batch-rejected/高中生物.html",
+      "sha256": "cd60a6edc5c6f23cb750b92cfb6e5e2bf631dd6d9366072924b5c6e8948a606d"
+    },
+    {
+      "file": "archive/first-batch-rejected/高中英文.html",
+      "sha256": "c06dd5bb5d8cbfef33f6240135646a47e645d5dd929f259d78df6b16359ec31a"
+    },
+    {
+      "file": "archive/first-batch-rejected/高中语文.html",
+      "sha256": "e7eddcf437b86fcaa45e75220e24497ddd8c2c1bf89099dc9bf9b4907965e8c3"
+    },
+    {
+      "file": "courseware/高中-化学-合成氨的生产流程.html",
+      "sha256": "80cd6ef4a3eedab8190a01660ccc115dc469967185719a7eceac93e2999a4d16"
+    },
+    {
+      "file": "courseware/高中-化学-银镜反应.html",
+      "sha256": "a651c8ac9d44c2aeab45c770aab9d4abffe2aa5c948f88b1c52fef0b462ad26b"
+    },
+    {
+      "file": "courseware/高中-历史-工业革命.html",
+      "sha256": "022b9178e9c2389cfe704871f20e4cc0781c9057cfe3f9c3fb93c77358b6101c"
+    },
+    {
+      "file": "courseware/高中-地理-水循环.html",
+      "sha256": "752b8314cddd1c2160722cc3731c2ccc670dbc9841bc63c79625d46fef6ab04e"
+    },
+    {
+      "file": "courseware/高中-政治-社会再生产.html",
+      "sha256": "d521e7b612806efc8228e3b925f174ade5087b374b8d795a580f2adacbc3417d"
+    },
+    {
+      "file": "courseware/高中-数学-一刀切出圆锥曲线.html",
+      "sha256": "7be0799cd115a5e54576bafd4f1283e480d08aef3b71e49df09175e6da9d6f74"
+    },
+    {
+      "file": "courseware/高中-物理-电磁感应.html",
+      "sha256": "202a696de7e0c779d6eab89d2b6e2943ba60515dbb510d85f0fcb16ad98f0de6"
+    },
+    {
+      "file": "courseware/高中-生物-光合作用.html",
+      "sha256": "b7546efedd8f0852d1b1681e27bf19c30ceea599239a06f327ac723e22f52447"
+    },
+    {
+      "file": "courseware/高中-英语-定语从句.html",
+      "sha256": "431efc35841ec697b2c315a1430513efd4e7ef285b5e03c61ac230e73884edde"
+    },
+    {
+      "file": "courseware/高中-语文-赤壁赋.html",
+      "sha256": "f7aaf25f5ef1c89f7aa37489870dc01bbf13d07a6f345c36d1d08de171a9bf8f"
+    },
+    {
+      "file": "courseware/高中-通用技术-闭环控制系统.html",
+      "sha256": "9016d5674b9772d0dbda16b56cc4cb45d9986c38f41513c7ad3fe6722fcc35d2"
+    }
+  ]
+}

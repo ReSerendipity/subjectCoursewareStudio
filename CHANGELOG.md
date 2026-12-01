@@ -11,8 +11,6 @@
 - 各科生产线 `subjects/<id>/`（scene + 材质 kit + 结构测试 + verify/perf/capture + 精选证据与 JSON 台账）
 - 流程技能 `skills/rebuilding-courseware-subjects/`（SKILL.md、references、六份学科提示词）
 - `docs/`：验收台账、生产流程 14 闸门、教学取舍与已知问题
-
-### Added
 - 第 10 学科 courseware/高中通用技术.html（闭环控制系统 · 恒温水箱）：由 output/scaffold-subject.cjs 一条命令出骨架，结构契约 6/6、功能契约 7/7、后处理一致性门禁通过；读数是一阶热平衡 + 三种控制律的离散积分仿真，可复算
 - 真机安卓核验工装 toolkit/bench/android-device-audit.cjs 与 android-serve-device.cjs（adb + gfxinfo + 截图指纹双向闸；该设备浏览器无 DevTools socket，证据通道按退路口径标注）
 - 画面归因四件 acceptance-probe-band/lights/bisect/blackmap.cjs、拼图内联出图 gallery-inline.cjs + png-encode.cjs、原件哈希护栏刷新器 refresh-protected.cjs
@@ -31,4 +29,4 @@
 ### 已完成（本轮核对后关闭）
 - 治理五处同步：CI 已接入（`.github/workflows/self-purify.yml` + `courseware-smoke.yml`），其余四处按治理规范推进
 - 第 10 学科（通用技术）视觉验收：用户已判定通过（2026-11-06，台账 11/11）
-- 学科清单已收成单一注册表（`output/subjects.cjs`），六个工具全部从它派生并自带四边对账（commit 8efc04b）
+- 学科清单已收成单一注册表（源工作区路径 `output/subjects.cjs`，打包后现址 `toolkit/bench/subjects.cjs`），六个工具全部从它派生并自带四边对账（commit 8efc04b）

@@ -1,0 +1,282 @@
+{
+  "id": "lenz",
+  "deliverable": "courseware/高中-物理-楞次定律.html",
+  "bytes": 782629,
+  "sha256": "bab84274f049e01eb585ca647aa12fe83f19e5b5145559e609cb4fbe927811ec",
+  "built": "2026-11-28T16:57:18.323Z",
+  "topic": "楞次定律 · 阻碍的变化",
+  "stages": 7,
+  "signatureElement": "磁体—多匝线圈—检流计联动；指针、箭头和面板读数共用同一 evaluate。",
+  "structural": {
+    "pass": 8,
+    "total": 8,
+    "command": "node --test lenz.test.cjs"
+  },
+  "functional": {
+    "offline": true,
+    "file": "courseware/高中-物理-楞次定律.html",
+    "bytes": 782629,
+    "sha256": "bab84274f049e01eb585ca647aa12fe83f19e5b5145559e609cb4fbe927811ec",
+    "externalRequests": 0,
+    "externalByContext": {
+      "desktop": 0,
+      "mobile": 0,
+      "audio": 0
+    },
+    "errors": [],
+    "stages": 7,
+    "labelCountsPerStage": [
+      4,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "controlsChecked": 11,
+    "controlKeysChecked": [
+      "pole",
+      "resistance",
+      "speed",
+      "turns"
+    ],
+    "mobile": {
+      "noSideScroll": true,
+      "metricCount": 4,
+      "metricsInsideViewport": true
+    },
+    "playback": {
+      "toggles": true,
+      "advancedWhilePlaying": true,
+      "frozenWhilePaused": null
+    },
+    "resetRestoresControls": true,
+    "audio": {
+      "osc": 4,
+      "ctxCreated": 1,
+      "allRunning": true
+    },
+    "baseline": {
+      "before": 20,
+      "after": 20,
+      "unchanged": true
+    },
+    "functionalContract": "8/8",
+    "visualAcceptance": "pending-user-review"
+  },
+  "performance": {
+    "method": "同会话 ABBA 4 轮；1440×1080；每文件 2×60 rAF；冻结固定时间戳 rAF + 46 帧 gl.finish（6 预热）",
+    "baselineRole": "已验收化学·合成氨的生产流程",
+    "old": {
+      "medianLiveMs": 41.7,
+      "medianFrozenMs": 40.5,
+      "cost": {
+        "meshes": 733,
+        "triangles": 676858
+      },
+      "medianMs": 41.7
+    },
+    "new": {
+      "medianLiveMs": 16.7,
+      "medianFrozenMs": 12.2,
+      "cost": {
+        "meshes": 468,
+        "triangles": 134558
+      },
+      "medianMs": 16.7
+    },
+    "buildSha": "bab84274f049e01eb585ca647aa12fe83f19e5b5145559e609cb4fbe927811ec"
+  },
+  "postChain": {
+    "ok": true,
+    "init": [
+      {
+        "kind": "Render",
+        "w": null,
+        "h": null,
+        "ratio": null
+      },
+      {
+        "kind": "SSAO",
+        "w": 864,
+        "h": 648,
+        "ratio": 0.6
+      },
+      {
+        "kind": "Bloom",
+        "w": 1440,
+        "h": 1080,
+        "ratio": 1
+      },
+      {
+        "kind": "Output",
+        "w": null,
+        "h": null,
+        "ratio": null
+      }
+    ],
+    "after": [
+      {
+        "kind": "Render",
+        "w": null,
+        "h": null,
+        "ratio": null
+      },
+      {
+        "kind": "SSAO",
+        "w": 864,
+        "h": 648,
+        "ratio": 0.6
+      },
+      {
+        "kind": "Bloom",
+        "w": 1440,
+        "h": 1080,
+        "ratio": 1
+      },
+      {
+        "kind": "Output",
+        "w": null,
+        "h": null,
+        "ratio": null
+      }
+    ]
+  },
+  "densityPasses": [
+    {
+      "tag": "pass-0",
+      "artifact": "lenz-pass-0.html",
+      "artifactSha256": "1e16c2c86e74c56e96f7eda7aff5a6f64e2b1182b66bc6255bd9670000f13cd0",
+      "screenshot": "density-pass-0.png",
+      "medianEdgePct": 13.2,
+      "chemistryRefPct": 34.7,
+      "pctOfChemistry": 38,
+      "source": "Playwright 真实 overview PNG；可见区 x<64%；step=3；相邻灰阶差>18"
+    },
+    {
+      "tag": "pass-1",
+      "artifact": "lenz-pass-1.html",
+      "artifactSha256": "d6e29cd95c67604d5cbb9120facecd2adabf17f8ff167808828a2b204f4c8849",
+      "screenshot": "density-pass-1.png",
+      "medianEdgePct": 15.3,
+      "chemistryRefPct": 34.7,
+      "pctOfChemistry": 44.1,
+      "source": "Playwright 真实 overview PNG；可见区 x<64%；step=3；相邻灰阶差>18"
+    },
+    {
+      "tag": "pass-2",
+      "artifact": "lenz-pass-2.html",
+      "artifactSha256": "bab84274f049e01eb585ca647aa12fe83f19e5b5145559e609cb4fbe927811ec",
+      "screenshot": "density-pass-2.png",
+      "medianEdgePct": 21.4,
+      "chemistryRefPct": 34.7,
+      "pctOfChemistry": 61.7,
+      "source": "Playwright 真实 overview PNG；可见区 x<64%；step=3；相邻灰阶差>18"
+    }
+  ],
+  "baselineGuard": {
+    "files": 20,
+    "unchanged": true
+  },
+  "evidence": [
+    {
+      "file": "build-reproducibility.json",
+      "sha256": "c5cb4874c20e5b21e32b5fa20cbd7459a33cc4a1cb4829287ce592794a001826"
+    },
+    {
+      "file": "contact-sheet.png",
+      "sha256": "79cf9fc62901ff4e02d2c6da5df7f9886d8f2f72c11acf089b1adeae8d419983"
+    },
+    {
+      "file": "density-pass-0.png",
+      "sha256": "7e6126eac1eee2142432440b48b9582264e9143d24e38fe4242d34974f818bf1"
+    },
+    {
+      "file": "density-pass-1.png",
+      "sha256": "286b1a0c836f88069ef209452b80790d87bc6900e9e51f059e1013d9c0936e22"
+    },
+    {
+      "file": "density-pass-2.png",
+      "sha256": "333d231737f2b91783d956da205f361c1b0653de6b47024fcda05f89ba8af2e2"
+    },
+    {
+      "file": "density-passes.json",
+      "sha256": "f6c726537d6859b66c0e777daa5134477baf6f27632f0cd3a49699fbe855cb36"
+    },
+    {
+      "file": "final-mobile.png",
+      "sha256": "49e34fdb29b9df6c220ea57103e06ad4b752693d89e1e6827da3427fe4f1a063"
+    },
+    {
+      "file": "final-overview.png",
+      "sha256": "143745b8b6361c329924067b4ccb57c2de1752e9ce62a68bf3e34c75c9a1f3dd"
+    },
+    {
+      "file": "final-stage-0.png",
+      "sha256": "50de58594a0e8798a5367d4429afc9aab64e6566f253f3647c62c73ce137136f"
+    },
+    {
+      "file": "final-stage-1.png",
+      "sha256": "80e4345a484e8ff7084269963925f55de9ce49d3a519203e849cfd72e84ad683"
+    },
+    {
+      "file": "final-stage-2.png",
+      "sha256": "2f2ecdb40fded117ec96b087e6289d15221748980e3f43955de23eb352b99457"
+    },
+    {
+      "file": "final-stage-3.png",
+      "sha256": "9755ef872b8c03ebd1e9b1c25b85cd1345496e2c236fce264a79d58217e3fe79"
+    },
+    {
+      "file": "final-stage-4.png",
+      "sha256": "7de2bfb9935f4e3056a69ab20fa59adb23f68008cbb280b77dc3931ff55a2766"
+    },
+    {
+      "file": "final-stage-5.png",
+      "sha256": "d5f9e7d0758582b3ee7ffb00a0c0eb47b427d8b7b7cd3f3a02bcb85465eee3e9"
+    },
+    {
+      "file": "final-stage-6.png",
+      "sha256": "bf951848964a758376ed297fac2df722f7c306c08b3e17d52e8277cf521bd66e"
+    },
+    {
+      "file": "functional-verification.json",
+      "sha256": "5cb76aeeb84f0017b8f690d95fb39b71e35cf95eb1fab72f053191cb16424fad"
+    },
+    {
+      "file": "manifest.json",
+      "sha256": "1cb190c5504775108ba066156162aca38364ffa623efcc39480d392f4cf5ac49"
+    },
+    {
+      "file": "performance-comparison.json",
+      "sha256": "e2a2911ab6c39fbfd14c25b4028b3169e2a86c58e70a109e56d2a7f9f7d11d5c"
+    },
+    {
+      "file": "post-chain-audit.json",
+      "sha256": "cdcb8c2f5c0230274d5c9daa5f9e792dc68df6351ef70d17f43d0834bca3c141"
+    },
+    {
+      "file": "verified-mobile.png",
+      "sha256": "53d84b662a411a82716f7c9ce1955ee9070c6cdb7c61e0e21acf3ff300916e40"
+    }
+  ],
+  "knownLimits": [
+    "装置为教学示意：磁体、线圈与检流计不对应具体型号；磁场线只表达方向，不按真实磁力线密度绘制。",
+    "模型采用准稳态 ε = −N·dΦ/dt 与 I = ε/R，忽略自感、漏磁、磁体边缘场和回路分布参数。",
+    "画面丰富度三轮实测：pass-0 13.2% → pass-1 15.3% → pass-2 21.4%；最后一轮为化学参照的 61.7%。该指标只度量可见区细节密度，不等于审美或视觉验收。",
+    "移动端 390×844 的 DOM 溢出、字号与读数可见性已验证；触控 orbit/双指缩放的像素级回归未做。",
+    "音效默认关闭；功能验证只证明 Web Audio 真实发声与 running 状态，不证明教室环境中的可听度。",
+    "视觉结论仍为待用户验收；功能、结构、离线与性能通过不能替代画面验收。"
+  ],
+  "visualAcceptance": {
+    "verdict": "待判",
+    "by": "agent",
+    "at": "2026-11-28T16:57:19.049Z",
+    "artifactSha": "bab84274f049e01eb585ca647aa12fe83f19e5b5145559e609cb4fbe927811ec",
+    "framesJudged": 0,
+    "judgedVia": "尚未由用户逐帧验收",
+    "note": "等待用户打开 courseware/高中-物理-楞次定律.html 或 evidence/contact-sheet.png 判定"
+  },
+  "status": "awaiting-visual-acceptance"
+}

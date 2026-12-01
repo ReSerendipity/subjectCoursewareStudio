@@ -1,0 +1,53 @@
+{
+  "offline": true,
+  "file": "courseware/高中-物理-楞次定律.html",
+  "bytes": 782629,
+  "sha256": "bab84274f049e01eb585ca647aa12fe83f19e5b5145559e609cb4fbe927811ec",
+  "externalRequests": 0,
+  "externalByContext": {
+    "desktop": 0,
+    "mobile": 0,
+    "audio": 0
+  },
+  "errors": [],
+  "stages": 7,
+  "labelCountsPerStage": [
+    4,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+  ],
+  "controlsChecked": 11,
+  "controlKeysChecked": [
+    "pole",
+    "resistance",
+    "speed",
+    "turns"
+  ],
+  "mobile": {
+    "noSideScroll": true,
+    "metricCount": 4,
+    "metricsInsideViewport": true
+  },
+  "playback": {
+    "toggles": true,
+    "advancedWhilePlaying": true,
+    "frozenWhilePaused": null
+  },
+  "resetRestoresControls": true,
+  "audio": {
+    "osc": 4,
+    "ctxCreated": 1,
+    "allRunning": true
+  },
+  "baseline": {
+    "before": 20,
+    "after": 20,
+    "unchanged": true
+  },
+  "functionalContract": "8/8",
+  "visualAcceptance": "pending-user-review"
+}

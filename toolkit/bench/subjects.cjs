@@ -8,6 +8,8 @@
 const fs = require('node:fs'), path = require('node:path');
 
 const LEVEL = '高中';
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const IN_REPO = fs.existsSync(path.join(REPO_ROOT, 'courseware'));
 const LIST = [
   { id: 'chemistry', subject: '化学', topic: '合成氨的生产流程', stages: 10 },
   { id: 'chinese', subject: '语文', topic: '赤壁赋', stages: 8 },
@@ -16,6 +18,7 @@ const LIST = [
      交付/高中英文.html 原件仍按原名被 baseline.json 与各科 protected.json 按路径索引（只读纪律）。 */
   { id: 'english', subject: '英语', topic: '定语从句', stages: 7 },
   { id: 'physics', subject: '物理', topic: '电磁感应', stages: 7 },
+  { id: 'lenz', subject: '物理', topic: '楞次定律', stages: 7, shotDir: '楞次定律' },
   { id: 'biology', subject: '生物', topic: '光合作用', stages: 8 },
   { id: 'history', subject: '历史', topic: '工业革命', stages: 8 },
   { id: 'geography', subject: '地理', topic: '水循环', stages: 8 },
@@ -35,7 +38,7 @@ for (const s of LIST) { s.level = LEVEL; s.slug = slugOf(s.topic); s.cn = s.subj
 const byId = new Map(LIST.map(s => [s.id, s]));
 const bySubjectTopic = new Map(LIST.map(s => [s.subject + '/' + s.topic, s]));
 const label = s => s.subject + '·' + s.topic;
-const DELIVERY_DIR = '课件';                                  // <会话根>/课件/<学段>-<学科>-<课题>.html
+const DELIVERY_DIR = IN_REPO ? 'courseware' : '课件';
 const ARTIFACT_NAME = s => { const e = typeof s === 'string' ? resolve(s) : s; return e.level + '-' + e.subject + '-' + e.slug + '.html'; };
 const ARTIFACT = s => path.join(DELIVERY_DIR, ARTIFACT_NAME(s));
 /* 页内 HUD 与 <title> 的前缀（高中化学 / 高中英语）：真机就绪判据读的是屏幕上的这块文字，
@@ -59,10 +62,10 @@ const resolve = key => {
    与 化学样板/高中化学.html（质量基准，多科护栏把它列在守护名单里）。
    无初版的条目（第 10 科与化学专题）必须显式返回 null——按学科名去拼路径会让银镜反应
    配到合成氨那节课的初版，量了个不相干的东西。 */
-const SAMPLE_BAR = path.join('化学样板', '高中化学.html');
+const SAMPLE_BAR = IN_REPO ? path.join('courseware', '高中-化学-合成氨的生产流程.html') : path.join('化学样板', '高中化学.html');
 const ORIGINAL_LABEL = { english: '英文' };
-const NO_ORIGINAL = new Set(['technology', 'silver']);
-const ORIGINAL = s => (NO_ORIGINAL.has(s.id) ? null : path.join('交付', '高中' + (ORIGINAL_LABEL[s.id] || s.subject) + '.html'));
+const NO_ORIGINAL = new Set(['technology', 'silver', 'lenz']);
+const ORIGINAL = s => (NO_ORIGINAL.has(s.id) ? null : path.join(IN_REPO ? 'archive/first-batch-rejected' : '交付', '高中' + (ORIGINAL_LABEL[s.id] || s.subject) + '.html'));
 
 /* 与仓库台账对账：注册表漂移了要立刻响，而不是让某道闸少跑一科 */
 function checkAgainstLedger(ledgerPath) {
@@ -84,15 +87,16 @@ module.exports = { LIST, byId, bySubjectTopic, ids, count, ARTIFACT, ARTIFACT_NA
 /* 直接运行时做四边对账：注册表 ↔ 仓库台账 ↔ 课件目录 ↔ 生产线目录，再加两条迁移残留检查。
    任何一边漂了都算失败——这比「某道闸少跑一科」好查得多。 */
 if (require.main === module) {
-  const repo = process.env.COURSEWARE_REPO || path.resolve(__dirname, '..', '..', '..', '..', '..', 'APP', 'repository', 'Subject-Courseware-Studio');
-  const sessionRoot = path.resolve(__dirname, '..');
+  const repo = process.env.COURSEWARE_REPO || (IN_REPO ? REPO_ROOT : path.resolve(__dirname, '..', '..', '..', '..', '..', 'APP', 'repository', 'Subject-Courseware-Studio'));
+  const sessionRoot = IN_REPO ? repo : path.resolve(__dirname, '..');
+  const productionRoot = IN_REPO ? path.join(repo, 'subjects') : __dirname;
   const bad = [];
   const led = checkAgainstLedger(path.join(repo, 'docs', 'ledger.json'));
   if (!led.ok) bad.push('注册表与台账不一致：' + JSON.stringify(led));
   for (const s of LIST) {
     const art = path.join(sessionRoot, ARTIFACT(s));
     if (!fs.existsSync(art)) bad.push(label(s) + ' 产物缺失：' + art);
-    if (!fs.existsSync(path.join(__dirname, s.id + '-rebuild'))) bad.push(label(s) + ' 生产线目录缺失：' + s.id + '-rebuild');
+    if (!fs.existsSync(path.join(productionRoot, s.id))) bad.push(label(s) + ' 生产线目录缺失：' + path.join(productionRoot, s.id));
   }
   const deliveryRoot = path.join(sessionRoot, DELIVERY_DIR);
   if (fs.existsSync(deliveryRoot)) {

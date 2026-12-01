@@ -4,7 +4,7 @@
    名字由注册表派生，注册表里的课题又必须能在产物 <title> 里找到，两边漂了就 exit 1。 */
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const REG = require('./subjects.cjs');
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', '..');
 const strip = s => String(s).replace(/[，。：；、·—…！？\s]/g, '');
 const bad = [], notes = [];
 

@@ -1,0 +1,10 @@
+:root{--lenz-copper:#b86f32;--lenz-teal:#168c88;--lenz-red:#bd3f43;--lenz-blue:#326da8}
+.metric strong{color:#164f63}
+.metric:nth-child(4) strong{color:var(--lenz-teal)}
+.control input[type=range]{accent-color:var(--lenz-copper)}
+.formula{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.scene-label{box-shadow:0 5px 18px rgba(22,54,66,.18)}
+.scene-label.detail{font-size:11px;opacity:.92}
+#feedback.good{border-left-color:var(--lenz-teal)}
+.legend-row i{box-shadow:0 0 0 3px rgba(255,255,255,.65)}
+@media(max-width:700px){.metric strong{font-size:15px}.scene-label{font-size:11px}}

@@ -1,0 +1,32 @@
+[
+  {
+    "tag": "pass-0",
+    "artifact": "lenz-pass-0.html",
+    "artifactSha256": "1e16c2c86e74c56e96f7eda7aff5a6f64e2b1182b66bc6255bd9670000f13cd0",
+    "screenshot": "density-pass-0.png",
+    "medianEdgePct": 13.2,
+    "chemistryRefPct": 34.7,
+    "pctOfChemistry": 38,
+    "source": "Playwright 真实 overview PNG；可见区 x<64%；step=3；相邻灰阶差>18"
+  },
+  {
+    "tag": "pass-1",
+    "artifact": "lenz-pass-1.html",
+    "artifactSha256": "d6e29cd95c67604d5cbb9120facecd2adabf17f8ff167808828a2b204f4c8849",
+    "screenshot": "density-pass-1.png",
+    "medianEdgePct": 15.3,
+    "chemistryRefPct": 34.7,
+    "pctOfChemistry": 44.1,
+    "source": "Playwright 真实 overview PNG；可见区 x<64%；step=3；相邻灰阶差>18"
+  },
+  {
+    "tag": "pass-2",
+    "artifact": "lenz-pass-2.html",
+    "artifactSha256": "bab84274f049e01eb585ca647aa12fe83f19e5b5145559e609cb4fbe927811ec",
+    "screenshot": "density-pass-2.png",
+    "medianEdgePct": 21.4,
+    "chemistryRefPct": 34.7,
+    "pctOfChemistry": 61.7,
+    "source": "Playwright 真实 overview PNG；可见区 x<64%；step=3；相邻灰阶差>18"
+  }
+]

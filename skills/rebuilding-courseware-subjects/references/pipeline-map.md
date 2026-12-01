@@ -8,7 +8,7 @@ of `output/chemistry-rebuild/`. Copy names, not pedagogy.
 - `交付/高中{化学,历史,地理,政治,数学,物理,生物,英文,语文}.html` — the 9 rejected originals
   (read-only; also the perf A/B "old" side and the source of `before-*.png`).
 - `化学样板/高中化学.html` — 只读质量基准（多科护栏按这个路径登记它，不参与改名）。
-- 交付物在 `课件/<学段>-<学科>-<课题>.html`；路径只由 `output/subjects.cjs` 的 ARTIFACT()/ARTIFACT_NAME() 派生。
+- 交付物在 `课件/<学段>-<学科>-<课题>.html`；路径只由 `toolkit/bench/subjects.cjs` 的 ARTIFACT()/ARTIFACT_NAME() 派生。
 - `output/build/*` shared app files — patched **through** `build.cjs` string replacements,
   never edited in place (other subjects read them).
 

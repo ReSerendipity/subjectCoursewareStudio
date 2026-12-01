@@ -1,0 +1,75 @@
+{
+  "file": "courseware/高中-物理-楞次定律.html",
+  "sha256": "bab84274f049e01eb585ca647aa12fe83f19e5b5145559e609cb4fbe927811ec",
+  "viewport": [
+    1440,
+    1080
+  ],
+  "init": {
+    "canvas": [
+      1440,
+      1080
+    ],
+    "passes": [
+      {
+        "kind": "Render",
+        "w": null,
+        "h": null,
+        "ratio": null
+      },
+      {
+        "kind": "SSAO",
+        "w": 864,
+        "h": 648,
+        "ratio": 0.6
+      },
+      {
+        "kind": "Bloom",
+        "w": 1440,
+        "h": 1080,
+        "ratio": 1
+      },
+      {
+        "kind": "Output",
+        "w": null,
+        "h": null,
+        "ratio": null
+      }
+    ]
+  },
+  "after": {
+    "canvas": [
+      1440,
+      1080
+    ],
+    "passes": [
+      {
+        "kind": "Render",
+        "w": null,
+        "h": null,
+        "ratio": null
+      },
+      {
+        "kind": "SSAO",
+        "w": 864,
+        "h": 648,
+        "ratio": 0.6
+      },
+      {
+        "kind": "Bloom",
+        "w": 1440,
+        "h": 1080,
+        "ratio": 1
+      },
+      {
+        "kind": "Output",
+        "w": null,
+        "h": null,
+        "ratio": null
+      }
+    ]
+  },
+  "inconsistent": [],
+  "pageErrors": [],
+  "ok": true
+}

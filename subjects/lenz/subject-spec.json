@@ -1,0 +1,50 @@
+{
+  "id": "lenz",
+  "cn": "物理",
+  "title": "楞次定律 · 阻碍的变化",
+  "stages": 7,
+  "deliverable": "courseware/高中-物理-楞次定律.html",
+  "app": {
+    "exposure": 1.04,
+    "fov": 43,
+    "near": 0.1,
+    "far": 900,
+    "hemi": [13626303, 5921376, 1.45],
+    "sun": [16773884, 2.65],
+    "sunPos": [-24, 34, 20],
+    "fill": [11130432, 0.5],
+    "shadow": 4096,
+    "shadowStatic": true,
+    "fog": [74, 230],
+    "fogColor": "sky",
+    "envBuilder": null
+  },
+  "post": {
+    "aoScale": 0.6,
+    "aoSamples": 12,
+    "bloomScale": 1,
+    "bloomStrength": 0.16,
+    "bloomRadius": 0.32,
+    "bloomThreshold": 1.05
+  },
+  "budget": {
+    "minMeshes": 300,
+    "minTriangles": 100000,
+    "minTextured": 44
+  },
+  "forbiddenProps": [
+    "reactor",
+    "distillation-tower",
+    "cracking-riser",
+    "regenerator",
+    "silver-film",
+    "test-tube"
+  ],
+  "exclusivePairs": [],
+  "visualAcceptance": "pending-user-review",
+  "level": "高中",
+  "subject": "物理",
+  "topic": "楞次定律",
+  "slug": "楞次定律",
+  "enrichmentPass": 2
+}

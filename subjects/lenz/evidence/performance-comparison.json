@@ -1,0 +1,176 @@
+{
+  "method": "同会话 ABBA 4 轮；1440×1080；每文件 2×60 rAF；冻结固定时间戳 rAF + 46 帧 gl.finish（6 预热）",
+  "baselineRole": "已验收化学·合成氨的生产流程",
+  "sha256": "bab84274f049e01eb585ca647aa12fe83f19e5b5145559e609cb4fbe927811ec",
+  "new": {
+    "medianLiveMs": 16.7,
+    "medianFrozenMs": 12.2,
+    "cost": {
+      "meshes": 468,
+      "triangles": 134558
+    }
+  },
+  "old": {
+    "medianLiveMs": 41.7,
+    "medianFrozenMs": 40.5,
+    "cost": {
+      "meshes": 733,
+      "triangles": 676858
+    }
+  },
+  "pairedMedianDelta": {
+    "liveMs": -24.9,
+    "frozenMs": -27.5
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "order": [
+        "new",
+        "old"
+      ],
+      "new": {
+        "liveMs": 16.7,
+        "liveBatches": [
+          16.6,
+          16.7
+        ],
+        "frozenMs": 12.5,
+        "frozenSamples": 40,
+        "cost": {
+          "meshes": 468,
+          "triangles": 134558
+        },
+        "errors": []
+      },
+      "old": {
+        "liveMs": 41.6,
+        "liveBatches": [
+          37.6,
+          41.6
+        ],
+        "frozenMs": 38.7,
+        "frozenSamples": 40,
+        "cost": {
+          "meshes": 733,
+          "triangles": 676858
+        },
+        "errors": []
+      },
+      "deltaLive": -24.9,
+      "deltaFrozen": -26.2
+    },
+    {
+      "round": 2,
+      "order": [
+        "old",
+        "new"
+      ],
+      "new": {
+        "liveMs": 16.7,
+        "liveBatches": [
+          16.7,
+          16.7
+        ],
+        "frozenMs": 12.2,
+        "frozenSamples": 40,
+        "cost": {
+          "meshes": 468,
+          "triangles": 134558
+        },
+        "errors": []
+      },
+      "old": {
+        "liveMs": 37.4,
+        "liveBatches": [
+          37.4,
+          37.4
+        ],
+        "frozenMs": 40.5,
+        "frozenSamples": 40,
+        "cost": {
+          "meshes": 733,
+          "triangles": 676858
+        },
+        "errors": []
+      },
+      "deltaLive": -20.7,
+      "deltaFrozen": -28.3
+    },
+    {
+      "round": 3,
+      "order": [
+        "new",
+        "old"
+      ],
+      "new": {
+        "liveMs": 16.7,
+        "liveBatches": [
+          16.7,
+          16.6
+        ],
+        "frozenMs": 10.8,
+        "frozenSamples": 40,
+        "cost": {
+          "meshes": 468,
+          "triangles": 134558
+        },
+        "errors": []
+      },
+      "old": {
+        "liveMs": 41.7,
+        "liveBatches": [
+          41.7,
+          41.5
+        ],
+        "frozenMs": 38.3,
+        "frozenSamples": 40,
+        "cost": {
+          "meshes": 733,
+          "triangles": 676858
+        },
+        "errors": []
+      },
+      "deltaLive": -25,
+      "deltaFrozen": -27.5
+    },
+    {
+      "round": 4,
+      "order": [
+        "old",
+        "new"
+      ],
+      "new": {
+        "liveMs": 16.8,
+        "liveBatches": [
+          16.7,
+          16.8
+        ],
+        "frozenMs": 12.1,
+        "frozenSamples": 40,
+        "cost": {
+          "meshes": 468,
+          "triangles": 134558
+        },
+        "errors": []
+      },
+      "old": {
+        "liveMs": 50.1,
+        "liveBatches": [
+          50.1,
+          49.9
+        ],
+        "frozenMs": 59.1,
+        "frozenSamples": 40,
+        "cost": {
+          "meshes": 733,
+          "triangles": 676858
+        },
+        "errors": []
+      },
+      "deltaLive": -33.3,
+      "deltaFrozen": -47
+    }
+  ],
+  "verdict": "新课实况 16.7ms / 冻结 12.2ms；化学参照 41.7ms / 40.5ms；配对差 -24.9ms / -27.5ms"
+}
