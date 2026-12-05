@@ -46,8 +46,8 @@
 | [../skills/rebuilding-courseware-subjects/assets/prompts/physics.md](../skills/rebuilding-courseware-subjects/assets/prompts/physics.md) | 物理科提示词 | 现行 | 2026-11-10 |
 | [../skills/rebuilding-courseware-subjects/assets/prompts/politics.md](../skills/rebuilding-courseware-subjects/assets/prompts/politics.md) | 政治科提示词 | 现行 | 2026-11-10 |
 | [../skills/README.md](../skills/README.md) | 技能目录说明 | 现行 | 2026-11-10 |
-| [../local/agents/GOTCHAS.md](../local/agents/GOTCHAS.md) | 本仓踩坑台账（本地，不入库） | 本地 | 2026-11-09 |
-| [../local/agents/REVISION_LOG.md](../local/agents/REVISION_LOG.md) | 自进化修订记录（本地，不入库） | 本地 | 2026-11-01 |
+| [../local/agents/GOTCHAS.md](../local/agents/GOTCHAS.md) | 本仓踩坑台账（ADR-0019，已入库） | 已入库 | 2026-12-05 |
+| [../local/agents/REVISION_LOG.md](../local/agents/REVISION_LOG.md) | 自进化修订记录（ADR-0019，已入库） | 已入库 | 2026-12-05 |
 
 ## 归档
 

@@ -7,4 +7,4 @@
 
 ## 当前 skill
 
-- `rebuilding-courseware-subjects`
+- `rebuilding-courseware-subjects`：按化学样板的质量标准重建单个高中学科的离线单文件三维课件，并执行视觉诊断、交付闸门与验收流程。
