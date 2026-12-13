@@ -18,6 +18,6 @@ permissions:
 
 jobs:
   self-purify:
-    uses: ReSerendipity/.github/.github/workflows/self-purify.yml@05923fa17a85e3420e15247e51550dd23f91027c # 2026-11-06 审阅
+    uses: ReSerendipity/.github/.github/workflows/self-purify.yml@179ea6dbc92ac1c39a0c422668ff50ec97f0b8db # 2026-11-06 审阅
     permissions:
       contents: read
