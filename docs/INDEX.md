@@ -30,7 +30,7 @@
 |---|---|---|---|
 | [../README.md](../README.md) | 仓总入口：12 份课件清单、状态表、跑起来、来源与完整证据 | 现行 | 2026-11-29 |
 | [../CHANGELOG.md](../CHANGELOG.md) | 变更记录（Keep a Changelog） | 现行 | 2026-11-10 |
-| [../AGENTS.md](../AGENTS.md) | 本地 agent 治理（不入库，由 .gitignore 排除） | 本地 | 2026-10-31 |
+| [../AGENTS.md](../AGENTS.md) | 本地 agent 治理（不入库，由 .gitignore 排除） | 本地已清理（无备份） | 2026-10-31 |
 
 ## 技能与本地文档
 
@@ -53,4 +53,5 @@
 
 | 文档 | 用途 | 状态 | 最后更新 |
 |---|---|---|---|
-| [../_archive/INDEX.md](../_archive/INDEX.md) | 归档区索引与判定口径（2026-11-08 建立，0 归档） | 现行 | 2026-11-08 |
+| [../_archive/INDEX.md](../_archive/INDEX.md) | 归档区索引与判定口径（2026-11-08 建立；2026-12-29 补充重建内部说明） | 现行 | 2026-12-29 |
+| [../_archive/README.internal.reconstructed.md](../_archive/README.internal.reconstructed.md) | 原 `local/README.internal.md` 的重建版（非原文，仅作维护背景留存） | 历史 | 2026-12-29 |
